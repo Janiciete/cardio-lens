@@ -1,0 +1,96 @@
+{
+  "dataset": {
+    "name": "PTB-XL",
+    "version": "1.0.3",
+    "reference_sampling_hz": 500,
+    "duration_seconds": 10,
+    "training_folds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "validation_folds": [
+      9
+    ],
+    "test_folds": [
+      10
+    ],
+    "diagnostic_classes": [
+      "NORM",
+      "MI",
+      "STTC",
+      "CD",
+      "HYP"
+    ]
+  },
+  "acquisition": {
+    "lead_sets": {
+      "1": [
+        "II"
+      ],
+      "3": [
+        "I",
+        "II",
+        "V2"
+      ],
+      "12": [
+        "I",
+        "II",
+        "III",
+        "aVR",
+        "aVL",
+        "aVF",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6"
+      ]
+    },
+    "sampling_frequencies_hz": [
+      100,
+      250,
+      500
+    ],
+    "adc_bits": [
+      8,
+      12,
+      16
+    ],
+    "input_range_mv": [
+      -10.0,
+      10.0
+    ],
+    "input_range_status": "provisional; check clipping using training data only",
+    "reference_configuration": {
+      "lead_count": 12,
+      "sampling_hz": 500,
+      "adc_bits": 16
+    },
+    "preserve_unmodified_source_reference": true
+  },
+  "evaluation": {
+    "primary_performance_metric": "macro_auroc",
+    "primary_resource_metric": "raw_payload_bits_per_second",
+    "random_seed": 42,
+    "noise_experiments": "deferred until core comparison works",
+    "target_core_configurations": 27
+  },
+  "models": {
+    "required": "random_forest",
+    "multilabel_strategy": "independent_binary_models",
+    "random_forest_class_weights": [
+      null,
+      "balanced"
+    ],
+    "prevalence_baseline": true,
+    "synthetic_training_data": "deferred",
+    "optional": "lightweight_1d_cnn"
+  }
+}

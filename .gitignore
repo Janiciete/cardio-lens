@@ -1,0 +1,44 @@
+# Python virtual environments
+.venv/
+venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Operating system and editor files
+.DS_Store
+.vscode/
+
+# Credentials and secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Private AI assistant instructions
+AGENTS.md
+CLAUDE.md
+CLAUDE.local.md
+.claude/settings.local.json
+.ai-local/
+
+# Private AI assistance records
+docs/ai_assistance.md
+
+# Raw datasets
+data/*
+!data/README.md
+
+# Generated model artifacts
+artifacts/*
+!artifacts/README.md
+*.pkl
+*.joblib
+*.pt
+*.pth
+
+# Generated logs
+*.log
