@@ -4,7 +4,7 @@ Approved at the final curriculum checkpoint. The project lead controls scope, ap
 
 ## One feature at a time
 
-1. **Inspect (read-only).** Read AGENTS.md, current protocol/configuration, open decisions, milestone status and relevant code/tests. Check `git status` and diffs if Git is initialized. Identify existing changes; do not revert them.
+1. **Inspect (read-only).** Start with the [README](../README.md), [research protocol](research_protocol.md), [configuration](../configs/mvp.json), [decisions](decisions.md), [roadmap](roadmap.md), [project log](project_log.md) and relevant code and tests. Check `git status` and diffs. Preserve existing changes.
 2. **Propose.** Select one feature from the roadmap, estimated at 30–90 minutes of active project-lead time (not AI wall-clock time). State task ID, research purpose, scope and non-goals, files likely affected, dependencies, acceptance criteria, test cases and any scientific or technical decisions requiring approval. Ask for approval and stop. The lead may revise the proposal.
 3. **Implement.** Only after approval, create or modify the scoped code, tests, and documentation. Avoid premature complexity or unrelated refactoring. Keep scientific methods aligned with the approved record. If something outside scope is necessary, pause and request approval.
 4. **Review.** Inspect the actual diff and provide a 3–4-minute summary using the format below. Clearly distinguish verified behavior from expected behavior. Do not claim a passing check that was not performed.
@@ -29,7 +29,7 @@ Aim for roughly 450–650 words when the feature warrants it; shorter for small 
 
 ## Shared project documentation vs private learning
 
-Track concise approved decisions and supporting evidence in `decisions.md` and `research_record.md`, scope/state/checks in `roadmap.md`, `project_log.md` or `tasks/`, and substantial AI assistance honestly in `ai_assistance.md`. These files are project and research records, not AI conversation transcripts. Keep detailed prompts, explanations, learning notes and private AI transcripts outside the repository or in ignored `.ai-local/`. Do not include secrets or sensitive information even there. Use only relevant durable facts in the public record. The lead may retain private notes separately from this repository.
+Track approved decisions and evidence in `decisions.md` and `research_record.md`. Record scope, status and checks in `roadmap.md`, `project_log.md` or `tasks/`. Acknowledge substantial AI assistance in the public project record. Keep local assistant instructions, detailed prompts, learning notes and transcripts private. Contributors can follow this workflow using the published files alone. Keep secrets and sensitive information out of all notes.
 
 ## Git and handoff
-No assistant automatically stages, commits or pushes anything. Use read-only Git commands to inspect. The lead can review with `git diff`, stage selected files, inspect `git diff --cached`, commit under their configured identity and push from their own machine. A handoff to another assistant starts with the shared instructions, project status, decisions, and actual Git diff, not the entire preceding chat.
+Only the project lead stages, commits and pushes changes. Assistants use read-only Git commands to inspect the work. The lead can review with `git diff`, stage selected files, inspect `git diff --cached`, commit under their configured identity and push from their own machine. A handoff starts with this workflow, project status, decisions and the actual Git diff.

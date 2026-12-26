@@ -162,27 +162,33 @@ cardio-lens/
 
 ### Local Setup
 
+From a macOS or Linux shell, clone the repository and select an installed Python version explicitly. The example uses Python 3.11. For Python 3.12, use `python3.12 -m venv .venv` instead. If the versioned command is unavailable, use the full path to your chosen interpreter.
+
 ```bash
 git clone https://github.com/Janiciete/cardio-lens.git
 cd cardio-lens
 
-python3 -m venv .venv
-source .venv/bin/activate
-
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+python3.11 -m venv .venv
+.venv/bin/python --version
+.venv/bin/python -m pip install --upgrade pip
+.venv/bin/python -m pip install -r requirements.txt
 ```
+
+These commands use the project interpreter directly, so shell activation is optional. In VS Code, select `.venv/bin/python` as the workspace interpreter.
+
+Use [requirements.txt](requirements.txt) for general installation. The [local dependency snapshot](requirements-local-macos-arm64.txt) records the versions tested on macOS 15.6.1 (Apple Silicon, arm64) with Python 3.11.15. Avoid using it as a universal lockfile because other platforms may need different versions. See the [local verification record](docs/project_log.md#cl-001-local-verification) for results and limitations.
 
 ### Environment Verification
 
 ```bash
-python scripts/check_environment.py
+.venv/bin/python -m pip check
+.venv/bin/python scripts/check_environment.py
 ```
 
 ### Unit Testing
 
 ```bash
-python -m unittest discover -s tests -v
+.venv/bin/python -m unittest discover -s tests -v
 ```
 
 ### Google Colab
@@ -204,7 +210,8 @@ CardioLens maintains a structured record of research methodology, engineering de
 - [x] Research scope and methodology
 - [x] Preliminary literature review
 - [x] Repository initialization
-- [ ] Environment verification
+- [x] Local environment and configuration smoke tests
+- [ ] Colab environment verification
 - [ ] Dataset acquisition and preprocessing
 - [ ] ECG acquisition simulation
 - [ ] Machine learning pipeline
@@ -214,7 +221,7 @@ CardioLens maintains a structured record of research methodology, engineering de
 - [ ] UI/UX design and refinement
 - [ ] Final verification and research documentation
 
-**Current status:** Initial research and development scaffold. Four configuration smoke tests have passed in a review environment. Model training, scientific experiments, and platform deployment have not yet been completed.
+**Current status:** The public starter passed all eight dependency imports and four configuration smoke tests locally. Colab verification, ECG data checks, model training, scientific experiments and deployment remain pending.
 
 ## Limitations
 

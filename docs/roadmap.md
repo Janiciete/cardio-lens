@@ -1,13 +1,13 @@
 # CardioLens roadmap
 
-Current status: starter scaffold only; all three learning sections approved. No data acquisition, model training or experimental evaluation yet. 48 active hours originally targeted; 6 hours reported spent, 42 hours remaining as a flexible target. See project_log.md for the original allocation; no per-stage actuals are known.
+The starter is public and all three learning sections are approved. [CL-001 local checks](project_log.md#cl-001-local-verification) passed and await lead acceptance. Colab verification and the M0 gate remain open. No data acquisition, model training or experimental evaluation yet. The lead reported 6 of the original 48 active hours, leaving a flexible target of 42 hours. See the project log for the original allocation.
 
-Future feature IDs below are a proposed sequence, not authorization to implement them. Split any row further if it exceeds 30–90 minutes of project-lead active work. Start with CL-001.
+Future features require separate approval. Split any row further if it exceeds 30–90 minutes of project-lead active work.
 
 | Milestone | Proposed task | Acceptance / dependency |
 |---|---|---|
 | M0: Foundation | CL-001 — Verify local repo, Python environment and starter config | Installed interpreter and dependency versions recorded, starter checks run; no data required |
-| M0 | CL-002 — Publish starter and verify Colab setup | Lead handles Git and repository publication; matching commit and reproducible Colab environment; code license decision before release |
+| M0 | CL-002 — Verify Colab setup against the published starter | Record a matching commit and reproducible Colab environment. The lead retains Git control and the open license decision (D-024). |
 | M1: Data | CL-003 — Document and verify PTB-XL acquisition and provenance | Dataset version, citations, expected paths and record manifest |
 | M1 | CL-004 — Diagnostic label mapping and audit | Exact five-class order; invalid/unknown codes, exclusions, contradictions and prevalence reported |
 | M1 | CL-005 — Patient-disjoint partitions and waveform ingestion | Verify patient independence; correct units, lead names/order, shape, sampling and fold counts |
