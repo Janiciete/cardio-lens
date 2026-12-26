@@ -1,73 +1,242 @@
 # CardioLens
 
-An open research prototype for exploring how ECG acquisition parameters affect multi-label classification performance and waveform data requirements.
+**ECG Acquisition Design Optimization through Machine Learning**
 
-## Status
+CardioLens is a biomedical engineering research platform investigating how ECG acquisition specifications influence waveform fidelity, classification performance, and data resource requirements.
 
-**Research protocol and learning curriculum approved; first implementation milestone is local environment setup.** No models have been trained, no experiments have been run, and no device or clinical validation has been performed.
+The project aims to inform the development of more accessible, affordable, and resource-efficient medical devices through reproducible computational experimentation.
 
 ## Motivation
 
-CardioLens investigates engineering design trade-offs that may inform future development of resource-efficient medical devices, particularly for resource-constrained communities. It is an engineering research prototype, not a diagnostic tool.
+Growing up in Saipan, Northern Mariana Islands, I witnessed how geographical isolation and limited healthcare resources can affect access to reliable medical care.
 
-## Getting started
+CardioLens explores how engineering decisions behind medical devices can influence their resource requirements while preserving useful physiological information.
 
-Use Python 3.11 or 3.12, Git, and VS Code. Open this repository folder in VS Code. Read [AGENTS.md](AGENTS.md) before using a coding assistant. See the [development workflow](docs/development_workflow.md) and [roadmap](docs/roadmap.md); start with CL-001. The project lead reviews and performs all Git writes.
+Rather than developing another standalone diagnostic AI application, this project investigates the relationship between medical device design, digital signal processing, and machine learning.
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-python scripts/check_environment.py
-python -m unittest discover -s tests -v
-```
+## Research Objectives
 
-For Windows PowerShell, activate with `.venv\\Scripts\\Activate.ps1` (or select that interpreter in VS Code). If needed, use `py -3.12 -m venv .venv` instead of the first command.
+- Investigate the effects of reduced ECG lead configurations.
+- Evaluate the relationship between sampling frequency, ADC resolution, and classification performance.
+- Quantify waveform distortion and data transmission requirements.
+- Identify trade-offs between acquisition specifications and classification performance through multi-objective optimization.
+- Develop an interactive research platform for exploring ECG acquisition configurations.
 
-The requirements file is a starting set of dependency ranges; after successful installation, record the exact environment with:
+## Research Methodology
 
-```bash
-python -m pip freeze > requirements-local.txt
-```
+### Acquisition Design Space
 
-The optional CNN and PyTorch dependencies will be added only after the baseline works. Use the setup notebook in Google Colab after publishing, and record the Colab environment separately.
+The planned experimental framework evaluates 27 acquisition configurations.
 
-## Repository map
-
-| Path | Purpose |
+| Parameter | Experimental Values |
 | --- | --- |
-| `src/cardiolens/` | Future reusable Python research modules |
-| `configs/mvp.json` | Proposed parameter values and experiment settings |
-| `scripts/` | Setup checks and future command-line workflows |
-| `tests/` | Automated verification |
-| `notebooks/` | Colab environment setup and future experiment notebooks |
-| `AGENTS.md`, `CLAUDE.md` | Shared assistant instructions and Claude entry point |
-| `docs/decisions.md`, `docs/research_record.md` | Research/engineering decision register and chronological record |
-| `docs/development_workflow.md`, `docs/roadmap.md`, `docs/tasks/` | Feature approval process, planned tasks, acceptance and verification |
-| `docs/project_log.md`, `docs/ai_assistance.md` | Progress, reported hours, actual checks and substantial assistance disclosure |
-| `data/` | Local ECG data; excluded from Git |
-| `artifacts/` | Local trained models and caches; excluded from Git for now |
-| `results/` | Compact, attributable experimental results to be committed once produced |
+| ECG lead count | 1, 3, 12 |
+| Sampling frequency | 100, 250, 500 Hz |
+| ADC resolution | 8, 12, 16 bits |
+
+The acquisition simulation will incorporate lead selection, anti-alias filtering, resampling, fixed-range quantization, and waveform fidelity analysis.
+
+These experiments use previously digitized ECG recordings to approximate acquisition-related effects rather than simulate or validate an entire physical ECG device.
+
+### Machine Learning
+
+CardioLens uses a multi-label classification framework covering five diagnostic superclasses.
+
+| Class | Description |
+| --- | --- |
+| NORM | Normal ECG |
+| MI | Myocardial infarction |
+| STTC | ST/T changes |
+| CD | Conduction disturbance |
+| HYP | Hypertrophy |
+
+The planned modeling approaches include:
+
+- Random Forest classification
+- Unweighted and class-weighted baselines
+- Training-prevalence reference
+- Lightweight 1D convolutional neural network, if feasible
+
+Training, validation, and testing will follow patient-separated dataset partitions to minimize data leakage.
+
+### Engineering Optimization
+
+CardioLens evaluates acquisition configurations using classification performance and estimated raw waveform data rate as its primary optimization objectives.
+
+The theoretical raw waveform data rate is calculated as:
+
+```
+Data Rate = Lead Count × Sampling Frequency × ADC Resolution
+```
+
+For example:
+
+| Configuration | Raw Data Rate |
+| --- | ---: |
+| 12 leads, 500 Hz, 16 bits | 96 kbps |
+| 3 leads, 250 Hz, 12 bits | 9 kbps |
+
+The second configuration represents a theoretical 90.625% reduction in raw waveform payload.
+
+This calculation does not establish equivalent diagnostic performance, actual energy savings, or manufacturing cost reductions.
+
+Pareto frontier analysis will be used to identify non-dominated configurations that balance classification performance and data requirements.
+
+## Planned System Architecture
+
+```mermaid
+flowchart TD
+    A[PTB-XL ECG Dataset] --> B[Data Preprocessing]
+    B --> C[Virtual ECG Acquisition]
+    C --> D[Feature Extraction]
+    D --> E[Machine Learning]
+    E --> F[Performance Evaluation]
+    C --> G[Waveform and Data Rate Analysis]
+    F --> H[Pareto Optimization]
+    G --> H
+    H --> I[Interactive Research Platform]
+```
 
 ## Dataset
 
-The planned dataset is PTB-XL v1.0.3 ([PhysioNet](https://physionet.org/content/ptb-xl/1.0.3/), DOI 10.13026/kfzx-aw45), licensed CC BY 4.0. Follow its attribution requirements. The dataset is not bundled in this repository. Download and preprocessing scripts will be added in the next milestone.
+CardioLens will use the PTB-XL Electrocardiography Dataset, version 1.0.3.
 
-## Intended MVP
+| Dataset characteristic | Description |
+| --- | --- |
+| ECG recordings | 21,799 |
+| Patients | 18,869 |
+| Recording duration | 10 seconds |
+| Source sampling frequency | 500 Hz |
+| ECG leads | 12 |
 
-- Reproducible patient-separated ECG data preprocessing
-- Configurable reduced-lead, resampling, and quantization simulation
-- Random Forest classification baseline, with a lightweight 1D CNN if feasible
-- Validated design-space comparison and Pareto analysis
-- Functional Streamlit research dashboard, followed by visual design refinement
+The proposed dataset partition follows the recommended PTB-XL folds:
 
-The required baseline compares unweighted and class-weighted Random Forest models; synthetic training data is deferred. See [the research protocol](docs/research_protocol.md) for planned evaluation and limitations. The planned acquisition simulation uses previously digitized waveforms and does not simulate or validate a complete physical analog device.
+- Training: Folds 1–8
+- Validation: Fold 9
+- Testing: Fold 10
 
-## Authorship and assistance
+Source: [PTB-XL — PhysioNet](https://physionet.org/content/ptb-xl/1.0.3/)
 
-Project lead: Jedric Aniciete. This initial repository scaffold and documentation were prepared with AI assistance. The [contribution log](docs/ai_assistance.md) records development and verification contributions; update it as work progresses.
+The dataset is distributed under CC BY 4.0 and is not bundled with this repository.
 
-## Public repository and licensing
+## Technology Stack
 
-Public release is planned from the first commit, but a software license has not yet been selected. The project lead must decide before publication; the PTB-XL dataset license is separate. Keep private AI transcripts outside the repository or in ignored `.ai-local/`.
+| Category | Technologies |
+| --- | --- |
+| Programming | Python |
+| Scientific computing | NumPy, SciPy, Pandas |
+| Biomedical signal processing | WFDB, SciPy |
+| Machine learning | Scikit-learn |
+| Deep learning (optional) | PyTorch |
+| Data visualization | Plotly |
+| Interactive platform | Streamlit |
+| Testing | unittest, pytest |
+| Computing environments | Local machine, Google Colab |
+| Version control | Git, GitHub |
+
+## Repository Structure
+
+```text
+cardio-lens/
+├── artifacts/       # Generated models and computational artifacts
+├── configs/         # Experiment configurations
+├── data/            # Local dataset storage
+├── docs/            # Research and engineering documentation
+├── notebooks/       # Computational experiment notebooks
+├── results/         # Experimental results and evaluation records
+├── scripts/         # Environment and experiment utilities
+├── src/
+│   └── cardiolens/  # Core research software
+├── tests/           # Automated software verification
+├── .gitignore
+├── requirements.txt
+└── README.md
+```
+
+## Getting Started
+
+### Prerequisites
+
+- Python 3.11 or 3.12
+- Git
+
+### Local Setup
+
+```bash
+git clone https://github.com/Janiciete/cardio-lens.git
+cd cardio-lens
+
+python3 -m venv .venv
+source .venv/bin/activate
+
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+### Environment Verification
+
+```bash
+python scripts/check_environment.py
+```
+
+### Unit Testing
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+### Google Colab
+
+An environment setup notebook is available in the `notebooks/` directory. Remote computing will be used for computationally intensive experiments when necessary.
+
+## Research Documentation
+
+CardioLens maintains a structured record of research methodology, engineering decisions, experimental observations, and limitations.
+
+- [Research Protocol](docs/research_protocol.md)
+- [Research Record](docs/research_record.md)
+- [Engineering Decision Register](docs/decisions.md)
+- [Development Roadmap](docs/roadmap.md)
+- [Project Log](docs/project_log.md)
+
+## Development Progress
+
+- [x] Research scope and methodology
+- [x] Preliminary literature review
+- [x] Repository initialization
+- [ ] Environment verification
+- [ ] Dataset acquisition and preprocessing
+- [ ] ECG acquisition simulation
+- [ ] Machine learning pipeline
+- [ ] Experimental benchmarking
+- [ ] Pareto optimization
+- [ ] Interactive research dashboard
+- [ ] UI/UX design and refinement
+- [ ] Final verification and research documentation
+
+**Current status:** Initial research and development scaffold. Four configuration smoke tests have passed in a review environment. Model training, scientific experiments, and platform deployment have not yet been completed.
+
+## Limitations
+
+CardioLens is a computational engineering research prototype intended for educational and research purposes.
+
+It is not a clinically validated medical device or diagnostic system. Retrospective ECG simulations cannot independently establish clinical safety, physical hardware performance, manufacturing costs, or patient outcomes.
+
+## Author
+
+**Jedric Jizaiah Aniciete**
+
+Cornell University | College of Engineering
+
+Research interests: Biomedical Engineering, Electrical and Computer
+Engineering, AI/ML in Healthcare, and Accessible Medical Technologies.
+
+[GitHub](https://github.com/Janiciete)
+
+AI-assisted research and development tools contributed to scaffolding,
+implementation support, and documentation. Engineering decisions,
+code review, and verification are directed by the project author.
+
+## License
+
+A software license has not yet been selected. Dataset licensing is separate.
