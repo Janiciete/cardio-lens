@@ -80,3 +80,69 @@ Preserve the release's `LICENSE.txt` and credit the creators and PhysioNet under
 - Wagner, Strodthoff, Bousseljot, Samek and Schaeffter (2022). [PTB-XL, a large publicly available electrocardiography dataset, v1.0.3](https://doi.org/10.13026/kfzx-aw45). PhysioNet.
 - Wagner et al. (2020). [PTB-XL, a large publicly available electrocardiography dataset](https://doi.org/10.1038/s41597-020-0495-6). Scientific Data.
 - Pollard et al. (2026). [PhysioNet as a global platform for biomedical research](https://doi.org/10.1038/s44360-026-00096-z). Nature Health.
+
+## CL-004 diagnostic label audit
+
+Use this procedure after CL-003. Keep the checkout local-only, including on Desktop. Run from the repository root with the project Python 3.11 or 3.12 environment. No network, new package, archive extraction or waveform access is needed. Leave at least 25 MiB of working space above the 10 GiB reserve.
+
+### Run and verify
+
+Execute these commands separately. Stop on any nonzero exit. Record each terminal run ID. Keep the inputs and code unchanged between runs.
+
+1. Check the metadata, configuration, Git exclusions and disk capacity. This reads the recording header and validates the statement catalog without generating targets.
+
+   ```bash
+   .venv/bin/python -B scripts/audit_labels.py --preflight
+   ```
+
+2. After `PASS preflight`, generate the local files once. This command refuses to overwrite an existing release output directory or audit manifest.
+
+   ```bash
+   .venv/bin/python -B scripts/audit_labels.py --run
+   ```
+
+3. After `GENERATED`, run a separate process to recompute targets, issues and aggregates from the verified sources. It checks the original manifest fingerprint and compares the derived files byte for byte. It uses the same frozen algorithm, so shared logic errors still require tests and review.
+
+   ```bash
+   .venv/bin/python -B scripts/audit_labels.py --verify-only
+   ```
+
+4. After `VERIFIED`, inspect only the local reports and fingerprints. Each verification creates a distinct report. Match the terminal ID to the filename before using any result.
+
+   ```bash
+   for report in data/manifests/cl-004-*.json; do
+     printf '%s\n' "$report"
+     .venv/bin/python -B -m json.tool "$report"
+   done
+   shasum -a 256 data/manifests/cl-004-label-audit.json \
+     data/processed/ptb-xl/1.0.3/labels.csv \
+     data/processed/ptb-xl/1.0.3/label_issues.csv
+   git ls-files -- data
+   git status --short
+   ```
+
+The verification report's `audit_run_id` and `audit_manifest_sha256` must match the original ID and observed manifest hash. Both `evidence` sections must agree, including the CSV fingerprints in `output_sha256`. Only `data/README.md` should be tracked under data. Keep the two original reports local. Share reviewed aggregate evidence only. Never publish the CSVs, individual SCP dictionaries, identifiers or diagnostic examples.
+
+### Interpreting the results
+
+Compare the aggregate `evidence` with the [reviewed CL-004 audit](../docs/tasks/CL-004-label-audit.json). The separate `training_source_review` section records a read-only review of folds 1–8 after execution. See the [method and findings](../docs/research_record.md#cl-004-training-annotation-review). Run identifiers and report fingerprints are specific to each execution. The field `norm_with_abnormal_records` counts annotations selected for review. It does not establish a clinical inconsistency.
+
+The [script](../scripts/audit_labels.py) checks the publisher index against the [CL-003 record](../docs/tasks/CL-003-ptb-xl-provenance.json) and validates both input files against that index. The [mapping module](../src/cardiolens/labels.py) accepts bounded, flat dictionary literals with unique string keys and finite numeric likelihoods. It inspects syntax without executing the input. The [audit module](../src/cardiolens/label_audit.py) uses only the recording ID, annotation dictionary and publisher fold number.
+
+| Local file under `data/` | Contents |
+|---|---|
+| `processed/ptb-xl/1.0.3/labels.csv` | Eligible recording IDs in numeric order, then NORM, MI, STTC, CD and HYP binary columns. Multiple classes can coexist. |
+| `processed/ptb-xl/1.0.3/label_issues.csv` | Restricted row-level dispositions, primary reasons, unknown codes and potential contradictions. Do not use for exploratory held-out analysis. |
+| `processed/ptb-xl/1.0.3/audit.sha256` | Fingerprint of the generation manifest used to detect stale or modified evidence. |
+| `manifests/cl-004-label-audit.json` | Generation run, input and code hashes, approved decisions, output hashes and aggregate checks. |
+| `manifests/cl-004-verify-<run_id>.json` | Verification results linked to the original manifest. |
+
+- `evidence.audit.cohort` covers all folds. Confirm that eligible, excluded and quarantined totals sum to 21,799. Only one primary exclusion or quarantine reason applies per recording. Unknown-code flags can overlap these dispositions. Investigate unknown codes before acceptance.
+- `evidence.audit.training` covers folds 1–8 only. Class counts and prevalence use eligible training recordings. Prevalence is a fraction, or null for an empty denominator. Matrix entries count recordings with both labels. The matrix must be symmetric with class counts on its diagonal.
+- Training likelihood counters cover valid parsed statements, including those from excluded records. The diagnostic counters restrict this to publisher-designated diagnostic statements before deduplication. Zero means unknown. The intermediate bucket covers values strictly between zero and 100. Review the training count of explicit NORM with another class. Do not discard these labels or tune policies on folds 9 or 10.
+
+### If a check fails
+
+A source or configuration mismatch, schema error or invalid diagnostic mapping blocks processing. Preserve the originals and investigate. A count mismatch or quarantined record blocks target release. Inspect `manifests/cl-004-blocked-<run_id>.json` locally. The corresponding `processed/ptb-xl/cl-004-blocked-<run_id>/` holds private issues, with no target CSV. Document every resolution and obtain approval before changing policy.
+
+If a write was interrupted or the output directory already exists, preserve it. Preflight checks prerequisites and can pass with existing outputs. A repeated `--run` then stops before label computation and writes no report. This safeguard leaves the original generation and its matching verification evidence intact. The blocked manifests described above apply only to count or quarantine failures after computation. If evidence is incomplete or inconsistent, investigate before recovery. Never substitute a prior report for a failed verification.

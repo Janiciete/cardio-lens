@@ -1,0 +1,223 @@
+{
+  "task": "CL-004",
+  "protocol": "1.2",
+  "scope": "PTB-XL structural reconciliation across all folds. Descriptive label statistics and source comparison restricted to training folds 1-8.",
+  "generation": {
+    "run_id": "385fae5d7e2c4a6f87bb7c65f7526972",
+    "mode": "run",
+    "started_utc": "2026-12-27T20:26:41.885823+00:00",
+    "finished_utc": "2026-12-27T20:26:42.448703+00:00",
+    "result": "generated",
+    "manifest_sha256": "9aca11c1c408c9cdcff72bfcd0a1ee895d12ecbde6dbed8b5cb0c81a15b9815f"
+  },
+  "verification": {
+    "run_id": "9646f842d11841d797378430f4658646",
+    "mode": "verify",
+    "started_utc": "2026-12-27T20:27:19.220969+00:00",
+    "finished_utc": "2026-12-27T20:27:19.799260+00:00",
+    "result": "verified",
+    "manifest_sha256": "b8430c9d1d87359cce12829e04ba32ce5891b56b4e9f34869e72bb575bf0d26d",
+    "audit_run_id": "385fae5d7e2c4a6f87bb7c65f7526972",
+    "audit_manifest_sha256": "9aca11c1c408c9cdcff72bfcd0a1ee895d12ecbde6dbed8b5cb0c81a15b9815f"
+  },
+  "implementation": {
+    "base_git_head": "1c197155e0cec442b5a611ff63f33961813f9831",
+    "working_tree": "dirty",
+    "python": "3.11.15",
+    "os": "Darwin",
+    "architecture": "arm64"
+  },
+  "evidence": {
+    "dataset": "PTB-XL",
+    "version": "1.0.3",
+    "policies": [
+      "D-032",
+      "D-033",
+      "D-034",
+      "D-035",
+      "D-036",
+      "D-037"
+    ],
+    "input_sha256": {
+      "SHA256SUMS.txt": "b7224b92b341511ec3ceb13dc6652079b2c36a06504bcb49506f157f51dc695d",
+      "configs/mvp.json": "afe589569ecfd3841b250d23aa12114c13a7cbac0911cafceacb5f658d127909",
+      "docs/tasks/CL-003-ptb-xl-provenance.json": "46193efd3f4d95a8be74f87746331a4d88c4deb1b42627659ad74eb0da9646f4",
+      "ptbxl_database.csv": "7600de9c1b27d181d850b3c6038a35d7c3ddb6bb33b702e3a20252a6859d216b",
+      "scp_statements.csv": "ad05b0b1fcae83bb1230755ad9cfc7c96f303feddc08a4a9ad5bdc9ca63bac8f"
+    },
+    "code_sha256": {
+      "scripts/audit_labels.py": "7fcffbb8227f7271ec91daa6a0fe937afe13c5d31836152b351eb2ada5d0b08c",
+      "src/cardiolens/label_audit.py": "96dc118b201a6b31961781f6014b98963cac3235376c580d86f9814bc8a44fdb",
+      "src/cardiolens/labels.py": "4479d5712b129236e77b1d6ca338a09d67cdabf787e12d0da7d801f2d3b92fe7"
+    },
+    "output_sha256": {
+      "label_issues.csv": "53fd02afa79c844b90dad7df4c9cab0c96914a2d8fb2ca73c8f620fbc645405a",
+      "labels.csv": "67fc01d5f3beaad34011073eaf3b4cd7f51c11b3cc1c5832489915d270439aca"
+    },
+    "audit": {
+      "class_order": [
+        "NORM",
+        "MI",
+        "STTC",
+        "CD",
+        "HYP"
+      ],
+      "cohort": {
+        "original": 21799,
+        "eligible": 21388,
+        "excluded": 411,
+        "quarantined": 0,
+        "exclusion_reasons": {
+          "no_eligible_diagnostic": 411
+        },
+        "quarantine_reasons": {},
+        "records_with_unknown_codes": 0,
+        "unknown_statements": 0
+      },
+      "training": {
+        "folds": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "eligible": 17084,
+        "class_counts": [
+          7596,
+          4379,
+          4186,
+          3907,
+          2119
+        ],
+        "prevalence": [
+          0.44462655115897914,
+          0.25632170451884806,
+          0.2450245844064622,
+          0.22869351439943808,
+          0.12403418403184266
+        ],
+        "co_occurrence": [
+          [
+            7596,
+            1,
+            24,
+            332,
+            2
+          ],
+          [
+            1,
+            4379,
+            1055,
+            1434,
+            650
+          ],
+          [
+            24,
+            1055,
+            4186,
+            857,
+            1222
+          ],
+          [
+            332,
+            1434,
+            857,
+            3907,
+            625
+          ],
+          [
+            2,
+            650,
+            1222,
+            625,
+            2119
+          ]
+        ],
+        "diagnostic_likelihoods": {
+          "hundred": 18390,
+          "intermediate": 6014,
+          "zero_unknown": 169
+        },
+        "statement_likelihoods": {
+          "hundred": 19609,
+          "intermediate": 6017,
+          "zero_unknown": 23207
+        },
+        "non_diagnostic_statements": 24260,
+        "unknown_statements": 0,
+        "norm_with_abnormal_records": 353
+      }
+    }
+  },
+  "training_source_review": {
+    "folds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "vectors_compared": 17084,
+    "vector_mismatches": 0,
+    "explicit_norm_with_other_class": 353,
+    "flag_set_differences": 0,
+    "other_class_count_per_flagged_record": {
+      "1": 348,
+      "2": 4,
+      "3": 1
+    },
+    "norm_pair_counts": {
+      "CD": 332,
+      "HYP": 2,
+      "MI": 1,
+      "STTC": 24
+    },
+    "norm_with_other_class_code_occurrences": {
+      "MI": {
+        "IMI": 1
+      },
+      "STTC": {
+        "EL": 1,
+        "NDT": 1,
+        "NST_": 22
+      },
+      "CD": {
+        "1AVB": 32,
+        "2AVB": 1,
+        "IRBBB": 203,
+        "IVCD": 80,
+        "LAFB": 17,
+        "LPFB": 5
+      },
+      "HYP": {
+        "LAO/LAE": 1,
+        "LVH": 1
+      }
+    },
+    "norm_cd": {
+      "cd_as_only_additional_class": 327,
+      "cd_statement_occurrences": 338,
+      "records_with_multiple_cd_codes": 6,
+      "records_with_cd_likelihood_zero": 0,
+      "records_with_cd_likelihood_100": 326,
+      "records_with_norm_and_at_least_one_cd_both_100": 116
+    },
+    "flagged_records_with_any_other_diagnostic_likelihood_zero": 22,
+    "flagged_records_with_all_other_diagnostic_likelihoods_zero": 20,
+    "other_diagnostic_zero_occurrences_by_code": {
+      "NST_": 22
+    },
+    "example_code_pair_counts": {
+      "ASMI/LAFB": 418,
+      "ISC_/LVH": 943
+    },
+    "interpretation": "The flags reproduce publisher annotations. Clinical consistency and annotation correctness were not adjudicated. No label or cohort changes."
+  }
+}

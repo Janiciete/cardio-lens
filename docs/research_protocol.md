@@ -1,6 +1,6 @@
-# CardioLens research protocol — v1.1
+# CardioLens research protocol — v1.2
 
-Status: approved scope and class-imbalance decision incorporated; implementation not started. See decisions.md for approval/verification status of implementation details. The digitizer input range remains explicitly provisional pending training-only clipping assessment.
+Revision 1.2 records the six CL-004 policies approved on 2026-12-27 before the real label audit. The protocol retains the v1.1 acquisition, split and modeling decisions. See [decisions](decisions.md) for verification status. The digitizer input range remains explicitly provisional pending training-only clipping assessment.
 
 ## Research question
 
@@ -19,6 +19,19 @@ How do ECG lead configuration, sampling frequency, and ADC resolution individual
 PTB-XL v1.0.3, 21,799 ten-second ECG records from 18,869 patients, source waveforms stored at 500 Hz. Map diagnostic SCP codes to the five superclasses NORM, MI, STTC, CD, HYP. Exclude records without an eligible superclass and report their count. Map only diagnostic entries in scp_statements.csv from scp_codes. Audit eligibility, ambiguous or unknown likelihood values (zero may indicate unknown rather than absent), exclusions, contradictory annotations and class co-occurrence. Do not infer NORM from absence of an abnormal label or from rhythm labels. Preserve the class order NORM, MI, STTC, CD, HYP.
 
 Use folds 1–8 for training, 9 for validation, and 10 for held-out testing. Verify patient separation using metadata. Use waveform features only and fit learned preprocessing on training data. Select configurations and thresholds using validation data, then evaluate prespecified finalists on fold 10.
+
+### Diagnostic label policy
+
+Use the [approved CL-004 rules](decisions.md#cl-004-diagnostic-labels) for all folds. Look up each statement by its exact code. Only the publisher's diagnostic flag equal to one and a valid diagnostic superclass confer eligibility, including statements that also carry other flags. Deduplicate by superclass and encode binary membership in the fixed order NORM, MI, STTC, CD, HYP.
+
+1. Include statements by presence with finite numeric likelihoods from 0 through 100. Zero denotes unknown likelihood. Audit zero, intermediate values and 100 separately. Never use likelihoods as model inputs or weights.
+2. Flag unknown codes for investigation and omit only those codes from mapping. Retain other eligible labels.
+3. Preserve explicit NORM with any abnormal class and flag the combination for review. Never infer NORM.
+4. Quarantine invalid records, including malformed dictionaries, repeated keys and invalid likelihoods. Require documented resolution before acceptance. A valid dictionary with no eligible diagnostic class is an exclusion.
+5. Block verification on missing or invalid diagnostic superclass mappings. Do not invent replacements.
+6. Reconcile all original recordings as eligible, excluded or quarantined. Use only eligible training recordings in folds 1–8 for prevalence and co-occurrence. Restrict exploratory annotation statistics to training folds. Protect folds 9 and 10 from distribution inspection and decisions about mapping, preprocessing or models.
+
+With all quarantines resolved, eligible plus excluded must equal 21,799. Investigation of anomalies does not authorize a change to these rules. Any substantive revision needs explicit approval and documentation before use.
 
 ## Acquisition parameters
 

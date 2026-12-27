@@ -2,7 +2,7 @@
 
 ## Status
 
-Phase 1 — Research MVP. [M0 Foundation passed](#m0-foundation-verification) on 2026-12-26. The lead accepted [CL-003 dataset acquisition and provenance](#cl-003-evidence-review) on 2026-12-26. M1 remains open.
+Phase 1 — Research MVP. [M0 Foundation passed](#m0-foundation-verification) on 2026-12-26. The lead accepted [CL-003 dataset acquisition and provenance](#cl-003-evidence-review) on 2026-12-26 and [CL-004 diagnostic label mapping and audit](#cl-004-evidence-review) on 2026-12-27. M1 remains open.
 
 - [x] Product vision and constraints established.
 - [x] Research scope approved: multi-label five-superclass classification, research reproducibility, local + Colab.
@@ -16,6 +16,7 @@ Phase 1 — Research MVP. [M0 Foundation passed](#m0-foundation-verification) on
 - [x] CL-002 hosted execution and evidence review passed. Project lead accepted CL-002.
 - [x] M0 foundation verification passed.
 - [x] CL-003 accepted after PTB-XL acquisition, integrity checks and evidence review.
+- [x] CL-004 accepted after diagnostic label verification and training annotation review.
 - [ ] Dataset preprocessing and M1 verification.
 - [ ] Acquisition simulation.
 - [ ] Baseline training and benchmarking.
@@ -57,10 +58,13 @@ The original target was 48 active hours. The lead reported 6 hours through the c
 | 2026-12-26 | Lead approved CL-003. Codex implemented local acquisition tooling and ran offline fixture checks. | Not reported | [Feature checks](#cl-003-acquisition-tooling) |
 | 2026-12-26 | Lead acquired PTB-XL and ran independent verification after the ZIP redirect fix. Codex reviewed the local artifacts. | Not reported | [CL-003 evidence](#cl-003-evidence-review) |
 | 2026-12-26 | Lead formally accepted CL-003 and approved separate learning assessments after publication. | Not reported | [AC-17](#cl-003-evidence-review) and [D-031](decisions.md) |
+| 2026-12-27 | Lead confirmed CL-003 publication and approved CL-004. Codex recorded the six policies and implemented the label audit and fixtures. | Not reported | [CL-004 checks](#cl-004-diagnostic-label-audit) |
+| 2026-12-27 | Lead executed CL-004 preflight, generation, verification and privacy checks. Codex independently checked evidence and training annotations. | Not reported | [CL-004 review](#cl-004-evidence-review) |
+| 2026-12-27 | Lead formally accepted CL-004, including the 353 training flags, aggregate archive and documented limitations. All eligibility decisions stand. | Not reported | [AC-20 passed](#cl-004-evidence-review) |
 
 ## Current status
 
-The lead accepted CL-003 on the technical evidence and retains responsibility for publication. CL-004 has not started and requires separate scope approval. The M1 gate remains pending. The software license remains open (D-024).
+The lead published CL-003 at [1c19715](https://github.com/Janiciete/cardio-lens/commit/1c197155e0cec442b5a611ff63f33961813f9831). [All 20 CL-004 criteria passed](#cl-004-evidence-review). The M1 gate remains pending. The software license remains open (D-024).
 
 ## Starter v2 verification (2026-12-26, preparation environment)
 - `python -m unittest discover -s tests -v`: 4 passed, 0 failures. Tests cover configured fold sets, factorial grid/lead sets, reference raw rate, and ADC bounds. They do not test actual patients, signals, RF performance, or application behavior.
@@ -254,3 +258,56 @@ Review commands included `shasum -a 256 scripts/acquire_ptbxl.py data/manifests/
 The decision applies to acquisition, file integrity and provenance. The [learning assessment](development_workflow.md#learning-assessment-after-publication) is pending and separate from acceptance. Additional active working time remains unreported.
 
 The ZIP occupied approximately 1.72 GiB of allocated space at acquisition. The lead may reclaim it after review while preserving the complete raw tree, checksum index and both original manifests. No files were removed during review. M1 still requires label, patient-separation and waveform checks and a separately authorized milestone gate.
+
+## CL-004 diagnostic label audit
+
+**2026-12-27 · Implementation and synthetic checks.** The lead approved [D-032 through D-037](decisions.md#cl-004-diagnostic-labels) and all 20 feature criteria. Codex recorded the [protocol revision](research_protocol.md#diagnostic-label-policy) before any real audit and implemented [mapping](../src/cardiolens/labels.py), [aggregation](../src/cardiolens/label_audit.py), the [local interface](../scripts/audit_labels.py) and two fixture suites. The working tree is based on `1c197155e0cec442b5a611ff63f33961813f9831`. That commit contains CL-003. Both reports identify the uncommitted implementation by its file fingerprints.
+
+| Feature-level check | Result |
+|---|---|
+| `.venv/bin/python -B scripts/audit_labels.py --help` | All three modes displayed on Python 3.11.15. |
+| `.venv/bin/python -B -m unittest discover -s tests -p 'test_label*.py' -v` | Initial 35-test run reported six fixture errors from an incomplete simulated runtime. The tests now exercise the actual provenance function with read-only Git responses simulated. Expanded suite passed 39 tests with no failures, errors or skips. |
+| `git diff --check`, `git diff --cached --exit-code`, `git ls-files -- data` and `git check-ignore -v` on planned outputs | No tracked whitespace errors or staged changes. Only the data README tracked. Derived CSVs, manifests and checksums ignored. |
+
+The [mapping fixtures](../tests/test_labels.py) and [audit fixtures](../tests/test_label_audit.py) cover policy boundaries, protected-fold isolation, deterministic targets, a 21,799-row artificial input, quarantine, tampering, interruption and privacy. The artificial input tests scale and arithmetic only. All three modes ran against synthetic metadata in temporary directories.
+
+### CL-004 evidence review
+
+**2026-12-27 · Technical review passed · Accepted by the project lead.** The lead reported successful preflight, generation, verification, manual fingerprint checks and Git privacy checks. The lead also reported separate ChatGPT review. Codex reviewed both original reports and compared them with the local files. The [sanitized archive](tasks/CL-004-label-audit.json) retains their common evidence once, both manifest digests and a [training-only source review](research_record.md#cl-004-training-annotation-review). Archive SHA-256 `5fd9d97d57d38356bdb11029e2201d486ec763bda9b412a19c627321f5d85519`. Active time unreported.
+
+| Lead command | Evidence |
+|---|---|
+| `.venv/bin/python -B scripts/audit_labels.py --preflight` | Passed per lead. This mode writes no manifest. |
+| `.venv/bin/python -B scripts/audit_labels.py --run` | Generated, run `385fae5d7e2c4a6f87bb7c65f7526972`. |
+| `.venv/bin/python -B scripts/audit_labels.py --verify-only` | Verified, run `9646f842d11841d797378430f4658646`. The linked generation ID and manifest SHA-256 matched. |
+
+Both runs used Python 3.11.15, Darwin arm64, and a dirty checkout of `1c197155e0cec442b5a611ff63f33961813f9831`. The script and two module SHA-256 values identify the actual CL-004 implementation. Verification repeated the generation algorithm in a separate process. The subsequent read-only review used a separate implementation for the training comparison.
+
+**2026-12-27 · Overwrite protection follow-up.** The lead reported another passing preflight and a refused generation attempt (`392fc5974d014731b29abf98fe12601e`) because outputs already existed. The [CLI](../scripts/audit_labels.py) checks for prior outputs before computing labels or writing any report. No manifest is expected for this refusal. The run ID comes from the lead's terminal observation. The original generation manifest, both CSVs and all three implementation files still match their recorded fingerprints.
+
+An additional local verification report (`420198f1da2349608e76d85779dd14c4`, SHA-256 `a2205dfd7a66fb4a79349259fd89d9ffaef938243139a2d3fca8f048a959c777`) also records a verified result. Only the verification ID and timestamps differ from the original verification report. Both point to the same generation. The archive retains the original successful pair. This follow-up required no new generation or change to eligibility.
+
+| Criterion | Disposition and evidence |
+|---|---|
+| AC-01 Metadata identity | Passed. Both CSV hashes match the publisher index anchored by CL-003. |
+| AC-02 Recording identity | Passed. 21,799 distinct source identifiers equal the disjoint union of the eligible and excluded identifier sets. |
+| AC-03 Parsing | Passed. Bounded dictionary syntax checks reject executable expressions, duplicate keys and invalid values in fixtures. No real quarantines. |
+| AC-04 Diagnostic eligibility | Passed. The independent lookup used the publisher's diagnostic flag and class field. All eligible training vectors agreed. |
+| AC-05 Binary order | Passed. All generated targets have five binary fields in NORM, MI, STTC, CD, HYP order and at least one positive. |
+| AC-06 Multi-label targets | Passed. Multiple distinct classes survive. Six NORM/CD recordings had two CD codes and one CD bit each. |
+| AC-07 Explicit NORM | Passed. Only the NORM code maps to that class in the catalog. All flagged training recordings contained it explicitly. Rhythm-only fixtures yielded no NORM. |
+| AC-08 Likelihood | Passed. Valid training diagnostics included 169 unknown (zero), 6,014 intermediate and 18,390 at 100. The counts reflect statements before deduplication. |
+| AC-09 Audit categories | Passed. Zero unknown codes or invalid diagnostic mappings. The training audit identified 24,260 non-diagnostic statements. |
+| AC-10 NORM overlaps | Passed. The original codes reproduced exactly the same 353 training flags. No clinical adjudication or label edits. |
+| AC-11 Reconciliation | Passed. 21,388 eligible + 411 excluded + 0 quarantined = 21,799. All 411 lacked an eligible diagnostic superclass. |
+| AC-12 Descriptive statistics | Passed. Independently computed counts, prevalence fractions and all 25 matrix entries agreed for 17,084 eligible training recordings. |
+| AC-13 Protected folds | Passed. Global checks were structural or eligibility checks. The source investigation filtered to folds 1–8 before annotation parsing. The training-isolation fixture passed. |
+| AC-14 Determinism | Passed. Source, implementation and output fingerprints matched on separate executions. Generation and verification evidence agreed exactly. |
+| AC-15 Verification integrity | Passed. Both original manifest hashes were independently calculated. Modification, stale evidence and interruption tests passed. |
+| AC-16 Privacy | Passed. Only the data README is tracked under data. Derived CSVs, checksum, manifests and private journal remain ignored. |
+| AC-17 Evidence | Passed. The archive reconciles with both local reports and the training-only review. No individual identifiers, source rows or individual vectors are included. |
+| AC-18 Scope | Passed. Source metadata fingerprints unchanged. No waveform, partition validation, acquisition simulation or model work. |
+| AC-19 Tests and discrepancies | Passed. All 39 feature fixtures passed again. No unresolved technical discrepancy. Annotation uncertainty is documented in the research record. |
+| AC-20 Lead acceptance | Passed. On 2026-12-27 the lead formally accepted the technical verification, investigation of all 353 training flags, sanitized archive and scientific limitations. D-032 through D-037 and all eligibility decisions stand. Feature acceptance remains provisional until M1 verification. |
+
+Review checks included `shasum -a 256 scripts/audit_labels.py src/cardiolens/{labels,label_audit}.py data/manifests/cl-004-*.json data/processed/ptb-xl/1.0.3/*.csv`, a read-only `.venv/bin/python -I -B -` comparison, `.venv/bin/python -B -m unittest discover -s tests -p 'test_label*.py' -q`, `git ls-files -- data`, `git check-ignore -v` on private outputs and `git diff --check`. The complete suite and formal scientific checks remain pending the M1 gate. CL-005 has not begun.

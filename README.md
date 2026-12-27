@@ -121,6 +121,8 @@ The dataset is distributed under CC BY 4.0 and is not bundled with this reposito
 
 Follow the [local acquisition and verification guide](data/README.md) for storage checks, attribution, recovery and evidence review. The complete release includes both resolutions. CardioLens uses only the original 500 Hz source for research.
 
+After acquisition, follow the [local diagnostic label audit](data/README.md#cl-004-diagnostic-label-audit). It produces five binary targets per eligible recording in the class order above. The [approved label policy](docs/research_protocol.md#diagnostic-label-policy) restricts descriptive label statistics to training folds 1–8. See the [training-only NORM overlap investigation](docs/research_record.md#cl-004-training-annotation-review) for the limits of these targets. Keep all recording-level outputs local.
+
 ## Technology Stack
 
 | Category | Technologies |
@@ -228,7 +230,8 @@ CardioLens maintains a structured record of research methodology, engineering de
 - [x] Colab environment verification
 - [x] M0 foundation verification
 - [x] PTB-XL acquisition and file integrity checks
-- [ ] Dataset preprocessing and M1 verification
+- [x] Diagnostic label generation and audit review
+- [ ] Patient separation, waveform checks and M1 verification
 - [ ] ECG acquisition simulation
 - [ ] Machine learning pipeline
 - [ ] Experimental benchmarking
@@ -237,7 +240,7 @@ CardioLens maintains a structured record of research methodology, engineering de
 - [ ] UI/UX design and refinement
 - [ ] Final verification and research documentation
 
-**Current status** — [M0 Foundation passed on 2026-12-26](docs/project_log.md#m0-foundation-verification). The project lead accepted [CL-003 dataset acquisition and provenance](docs/project_log.md#cl-003-evidence-review) on 2026-12-26. M1 verification remains pending. Scientific reproducibility remains untested.
+**Current status** — [M0 Foundation passed on 2026-12-26](docs/project_log.md#m0-foundation-verification). The project lead accepted [CL-003 dataset acquisition and provenance](docs/project_log.md#cl-003-evidence-review) on 2026-12-26 and [CL-004 diagnostic label mapping and audit](docs/project_log.md#cl-004-evidence-review) on 2026-12-27. The audit reconciled 21,388 eligible and 411 excluded recordings. M1 remains open. Scientific reproducibility remains untested.
 
 ## Limitations
 

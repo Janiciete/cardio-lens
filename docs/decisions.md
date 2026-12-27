@@ -38,11 +38,24 @@ This is the canonical record of decisions, not a transcript of conversations. ID
 | D-030 | Verify all published per-file SHA-256 entries and both resolutions against metadata paths. Record the independently fetched index fingerprint, local ZIP fingerprint, script fingerprint, base Git revision and working-tree state. | Counts alone can miss corruption. A local ZIP digest cannot establish publisher identity. A revision alone omits uncommitted work. Retain reviewed aggregate evidence only. | Lead approved 2026-12-26. [Both reports](tasks/CL-003-ptb-xl-provenance.json) agree. Independent local review confirmed every publisher-listed hash and the two reports’ linkage. [Lead accepted CL-003 on 2026-12-26](project_log.md#cl-003-evidence-review). |
 | D-031 | Keep technical learning reports and prepare multiple-choice topics for every completed feature. The lead decides acceptance on technical evidence. After personal publication, the lead requests repository verification and assessment in a separate conversation. | Separating feature acceptance from assessment avoids treating a successful implementation as evidence of individual understanding. Keep results, misconceptions and study recommendations private. | Lead approved 2026-12-26, starting with CL-003. [Assessment workflow](development_workflow.md#learning-assessment-after-publication) supplements D-020 and D-028. |
 
+### CL-004 diagnostic labels
+
+The lead approved these six policies on 2026-12-27 before the first real label audit. They implement D-003 and D-004. See the [protocol](research_protocol.md#diagnostic-label-policy) and [verification record](project_log.md#cl-004-diagnostic-label-audit). On the same day the lead [accepted CL-004](project_log.md#cl-004-evidence-review) after reviewing the [aggregate evidence](tasks/CL-004-label-audit.json) and [training annotations](research_record.md#cl-004-training-annotation-review). All six policies and recording eligibility decisions remain unchanged. The 353 NORM overlaps are review flags. Clinical consistency remains unadjudicated.
+
+| ID | Approved policy | Rationale and alternative considered |
+|---|---|---|
+| D-032 | Map eligible diagnostic statements by presence at any finite numeric likelihood in [0, 100]. Audit zero (unknown), intermediate and 100 separately. No weighting or likelihood features. | A positive-only rule would discard explicit annotations of unknown likelihood. A confidence threshold would change the cohort. |
+| D-033 | Ignore unknown codes for mapping, retain other valid labels and flag unknown occurrences for investigation before acceptance. | Dropping the whole recording could suppress valid evidence. |
+| D-034 | Keep explicit NORM alongside other diagnostic classes and flag the combination for review. | Removing one label or the recording would impose an unapproved precedence rule. |
+| D-035 | Quarantine malformed annotations and invalid records. Resolve and document every case before acceptance. | Treating parse failures as negative labels or ordinary exclusions would hide data problems. |
+| D-036 | Unresolved invalid or missing diagnostic superclass mappings block verification, including errors in unused diagnostic entries. | Ignoring them would silently alter the mapping vocabulary. |
+| D-037 | Apply the same frozen rules to every recording. Reconcile structure and eligibility globally. Restrict label statistics, including prevalence, co-occurrence and contradiction summaries, to folds 1–8. | Pooled label statistics could expose information from validation fold 9 or held-out fold 10. No tuning or policy revision using those distributions. |
+
 ## How to add a decision
 Record date/phase, ID, question, alternatives and trade-offs, chosen approach, approval by project lead, verification plan, actual evidence/status and any superseded decision. Minor code refactors without a meaningful trade-off need not get separate decision IDs; material assumptions, exclusions, metric changes, experimental outcomes and deviations do.
 
 ## Open research choices
-- Actual label eligibility/audit, diagnostics mapping and split checks.
+- Clinical annotation uncertainty remains a limitation. Any adjudication or change to D-032 through D-037 requires separate approval. Patient separation remains a later check.
 - Quantizer implementation/boundary rules and final training-validated range; precise resampling behavior.
 - Feature set, model parameters, class threshold policy, undefined metrics, validation selection and pilot resource budget.
 - Finalists, uncertainty strategy, optional CNN/noise experiment scope and deployment artifact policy.

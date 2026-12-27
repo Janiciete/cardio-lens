@@ -38,6 +38,59 @@ The metadata referenced 21,799 distinct recording IDs, each with a header and da
 
 These observations establish the integrity of this local release. The approved 500 Hz research input remains unchanged. Patient counts, diagnostic eligibility, patient separation, waveform characteristics and research outcomes were outside this review. No scientific methodology changed. Active time unreported.
 
+## CL-004 diagnostic label policy freeze (2026-12-27)
+
+The lead approved [D-032 through D-037](decisions.md#cl-004-diagnostic-labels) before execution on real recordings. [Protocol v1.2](research_protocol.md#diagnostic-label-policy) records the target definition, treatment of uncertainty and review rules. The [publisher](https://physionet.org/content/ptb-xl/1.0.3/) uses zero for unknown likelihood. Presence-based mapping preserves that annotation without assigning a confidence weight. An explicit normal label can coexist with another class and must be flagged for review.
+
+Codex implemented the metadata procedure and ran [synthetic checks](project_log.md#cl-004-diagnostic-label-audit). The approved inputs are the two original CSV files from the verified CL-003 release. At policy freeze, the source inventory of 21,799 recordings was known and the audit outcomes were unknown.
+
+## CL-004 training annotation review
+
+**2026-12-27 · PTB-XL v1.0.3 · D-032 through D-037**
+
+The lead generated and verified the labels. The [technical review](project_log.md#cl-004-evidence-review) accounted for all source recordings. Of 21,799, 21,388 had eligible targets, 411 lacked an eligible diagnostic class and none were quarantined. No unknown codes were reported. Only these structural and eligibility checks apply across the full cohort. All label statistics below describe training folds 1–8. The [aggregate archive](tasks/CL-004-label-audit.json) includes the complete co-occurrence matrix.
+
+### Independent source comparison
+
+To test for a shared implementation error, Codex used a separate in-memory check without importing the label modules. The check filtered on `strat_fold` before parsing any training annotations with `ast.literal_eval` from the checksum-verified source. It joined exact statement keys to the first column of `scp_statements.csv`, kept rows with numeric `diagnostic == 1`, and formed a set of `diagnostic_class` values per recording. It compared every training vector and the set of flagged recordings with the local outputs. No identifiers or per-record examples were retained in public evidence.
+
+All 17,084 eligible training vectors agreed. For each class, the check divided its recording count by 17,084 and recomputed pair counts using intersections of the recording sets. All 25 matrix entries matched, including diagonal counts. Each percentage uses the same denominator. Multiple labels can apply to one recording.
+
+| Class | Training recordings | Prevalence |
+|---|---:|---:|
+| NORM | 7,596 | 44.46% |
+| MI | 4,379 | 25.63% |
+| STTC | 4,186 | 24.50% |
+| CD | 3,907 | 22.87% |
+| HYP | 2,119 | 12.40% |
+
+### What produced the NORM flags
+
+All **353** flagged training recordings (2.07% of eligible training recordings) contain the literal `NORM` code and at least one other diagnostic superclass in the source. The independently reconstructed and generated flag sets matched exactly. NORM paired with CD 332 times, STTC 24, HYP twice and MI once. The 359 pair memberships cover 353 distinct recordings because 348 have one additional class, four have two, and one has three.
+
+CD accounts for 332 of the 353 flags (94.05%). For 327 of those 332, CD was the only additional superclass. The following are source code occurrences within the NORM/CD group, using the [publisher's statement definitions](https://physionet.org/content/ptb-xl/1.0.3/scp_statements.csv).
+
+| SCP code | Publisher description, abbreviated | Occurrences |
+|---|---|---:|
+| IRBBB | Incomplete right bundle branch block | 203 |
+| IVCD | Nonspecific intraventricular conduction disturbance | 80 |
+| 1AVB | First-degree AV block | 32 |
+| LAFB | Left anterior fascicular block | 17 |
+| LPFB | Left posterior fascicular block | 5 |
+| 2AVB | Second-degree AV block | 1 |
+
+Six recordings had two CD statements, giving 338 code occurrences and 332 distinct CD memberships. None of these CD statements had likelihood zero. In 326 recordings at least one CD statement had likelihood 100. In 116 both NORM and at least one CD statement carried 100. Thus retaining unknown likelihoods does not explain the CD overlaps. A score of 100 is an annotation value and cannot establish clinical correctness.
+
+The 24 NORM/STTC pairs came from `NST_` (22), `NDT` (1) and `EL` (1). All 22 `NST_` occurrences in this group had unknown likelihood. In 20 flagged recordings every additional diagnostic statement had unknown likelihood. The publisher marks both `NST_` and `NDT` as diagnostic and form statements. The diagnostic flag controls inclusion even when a description or another category could suggest otherwise. The HYP overlaps came from `LVH` and `LAO/LAE`, and the MI overlap from `IMI`. No extra exclusions were made.
+
+### Interpretation and limits
+
+The result identifies co-annotations in published metadata. A normal statement paired with a second diagnostic label raises a review question. These fields alone cannot distinguish annotation mistakes, differing reporting conventions or clinically compatible observations. No genuine clinical inconsistency has been established. Other superclass pairs are permitted in a multi-label task. For example, 418 of 1,434 MI/CD overlaps had both `ASMI` and `LAFB`, and 943 of 1,222 STTC/HYP overlaps had `ISC_` and `LVH`. These examples trace class pairs to underlying codes without adjudicating diagnoses.
+
+The audit establishes agreement with the frozen mapping. Both reconstructions depend on the same publisher taxonomy. Reference-label uncertainty may affect downstream evaluation even with perfect implementation fidelity. Preserve the labels and flags. No held-out distribution analysis, clinical report review, waveform interpretation, patient-separation check or experiment was performed. Clinical adjudication or methodological changes require a separate decision. Active time unreported.
+
+**2026-12-27 · [CL-004 accepted](project_log.md#cl-004-evidence-review).** The lead accepted the investigation and its limitations. All 353 flagged training recordings retain their original mapped labels. The eligible cohort remains 21,388 recordings with 411 excluded and zero quarantines. M1 verification remains pending.
+
 ## Append a research session
 - Date / session ID:
 - Research question or engineering objective:
