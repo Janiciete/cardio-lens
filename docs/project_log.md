@@ -51,6 +51,8 @@ The original target was 48 active hours. The lead reported 6 hours through the c
 | 2026-12-26 | CL-002 notebook preparation and local checks with Codex assistance | Not reported | [Local notebook checks](#local-notebook-checks) |
 | 2026-12-26 | Lead ran the revised notebook in Colab and accepted CL-002 after evidence review | Not reported | [Hosted run cl-002-dxyzo07y](#accepted-hosted-run) |
 | 2026-12-26 | Lead authorized formal M0 verification. Codex ran the local suite and reviewed the archived Colab evidence. | Not reported | [M0 passed](#m0-foundation-verification) |
+| 2026-12-26 | Lead approved M0 publication. Codex executed the Git operations under one-time authorization. | Not reported | [Release commit](https://github.com/Janiciete/cardio-lens/commit/b0ddcffed428eb3429e2b3ed2790801f96860fc5) and annotated tag `v0.1.0-m0` |
+| 2026-12-26 | Lead confirmed sole Git write ownership and approved learning and service review practices. Codex updated the workflow. | Not reported | [D-027 and D-028](decisions.md) |
 
 ## Next task
 
