@@ -1,0 +1,75 @@
+{
+  "task": "CL-003",
+  "scope": "PTB-XL release provenance, metadata paths and byte integrity",
+  "source": {
+    "dataset": "PTB-XL",
+    "version": "1.0.3",
+    "research_source_hz": 500,
+    "doi": "10.13026/kfzx-aw45",
+    "license": "CC-BY-4.0",
+    "release_url": "https://physionet.org/content/ptb-xl/1.0.3/",
+    "zip_url": "https://physionet.org/content/ptb-xl/get-zip/1.0.3/",
+    "allowed_zip_object_url": "https://physionet-open.s3.amazonaws.com/ptb-xl/ptb-xl-1.0.3.zip",
+    "publisher_index_url": "https://physionet.org/files/ptb-xl/1.0.3/SHA256SUMS.txt"
+  },
+  "implementation": {
+    "base_git_head": "710f77d99815823081709deffca2cacd36f5e8ce",
+    "working_tree": "dirty",
+    "script_state": "untracked",
+    "script_sha256": "e90ade12c1912f3c2905af0cca6a03c2af76081b2a196f8bd91eda24d8f83b2d",
+    "python": "3.11.15",
+    "os": "Darwin",
+    "architecture": "arm64"
+  },
+  "acquisition": {
+    "run_id": "35e43591ab1e42f399bcbd9d5af75022",
+    "mode": "acquire",
+    "started_utc": "2026-12-27T06:00:53.664098+00:00",
+    "finished_utc": "2026-12-27T06:03:32.419744+00:00",
+    "result": "passed",
+    "manifest_sha256": "3678642564644b71abdd6d3a732104941e893b1926900a6fde43c823bfccec61"
+  },
+  "verification": {
+    "run_id": "a0d9daefa073497e962eff51ab2ba9ad",
+    "mode": "verify",
+    "started_utc": "2026-12-27T06:04:02.732527+00:00",
+    "finished_utc": "2026-12-27T06:04:19.199326+00:00",
+    "result": "passed",
+    "manifest_sha256": "15c7c88aa1c736c14120468ddeb648fff8a37d71c9b292e0af1e1aac97ec987e",
+    "acquisition_run_id": "35e43591ab1e42f399bcbd9d5af75022",
+    "acquisition_manifest_sha256": "3678642564644b71abdd6d3a732104941e893b1926900a6fde43c823bfccec61"
+  },
+  "fingerprints": {
+    "publisher_index_sha256": "b7224b92b341511ec3ceb13dc6652079b2c36a06504bcb49506f157f51dc695d",
+    "local_zip_sha256": "2d98687a9c69c8df03dbd69e0c569b3363981a0f667861c279c747d4aec29812"
+  },
+  "archive": {
+    "zip_bytes": 1839504686,
+    "zip_allocated_bytes": 1846542336,
+    "zip_members": 87204,
+    "zip_includes_index": true,
+    "filesystem_block_bytes": 4096,
+    "estimated_peak_bytes": 5255774208
+  },
+  "inventory": {
+    "expected_records": 21799,
+    "metadata_records": 21799,
+    "files": 87204,
+    "pairs_500_hz": 21799,
+    "pairs_100_hz": 21799,
+    "verified_sha256": 87203,
+    "checksum_mismatches": 0,
+    "missing_files": 0,
+    "unexpected_files": 0,
+    "raw_file_bytes": 3181524022,
+    "raw_allocated_file_bytes": 3409039360
+  },
+  "review": {
+    "linkage_matched": true,
+    "embedded_index_matched": true,
+    "inventory_matched": true,
+    "local_zip_fingerprint_matched": true,
+    "files_rehashed": 87203,
+    "mismatches": 0
+  }
+}

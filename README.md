@@ -99,7 +99,7 @@ flowchart TD
 
 ## Dataset
 
-CardioLens will use the PTB-XL Electrocardiography Dataset, version 1.0.3.
+CardioLens uses PTB-XL version 1.0.3. The table summarizes publisher specifications. Local acquisition checks confirmed the recording count.
 
 | Dataset characteristic | Description |
 | --- | --- |
@@ -118,6 +118,8 @@ The proposed dataset partition follows the recommended PTB-XL folds:
 Source: [PTB-XL — PhysioNet](https://physionet.org/content/ptb-xl/1.0.3/)
 
 The dataset is distributed under CC BY 4.0 and is not bundled with this repository.
+
+Follow the [local acquisition and verification guide](data/README.md) for storage checks, attribution, recovery and evidence review. The complete release includes both resolutions. CardioLens uses only the original 500 Hz source for research.
 
 ## Technology Stack
 
@@ -225,7 +227,8 @@ CardioLens maintains a structured record of research methodology, engineering de
 - [x] Local environment and configuration smoke tests
 - [x] Colab environment verification
 - [x] M0 foundation verification
-- [ ] Dataset acquisition and preprocessing
+- [x] PTB-XL acquisition and file integrity checks
+- [ ] Dataset preprocessing and M1 verification
 - [ ] ECG acquisition simulation
 - [ ] Machine learning pipeline
 - [ ] Experimental benchmarking
@@ -234,7 +237,7 @@ CardioLens maintains a structured record of research methodology, engineering de
 - [ ] UI/UX design and refinement
 - [ ] Final verification and research documentation
 
-**Current status:** [M0 Foundation passed on 2026-12-26](docs/project_log.md#m0-foundation-verification). Both environments passed the eight dependency imports and four configuration tests. Dataset work has yet to begin. Scientific reproducibility remains untested.
+**Current status** — [M0 Foundation passed on 2026-12-26](docs/project_log.md#m0-foundation-verification). The project lead accepted [CL-003 dataset acquisition and provenance](docs/project_log.md#cl-003-evidence-review) on 2026-12-26. M1 verification remains pending. Scientific reproducibility remains untested.
 
 ## Limitations
 

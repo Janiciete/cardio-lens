@@ -1,6 +1,6 @@
 # CardioLens roadmap
 
-The starter is public and all three learning sections are approved. The lead accepted [CL-001](project_log.md#cl-001-local-verification) and [CL-002](project_log.md#accepted-hosted-run). [M0 Foundation](project_log.md#m0-foundation-verification) passed on 2026-12-26. CL-003 awaits scope approval. Dataset acquisition, training and experimental evaluation have yet to begin. The 42-hour estimate dates to the curriculum checkpoint. Additional active hours were unreported.
+The starter is public and all three learning sections are approved. The lead accepted [CL-001](project_log.md#cl-001-local-verification) and [CL-002](project_log.md#accepted-hosted-run). [M0 Foundation](project_log.md#m0-foundation-verification) passed on 2026-12-26. The lead accepted [CL-003](project_log.md#cl-003-evidence-review) on 2026-12-26. M1 remains open. Training and experimental evaluation have yet to begin. The 42-hour estimate dates to the curriculum checkpoint. Additional active hours were unreported.
 
 Future features require separate approval. Split any row further if it exceeds 30–90 minutes of project-lead active work.
 
@@ -8,7 +8,7 @@ Future features require separate approval. Split any row further if it exceeds 3
 |---|---|---|
 | M0: Foundation | CL-001 — Verify local repo, Python environment and starter config | Accepted by the lead. Local evidence recorded and implementation published at `03ca886`. |
 | M0 | CL-002 — Verify Colab setup against the published starter | Accepted 2026-12-26. [Run cl-002-dxyzo07y](tasks/CL-002-colab-verification.json) passed against `03ca886`. [Snapshot](../requirements-colab.txt) reviewed. |
-| M1: Data | CL-003 — Document and verify PTB-XL acquisition and provenance | Dataset version, citations, expected paths and record manifest |
+| M1: Data | CL-003 — Document and verify PTB-XL acquisition and provenance | Accepted 2026-12-26. [All 17 criteria satisfied](project_log.md#cl-003-evidence-review). [Aggregate evidence](tasks/CL-003-ptb-xl-provenance.json) archived. |
 | M1 | CL-004 — Diagnostic label mapping and audit | Exact five-class order; invalid/unknown codes, exclusions, contradictions and prevalence reported |
 | M1 | CL-005 — Patient-disjoint partitions and waveform ingestion | Verify patient independence; correct units, lead names/order, shape, sampling and fold counts |
 | M2: Acquisition | CL-006 — Lead selection and configuration enumeration | 27 unique configurations and reproducible lead selection |
@@ -30,7 +30,7 @@ Future features require separate approval. Split any row further if it exceeds 3
 ## Milestone gates
 
 - **M0** passed on 2026-12-26. The [formal verification record](project_log.md#m0-foundation-verification) covers the local test suite, archived Colab run, source and configuration checks, snapshot reconciliation and repository review.
-- **M1**: actual dataset counts, eligible labels, patient disjointness, waveform units/shape (no benchmark before this).
+- **M1** remains open. CL-003 confirmed the recording inventory. Label eligibility, patient disjointness, waveform units and shape, and formal milestone verification remain outstanding. No benchmark before this gate.
 - **M2**: signal-processing unit/integration checks, training clipping audit, grid and resource math.
 - **M3**: model workflow and metrics checks on controlled fixtures/pilot; no test-fold tuning.
 - **M4**: run reproducibility, validation-only selection, held-out finalist report, assumptions and uncertainty.

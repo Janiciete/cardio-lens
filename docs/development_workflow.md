@@ -8,7 +8,7 @@ Approved at the final curriculum checkpoint. The project lead controls scope, ap
 2. **Propose.** Select one feature from the roadmap, estimated at 30–90 minutes of active project-lead time. State task ID, research purpose, scope and non-goals, files likely affected, dependencies, acceptance criteria, test cases and any scientific or technical decisions requiring approval. Include the [service assessment](#service-assessment). Ask for approval and stop. The lead may revise the proposal.
 3. **Implement.** Only after approval, create or modify the scoped code, tests, and documentation. Avoid premature complexity or unrelated refactoring. Keep scientific methods aligned with the approved record. If something outside scope is necessary, pause and request approval.
 4. **Review.** Inspect the actual diff and provide a 3–4-minute summary using the format below. Clearly distinguish verified behavior from expected behavior. Do not claim a passing check that was not performed.
-5. **Accept.** Ask the project lead to approve, request changes, or defer. Record acceptance in the research/project record when appropriate. The lead reviews the diff and personally commits/pushes approved work. Feature acceptance is provisional pending the milestone gate.
+5. **Accept.** Ask the project lead to decide on the technical evidence. Record approval, requested changes or deferral. After acceptance, provide the manual Git handoff. The lead reviews the diff and personally commits and pushes approved work. Feature acceptance remains provisional pending the milestone gate. [Learning assessment](#learning-assessment-after-publication) takes place separately.
 6. **Milestone verification.** After the features belonging to a milestone are implemented, ask approval to run the planned full suite and integration/scientific checks. Record exact commands, environment, pass/fail counts, output or result paths, and limitations. Fix failures in separately agreed scopes; rerun failed and regression checks. Only then mark that milestone verified and move to dependent work.
 
 ## AI fluency in practice
@@ -48,6 +48,12 @@ Deliver this report in the conversation for each feature and milestone. Aim for 
 - **Verification:** commands actually run, exact results and known gaps; distinguish unit, integration, scientific and milestone checks.
 - **Interview takeaway:** concise explanation the project lead can defend, including a trade-off or limitation.
 - **Decision:** request approval and indicate one likely subsequent task, without implementing it.
+
+## Learning assessment after publication
+
+Keep the technical report and dated private journal entry for each feature. Prepare multiple-choice assessment topics based on the completed work, covering programming, engineering, research methodology, troubleshooting and technical decisions. Record the assessment as pending. No quiz responses are required in Codex for acceptance or publication.
+
+After personally committing and pushing the feature, the lead requests a repository review in a separate ChatGPT conversation. ChatGPT verifies the published changes before administering the assessment. Keep the assessment pending until the lead supplies results. Then append the reported results, misconceptions and recommended study topics to the private journal. Limit any claims about understanding to what the assessment supports. Keep personal assessment records out of the public repository.
 
 ## Shared project documentation vs private learning
 

@@ -2,7 +2,7 @@
 
 ## Status
 
-Phase 1 — Research MVP. [M0 Foundation passed](#m0-foundation-verification) on 2026-12-26. CL-003 awaits scope approval.
+Phase 1 — Research MVP. [M0 Foundation passed](#m0-foundation-verification) on 2026-12-26. The lead accepted [CL-003 dataset acquisition and provenance](#cl-003-evidence-review) on 2026-12-26. M1 remains open.
 
 - [x] Product vision and constraints established.
 - [x] Research scope approved: multi-label five-superclass classification, research reproducibility, local + Colab.
@@ -15,7 +15,8 @@ Phase 1 — Research MVP. [M0 Foundation passed](#m0-foundation-verification) on
 - [x] Project lead accepted and published CL-001.
 - [x] CL-002 hosted execution and evidence review passed. Project lead accepted CL-002.
 - [x] M0 foundation verification passed.
-- [ ] Dataset acquisition and preprocessing.
+- [x] CL-003 accepted after PTB-XL acquisition, integrity checks and evidence review.
+- [ ] Dataset preprocessing and M1 verification.
 - [ ] Acquisition simulation.
 - [ ] Baseline training and benchmarking.
 - [ ] Design-space exploration and optimization.
@@ -53,10 +54,13 @@ The original target was 48 active hours. The lead reported 6 hours through the c
 | 2026-12-26 | Lead authorized formal M0 verification. Codex ran the local suite and reviewed the archived Colab evidence. | Not reported | [M0 passed](#m0-foundation-verification) |
 | 2026-12-26 | Lead approved M0 publication. Codex executed the Git operations under one-time authorization. | Not reported | [Release commit](https://github.com/Janiciete/cardio-lens/commit/b0ddcffed428eb3429e2b3ed2790801f96860fc5) and annotated tag `v0.1.0-m0` |
 | 2026-12-26 | Lead confirmed sole Git write ownership and approved learning and service review practices. Codex updated the workflow. | Not reported | [D-027 and D-028](decisions.md) |
+| 2026-12-26 | Lead approved CL-003. Codex implemented local acquisition tooling and ran offline fixture checks. | Not reported | [Feature checks](#cl-003-acquisition-tooling) |
+| 2026-12-26 | Lead acquired PTB-XL and ran independent verification after the ZIP redirect fix. Codex reviewed the local artifacts. | Not reported | [CL-003 evidence](#cl-003-evidence-review) |
+| 2026-12-26 | Lead formally accepted CL-003 and approved separate learning assessments after publication. | Not reported | [AC-17](#cl-003-evidence-review) and [D-031](decisions.md) |
 
-## Next task
+## Current status
 
-CL-003 covers PTB-XL acquisition and provenance. Work has not started and requires the lead's approval of the scope. The software license remains open (D-024).
+The lead accepted CL-003 on the technical evidence and retains responsibility for publication. CL-004 has not started and requires separate scope approval. The M1 gate remains pending. The software license remains open (D-024).
 
 ## Starter v2 verification (2026-12-26, preparation environment)
 - `python -m unittest discover -s tests -v`: 4 passed, 0 failures. Tests cover configured fold sets, factorial grid/lead sets, reference raw rate, and ADC bounds. They do not test actual patients, signals, RF performance, or application behavior.
@@ -181,3 +185,72 @@ The command `shasum -a 256 requirements-local-macos-arm64.txt requirements-colab
 - The eight pending files comprise five documentation files, the notebook and two Colab artifacts. The notebook passed schema and syntax checks and had no saved outputs. Relative documentation links resolved. The review found no unintended changes, private assistant files, credentials, raw ECG files or model artifacts among the files intended for Git.
 - Configuration review against protocol v1.1 confirmed the dataset version, fold assignments, class order, lead sets, sampling rates, bit depths, reference, objectives and model baselines. The ±10 mV range remains provisional pending training-only clipping assessment.
 - M0 establishes environment compatibility for these checks. Neither snapshot was used for a clean rebuild at this gate. No ECG data were accessed. Patient separation, waveform fidelity, numerical agreement, model performance and experimental reproducibility remain untested. The open software license decision does not block M0.
+
+## CL-003 acquisition tooling
+
+**2026-12-26 · Initial implementation · D-029 and D-030.** The lead approved the scope and reserved real execution, review and Git writes. Codex prepared the [script](../scripts/acquire_ptbxl.py), [fixtures](../tests/test_acquire_ptbxl.py) and [runbook](../data/README.md) using the standard library. The implementation was uncommitted on base `710f77d99815823081709deffca2cacd36f5e8ce` during these checks. The base revision does not contain this script.
+
+| Local check on macOS arm64, Python 3.11.15 | Observation |
+|---|---|
+| `.venv/bin/python scripts/acquire_ptbxl.py --help` | All three modes and the local-only confirmation option displayed. |
+| `.venv/bin/python -m unittest discover -s tests -p 'test_acquire_ptbxl.py' -v` | Initial 23-test run had seven errors from temporary report path formatting and the ZIP link fixture. Both corrected. Expanded suite passed 27 tests, zero failures, errors or skips. |
+| `shasum -a 256 scripts/acquire_ptbxl.py` | Local script SHA-256 `ceffd277d8a52298666266a617d79afdee3c0b6137bafb6ae4273b7cfa924c46`. Record the actual run fingerprint separately. |
+| `git diff --check`, `git status --short`, `git ls-files -- data` and representative `git check-ignore -v` paths | No tracked whitespace issues. Only the data README tracked under data. Representative archive, temporary, waveform, metadata and manifest paths ignored. |
+
+The tests simulate network responses and filesystem capacity in temporary directories. They check interrupted transfers, extraction safety, inventory coverage, per-file integrity, metadata paths, provenance and fresh offline verification. A generated 87,203-entry index matches the published index size. This arithmetic does not confirm the contents of the publisher's index.
+
+The repository is under Desktop. Directory checks cannot establish whether synchronization is disabled. The lead must confirm local-only storage before acquisition. No actual dataset, checksum list or archive was downloaded. At that stage, lead execution and evidence review were pending. Active time unreported.
+
+### CL-003 first acquisition attempt and ZIP redirect fix
+
+**2026-12-26 · Failed run `608a71e71fa040a581b16bfa76f4326d` · Resolved on retry.** The lead ran `.venv/bin/python scripts/acquire_ptbxl.py --acquire --confirm-local-only`. Preflight passed on Python 3.11.15 with 20.34 GiB free. The checksum index passed parsing before ZIP transfer failed with “Unexpected redirect or content encoding.” No successful manifest was produced. Inspection found empty download and staging directories, no ZIP, partial bytes or ETag, and no extracted files. No cleanup or resume was attempted.
+
+Codex checked the bounded [release HTML](https://physionet.org/content/ptb-xl/1.0.3/) and inspected each endpoint separately with `curl --head --max-redirs 0` requesting identity encoding. The previous static ZIP URL returned HTTP 301 to the [current release link](https://physionet.org/content/ptb-xl/get-zip/1.0.3/). That link returned HTTP 302 to `https://physionet-open.s3.amazonaws.com/ptb-xl/ptb-xl-1.0.3.zip`. The object returned HTTP 200, binary/octet-stream, 1,839,504,686 bytes, an ETag and byte-range support. No Content-Encoding was present. The checksum URL returned 200 directly (text/plain, 8,284,204 bytes). The original client followed redirects automatically and rejected the different final URL. Earlier fixtures mocked the entire fetch function, leaving this behavior untested.
+
+The updated client starts at the published link and checks the status, source and exact destination before allowing that single hop. The checksum request remains direct. HTTPS validation, identity encoding, resume validators, storage limits and per-file SHA-256 checks remain in force.
+
+| Check | Result |
+|---|---|
+| `.venv/bin/python -m unittest discover -s tests -p 'test_acquire_ptbxl.py' -v` | 35 passed including eight offline HTTP regressions. Zero failures, errors or skips. |
+| Patched handler with HTTPS HEAD and `fetch(ZIP_URL, {"Range": "bytes=0-29"})` | Both HEAD checks returned 200. ZIP range returned 206 and `Content-Range: bytes 0-29/1839504686`. Closed after headers without reading or saving the ZIP body. |
+| `.venv/bin/python scripts/acquire_ptbxl.py --preflight` | Offline check passed with 20.34 GiB free. Desktop sync confirmation still applies. |
+| `shasum -a 256 scripts/acquire_ptbxl.py` | Updated SHA-256 `e90ade12c1912f3c2905af0cca6a03c2af76081b2a196f8bd91eda24d8f83b2d`. Untracked script on dirty base `710f77d99815823081709deffca2cacd36f5e8ce`. |
+
+The fix was ready for the lead to retry acquisition and run verification. Active time unreported.
+
+### CL-003 evidence review
+
+**2026-12-26 Pacific time · 2026-12-27 UTC · Accepted by the project lead.** The lead ran the [documented procedure](../data/README.md) with the corrected script and reported a separate ChatGPT review. Codex checked both original local reports and the dataset read-only. The [sanitized evidence](tasks/CL-003-ptb-xl-provenance.json) includes aggregate counts, source and implementation identifiers, timestamps and fingerprints. Its SHA-256 is `46193efd3f4d95a8be74f87746331a4d88c4deb1b42627659ad74eb0da9646f4`. Original reports remain local. Active working time was unreported.
+
+| Lead command | Run ID | Result |
+|---|---|---|
+| `.venv/bin/python scripts/acquire_ptbxl.py --acquire --confirm-local-only` | `35e43591ab1e42f399bcbd9d5af75022` | Passed in 158.76 s elapsed |
+| `.venv/bin/python scripts/acquire_ptbxl.py --verify-only` | `a0d9daefa073497e962eff51ab2ba9ad` | Passed in 16.47 s elapsed |
+
+Both runs used Python 3.11.15 on macOS arm64. The script fingerprint matched the redirect fix above. The working tree was dirty and the script untracked. The recorded base commit alone cannot reproduce the script.
+
+| Criterion | Evidence and disposition |
+|---|---|
+| AC-01 Source | Passed. Both runs identify PhysioNet PTB-XL 1.0.3, DOI `10.13026/kfzx-aw45`, and matching source URLs. |
+| AC-02 Acquisition | Passed. The lead completed the documented acquisition and offline rerun. A second full download was unnecessary. |
+| AC-03 Storage | Passed. 20.34 GiB free initially and 15.45 GiB after acquisition. Estimated peak allocation 4.89 GiB within 6 GiB. The 10 GiB reserve and insufficient-space checks passed. |
+| AC-04 Structure | Passed. Both waveform directories, seven supporting files and the checksum index matched the ZIP inventory. |
+| AC-05 Metadata | Passed. 21,799 distinct recording IDs, all with matching paths for both resolutions. |
+| AC-06 Originals | Passed. 21,799 header/data pairs in the 500 Hz tree. |
+| AC-07 Copies | Passed. 21,799 header/data pairs in the 100 Hz tree. |
+| AC-08 Integrity | Passed. All 87,203 publisher-listed files rehashed with zero mismatches. The ZIP's embedded index matched the separately retrieved index. |
+| AC-09 Completeness | Passed. 87,204 source files including the index, zero missing, duplicate or unexpected files. |
+| AC-10 Preservation | Passed. The local source bytes matched publisher hashes. The standalone index matched the embedded copy byte for byte. |
+| AC-11 Provenance | Passed. The verification report references the acquisition ID and exact manifest SHA-256. Script, ZIP and index hashes matched on disk. |
+| AC-12 Attribution | Passed. The [runbook](../data/README.md#attribution) cites the dataset, paper and PhysioNet. The preserved license states CC BY 4.0. |
+| AC-13 Git privacy | Passed. Only the data README is tracked under data. The ZIP, raw files, original manifests and private journal remain ignored. |
+| AC-14 Failure handling | Passed. All 35 fixtures passed again, including interrupted transfers, unsafe redirects, invalid archives, corruption and stale success. The initial real failure stopped before writing ZIP bytes. |
+| AC-15 Repeat verification | Passed. A distinct later run independently rehashed the source tree offline against the retained index. |
+| AC-16 Scope | Passed. No changes to the protocol, configuration or training code. No diagnostic, partition or waveform analysis. |
+| AC-17 Lead acceptance | Passed. The lead explicitly accepted CL-003 on 2026-12-26 after reviewing the technical evidence. All 17 feature criteria are satisfied. Acceptance remains provisional until M1 verification. |
+
+Review commands included `shasum -a 256 scripts/acquire_ptbxl.py data/manifests/*.json data/raw/ptb-xl/1.0.3/SHA256SUMS.txt`, `.venv/bin/python -m unittest discover -s tests -p 'test_acquire_ptbxl.py' -v`, `git ls-files -- data`, `git check-ignore -v` on representative paths and `git diff --check`. A separate read-only `.venv/bin/python -I -B -` audit used the standard library to compare manifest fields, hash the ZIP and extracted files, compare ZIP names and the embedded index, and reconcile recording references with the inventory. It created no additional run or raw artifacts.
+
+The decision applies to acquisition, file integrity and provenance. The [learning assessment](development_workflow.md#learning-assessment-after-publication) is pending and separate from acceptance. Additional active working time remains unreported.
+
+The ZIP occupied approximately 1.72 GiB of allocated space at acquisition. The lead may reclaim it after review while preserving the complete raw tree, checksum index and both original manifests. No files were removed during review. M1 still requires label, patient-separation and waveform checks and a separately authorized milestone gate.

@@ -24,6 +24,20 @@ A chronological research notebook documenting the human-led engineering and scie
 - The lead authorized formal verification and [M0 passed on 2026-12-26](project_log.md#m0-foundation-verification). The local suite and archived Colab evidence agreed on all four configuration tests. [Five shared package versions differed](project_log.md#environment-comparison). Future experiments must record the environment used and assess numerical agreement for relevant outputs.
 - The checks establish environment compatibility. No ECG analysis, training or assessment of experimental reproducibility has been performed. CL-002 and M0 active hours were unreported.
 
+## CL-003 acquisition preparation (2026-12-26)
+
+The lead approved local acquisition of the complete PhysioNet PTB-XL 1.0.3 release (D-029, D-030). Storing both resolutions preserves the published inventory. Only the original 500 Hz recordings are eligible as research inputs under D-002. No protocol or configuration changes were made.
+
+Codex implemented the [procedure](../data/README.md) and ran [synthetic checks](project_log.md#cl-003-acquisition-tooling). The expected 21,799 records and corresponding file counts come from release documentation. At preparation time, observed counts and integrity results were pending. No label, partition, signal or experimental claims follow from these checks. Active time unreported.
+
+## CL-003 source integrity review (2026-12-26 local)
+
+The lead executed acquisition and a separate offline verification after the publisher redirect fix. The [aggregate evidence](tasks/CL-003-ptb-xl-provenance.json) preserves UTC times, source identifiers, the script fingerprint, both report hashes and their linkage. The base Git commit preceded the untracked script (D-029, D-030).
+
+The metadata referenced 21,799 distinct recording IDs, each with a header and data file at both resolutions. The two resolutions describe the same collection. A separate read-only review matched 87,203 publisher checksums and the embedded checksum index. On 2026-12-26 the project lead formally accepted CL-003 after [reviewing all 17 feature criteria](project_log.md#cl-003-evidence-review). The archived aggregate preserves the original run evidence. The M1 gate remains open.
+
+These observations establish the integrity of this local release. The approved 500 Hz research input remains unchanged. Patient counts, diagnostic eligibility, patient separation, waveform characteristics and research outcomes were outside this review. No scientific methodology changed. Active time unreported.
+
 ## Append a research session
 - Date / session ID:
 - Research question or engineering objective:
