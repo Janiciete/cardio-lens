@@ -16,6 +16,14 @@ A chronological research notebook documenting the human-led engineering and scie
 - Starter revision prepared: shared agent rules, research decision register, workflow and roadmap. No actual ECG dataset loaded, model trained, or website deployed.
 - Verification to be recorded in project_log.md, including starter config tests actually run and environments not yet checked.
 
+## Foundation environment checkpoint (2026-12-26)
+
+- The lead accepted CL-001 and published `03ca886cbeefa0534188b574e877b7cb787e59b3`. The [local record](project_log.md#cl-001-local-verification) documents Python 3.11.15, macOS arm64, eight imports and four configuration checks. Additional CL-001 active hours were unreported.
+- The lead approved the CL-002 implementation to check the same project inputs on a hosted CPU runtime (D-014, D-018, D-025). A separate project environment and snapshot allow comparison of resolved package versions across platforms.
+- The first Colab attempt stopped because the runtime lacked `ensurepip`. The revised notebook used host pip to install the pinned pip into a new isolated environment. The lead accepted CL-002 after reviewing [run cl-002-dxyzo07y](project_log.md#accepted-hosted-run) and its [snapshot](../requirements-colab.txt). Colab 2026.07 on CPU with Python 3.12.16 passed all 18 commands, including eight imports and four configuration tests.
+- The lead authorized formal verification and [M0 passed on 2026-12-26](project_log.md#m0-foundation-verification). The local suite and archived Colab evidence agreed on all four configuration tests. [Five shared package versions differed](project_log.md#environment-comparison). Future experiments must record the environment used and assess numerical agreement for relevant outputs.
+- The checks establish environment compatibility. No ECG analysis, training or assessment of experimental reproducibility has been performed. CL-002 and M0 active hours were unreported.
+
 ## Append a research session
 - Date / session ID:
 - Research question or engineering objective:

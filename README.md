@@ -150,6 +150,8 @@ cardio-lens/
 ├── tests/           # Automated software verification
 ├── .gitignore
 ├── requirements.txt
+├── requirements-local-macos-arm64.txt
+├── requirements-colab.txt
 └── README.md
 ```
 
@@ -193,7 +195,17 @@ Use [requirements.txt](requirements.txt) for general installation. The [local de
 
 ### Google Colab
 
-An environment setup notebook is available in the `notebooks/` directory. Remote computing will be used for computationally intensive experiments when necessary.
+CL-002 checks the [published CL-001 source](https://github.com/Janiciete/cardio-lens/commit/03ca886cbeefa0534188b574e877b7cb787e59b3) in an isolated environment inside Colab. The notebook runs the project commands in that environment. Its interactive kernel keeps Colab's own packages. No dataset, Drive mount or accelerator is required.
+
+1. Open [Google Colab](https://colab.research.google.com/), select **File → Upload notebook** and choose [notebooks/00_environment_setup.ipynb](notebooks/00_environment_setup.ipynb) from your local copy.
+2. Under **Runtime → Change runtime type**, select Python 3 and CPU. Note the runtime version and connect to the hosted runtime.
+3. Run the inspection cell first. Continue only on Python 3.11 or 3.12. Otherwise, stop and report the version and [available runtime options](https://research.google.com/colaboratory/runtime-version-faq.html) for review before changing the runtime.
+4. Run the verification cell once. Each attempt uses a fresh checkout and virtual environment under `/content/`. To support runtimes missing `ensurepip`, the notebook creates the environment with `--without-pip` and uses [host pip's `--python` option](https://pip.pypa.io/en/stable/topics/python-option/) to install pip 26.3.1 there. Look for `Verified isolated pip` before the project installation. The new environment installs `requirements.txt`, checks dependencies, imports eight packages and runs the four configuration tests.
+5. Save the ZIP matching the current run ID before disconnecting. If the download is blocked, locate the printed path in the **Files** pane. A successful run includes `cl-002-colab-verification.json` and `requirements-colab.txt` with the pip pin. Check that their run IDs match. Failed runs retain command stdout and stderr in the JSON. Review them for private details before sharing.
+
+For a retry after an `ensurepip` error, upload the revised local notebook and confirm it says **Bootstrap without ensurepip**. Run both cells in order on a hosted CPU runtime. If the host pip lacks `--python`, stop and share the current report for review. Leave the host environment unchanged.
+
+The [accepted Colab run](docs/project_log.md#accepted-hosted-run) used runtime 2026.07, Python 3.12.16 and CPU. The [verification report](docs/tasks/CL-002-colab-verification.json) records all 18 commands. The [Colab snapshot](requirements-colab.txt) captures the 63 installed versions in that isolated environment. Continue using `requirements.txt` for general installation.
 
 ## Research Documentation
 
@@ -211,7 +223,8 @@ CardioLens maintains a structured record of research methodology, engineering de
 - [x] Preliminary literature review
 - [x] Repository initialization
 - [x] Local environment and configuration smoke tests
-- [ ] Colab environment verification
+- [x] Colab environment verification
+- [x] M0 foundation verification
 - [ ] Dataset acquisition and preprocessing
 - [ ] ECG acquisition simulation
 - [ ] Machine learning pipeline
@@ -221,7 +234,7 @@ CardioLens maintains a structured record of research methodology, engineering de
 - [ ] UI/UX design and refinement
 - [ ] Final verification and research documentation
 
-**Current status:** The public starter passed all eight dependency imports and four configuration smoke tests locally. Colab verification, ECG data checks, model training, scientific experiments and deployment remain pending.
+**Current status:** [M0 Foundation passed on 2026-12-26](docs/project_log.md#m0-foundation-verification). Both environments passed the eight dependency imports and four configuration tests. Dataset work has yet to begin. Scientific reproducibility remains untested.
 
 ## Limitations
 

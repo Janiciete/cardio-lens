@@ -1,0 +1,244 @@
+{
+  "task": "CL-002",
+  "run_id": "cl-002-dxyzo07y",
+  "status": "checks_passed",
+  "started_utc": "2026-12-26T23:45:48.558609+00:00",
+  "repository": "https://github.com/Janiciete/cardio-lens.git",
+  "expected_commit": "03ca886cbeefa0534188b574e877b7cb787e59b3",
+  "runtime": {
+    "python": "3.12.16",
+    "executable": "/usr/bin/python3",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.35",
+    "architecture": "x86_64",
+    "release_tag": "release-colab-external-images_20260715-060047_RC00",
+    "cpu_count": 2,
+    "accelerator": "CPU",
+    "available_memory_kib": 10186516,
+    "git": "git version 2.34.1",
+    "host_pip": "pip 26.2.2 from /usr/local/lib/python3.12/dist-packages/pip (python 3.12)",
+    "pip_pin": "26.3.1",
+    "venv_python": "Python 3.12.16",
+    "pip": "pip 26.3.1 from /content/cl-002-dxyzo07y/venv/lib/python3.12/site-packages/pip (python 3.12)"
+  },
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "--version"
+      ],
+      "cwd": "/content/cl-002-dxyzo07y",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "clone",
+        "--no-checkout",
+        "https://github.com/Janiciete/cardio-lens.git",
+        "/content/cl-002-dxyzo07y/cardio-lens"
+      ],
+      "cwd": "/content/cl-002-dxyzo07y",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "checkout",
+        "--detach",
+        "03ca886cbeefa0534188b574e877b7cb787e59b3"
+      ],
+      "cwd": "/content/cl-002-dxyzo07y/cardio-lens",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/content/cl-002-dxyzo07y/cardio-lens",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "remote",
+        "get-url",
+        "origin"
+      ],
+      "cwd": "/content/cl-002-dxyzo07y/cardio-lens",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "cwd": "/content/cl-002-dxyzo07y/cardio-lens",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-m",
+        "pip",
+        "--version"
+      ],
+      "cwd": "/content/cl-002-dxyzo07y/cardio-lens",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-m",
+        "pip",
+        "--help"
+      ],
+      "cwd": "/content/cl-002-dxyzo07y/cardio-lens",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-m",
+        "venv",
+        "--without-pip",
+        "/content/cl-002-dxyzo07y/venv"
+      ],
+      "cwd": "/content/cl-002-dxyzo07y/cardio-lens",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/content/cl-002-dxyzo07y/venv/bin/python",
+        "-I",
+        "--version"
+      ],
+      "cwd": "/content/cl-002-dxyzo07y/cardio-lens",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-m",
+        "pip",
+        "--python",
+        "/content/cl-002-dxyzo07y/venv/bin/python",
+        "install",
+        "--no-deps",
+        "pip==26.3.1"
+      ],
+      "cwd": "/content/cl-002-dxyzo07y/cardio-lens",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/content/cl-002-dxyzo07y/venv/bin/python",
+        "-I",
+        "-m",
+        "pip",
+        "--version"
+      ],
+      "cwd": "/content/cl-002-dxyzo07y/cardio-lens",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/content/cl-002-dxyzo07y/venv/bin/python",
+        "-I",
+        "-c",
+        "import sys, pip; print(sys.prefix); print(pip.__file__); print(pip.__version__)"
+      ],
+      "cwd": "/content/cl-002-dxyzo07y/cardio-lens",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/content/cl-002-dxyzo07y/venv/bin/python",
+        "-I",
+        "-m",
+        "pip",
+        "install",
+        "-r",
+        "requirements.txt"
+      ],
+      "cwd": "/content/cl-002-dxyzo07y/cardio-lens",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/content/cl-002-dxyzo07y/venv/bin/python",
+        "-I",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "cwd": "/content/cl-002-dxyzo07y/cardio-lens",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/content/cl-002-dxyzo07y/venv/bin/python",
+        "-I",
+        "scripts/check_environment.py"
+      ],
+      "cwd": "/content/cl-002-dxyzo07y/cardio-lens",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/content/cl-002-dxyzo07y/venv/bin/python",
+        "-I",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "cwd": "/content/cl-002-dxyzo07y/cardio-lens",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/content/cl-002-dxyzo07y/venv/bin/python",
+        "-I",
+        "-m",
+        "pip",
+        "freeze",
+        "--all"
+      ],
+      "cwd": "/content/cl-002-dxyzo07y/cardio-lens",
+      "exit_code": 0
+    }
+  ],
+  "actual_commit": "03ca886cbeefa0534188b574e877b7cb787e59b3",
+  "pip_check": "No broken requirements found.",
+  "dependencies": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.10.0",
+    "wfdb": "4.3.1",
+    "plotly": "6.9.0",
+    "streamlit": "1.69.0",
+    "pytest": "9.2.0"
+  },
+  "tests": {
+    "passed": 4,
+    "names": [
+      "test_folds_are_disjoint_and_complete",
+      "test_grid_size_and_lead_sets",
+      "test_provisional_adc_range_is_valid",
+      "test_reference_raw_data_rate"
+    ]
+  },
+  "snapshot_packages": 63,
+  "finished_utc": "2026-12-26T23:47:00.456070+00:00"
+}
