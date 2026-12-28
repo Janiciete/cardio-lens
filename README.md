@@ -123,6 +123,8 @@ Follow the [local acquisition and verification guide](data/README.md) for storag
 
 After acquisition, follow the [local diagnostic label audit](data/README.md#cl-004-diagnostic-label-audit). It produces five binary targets per eligible recording in the class order above. The [approved label policy](docs/research_protocol.md#diagnostic-label-policy) restricts descriptive label statistics to training folds 1–8. See the [training-only NORM overlap investigation](docs/research_record.md#cl-004-training-annotation-review) for the limits of these targets. Keep all recording-level outputs local.
 
+The [local partition and waveform audit](data/README.md#cl-005-patient-partitions-and-waveforms) checks the original folds and streams the eligible 500 Hz records. The [CL-005 evidence review](docs/project_log.md#cl-005-evidence-review) found zero shared patient IDs across partitions and confirmed the structural waveform checks for all 21,388 eligible recordings. The lead accepted CL-005 on 2026-12-27.
+
 ## Technology Stack
 
 | Category | Technologies |
@@ -231,7 +233,9 @@ CardioLens maintains a structured record of research methodology, engineering de
 - [x] M0 foundation verification
 - [x] PTB-XL acquisition and file integrity checks
 - [x] Diagnostic label generation and audit review
-- [ ] Patient separation, waveform checks and M1 verification
+- [x] Patient separation and waveform evidence review
+- [x] CL-005 acceptance
+- [ ] Formal M1 verification
 - [ ] ECG acquisition simulation
 - [ ] Machine learning pipeline
 - [ ] Experimental benchmarking
@@ -240,7 +244,7 @@ CardioLens maintains a structured record of research methodology, engineering de
 - [ ] UI/UX design and refinement
 - [ ] Final verification and research documentation
 
-**Current status** — [M0 Foundation passed on 2026-12-26](docs/project_log.md#m0-foundation-verification). The project lead accepted [CL-003 dataset acquisition and provenance](docs/project_log.md#cl-003-evidence-review) on 2026-12-26 and [CL-004 diagnostic label mapping and audit](docs/project_log.md#cl-004-evidence-review) on 2026-12-27. The audit reconciled 21,388 eligible and 411 excluded recordings. M1 remains open. Scientific reproducibility remains untested.
+**Current status** — [M0 Foundation passed on 2026-12-26](docs/project_log.md#m0-foundation-verification). The project lead accepted [CL-003 dataset acquisition and provenance](docs/project_log.md#cl-003-evidence-review) on 2026-12-26 and [CL-004 diagnostic label mapping and audit](docs/project_log.md#cl-004-evidence-review) on 2026-12-27. The lead accepted [CL-005 patient-disjoint partitions and waveform ingestion](docs/project_log.md#cl-005-evidence-review) on 2026-12-27. The eligible cohort contains 21,388 recordings from 18,617 patients. M1 remains open. Scientific reproducibility remains untested.
 
 ## Limitations
 

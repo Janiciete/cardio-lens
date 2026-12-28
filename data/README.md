@@ -146,3 +146,69 @@ The [script](../scripts/audit_labels.py) checks the publisher index against the 
 A source or configuration mismatch, schema error or invalid diagnostic mapping blocks processing. Preserve the originals and investigate. A count mismatch or quarantined record blocks target release. Inspect `manifests/cl-004-blocked-<run_id>.json` locally. The corresponding `processed/ptb-xl/cl-004-blocked-<run_id>/` holds private issues, with no target CSV. Document every resolution and obtain approval before changing policy.
 
 If a write was interrupted or the output directory already exists, preserve it. Preflight checks prerequisites and can pass with existing outputs. A repeated `--run` then stops before label computation and writes no report. This safeguard leaves the original generation and its matching verification evidence intact. The blocked manifests described above apply only to count or quarantine failures after computation. If evidence is incomplete or inconsistent, investigate before recovery. Never substitute a prior report for a failed verification.
+
+## CL-005 patient partitions and waveforms
+
+Use the local-only repository on macOS or Linux, the existing Python 3.11/3.12 environment and the accepted CL-003 and CL-004 artifacts. Keep the data directories private and idle throughout both scans. No network, ZIP extraction or waveform cache is needed. The CLI checks for at least 50 MiB above the 10 GiB reserve and budgets 50 MiB for CL-005 files. Do not move the checkout or edit inputs or code between runs.
+
+The [CLI](../scripts/verify_dataset.py) pins the [accepted CL-004 archive](../docs/tasks/CL-004-label-audit.json) by SHA-256. That archive identifies the exact CL-003 record, configuration, predecessor code, release index and derived files. The CLI also requires the local original run manifests identified in the two archives. A new acquisition or label run will have different run-specific fingerprints. Review and approve a replacement provenance chain separately before using it. Never edit old manifests to make a check pass.
+
+### Execute separately from the repository root
+
+1. Check prerequisites. This writes no report and does not audit the partitions or decode records.
+
+   ```bash
+   .venv/bin/python -B scripts/verify_dataset.py --preflight
+   ```
+
+2. **One-time generation.** Only after a passing preflight with no existing CL-005 output, run once. Save the terminal run ID. Wait for `GENERATED` and exit status zero.
+
+   ```bash
+   .venv/bin/python -B scripts/verify_dataset.py --run
+   ```
+
+3. **Repeat verification.** After successful generation use only this mode to verify again. Each verification uses a new ID. Save it and require `VERIFIED` with exit status zero.
+
+   ```bash
+   .venv/bin/python -B scripts/verify_dataset.py --verify-only
+   ```
+
+Each full run streams all 21,388 eligible recordings sequentially. Progress displays only counts. Each report records the run ID, timestamps, Python, NumPy and WFDB versions, Git base and working-tree state, implementation hashes, upstream provenance, aggregate results and resource measurements. Compare the original and verification `evidence` sections exactly. Timestamps, peak process memory and free space may differ. Do not assume the base commit includes uncommitted code.
+
+### Local files and review
+
+| Path under `data/` | Purpose |
+|---|---|
+| `processed/ptb-xl/1.0.3/cl-005/index.csv` | Private rows sorted by numeric ECG ID. Patient, fold, partition, relative high-resolution reference and original five targets. |
+| `processed/ptb-xl/1.0.3/cl-005/audit.sha256` | Generation manifest SHA-256. |
+| `manifests/cl-005-dataset-audit.json` | Generation completion marker. |
+| `manifests/cl-005-verify-<run_id>.json` | Separate full scan linked to the original run and digest. |
+| `manifests/cl-005-failed-<run_id>.json` | Private diagnostic for audit failures when safe to write. May identify a recording. |
+
+Check the fingerprints locally after both runs. The wildcard lists every successful verification file. Match the exact ID from this execution.
+
+```bash
+shasum -a 256 scripts/verify_dataset.py src/cardiolens/dataset.py src/cardiolens/waveforms.py
+shasum -a 256 data/processed/ptb-xl/1.0.3/cl-005/index.csv
+shasum -a 256 data/manifests/cl-005-dataset-audit.json data/manifests/cl-005-verify-*.json
+cat data/processed/ptb-xl/1.0.3/cl-005/audit.sha256
+git ls-files -- data
+git check-ignore -v -- data/processed/ptb-xl/1.0.3/cl-005/index.csv \
+  data/processed/ptb-xl/1.0.3/cl-005/audit.sha256 data/manifests/cl-005-*.json
+```
+
+Require the observed digests to match `evidence.code_sha256`, `evidence.index_sha256` and `audit_manifest_sha256`. Require `audit_run_id` to identify the successful generation. Only the data README should be tracked. Keep all these artifacts local. After review, public evidence may include approved aggregate counts, structural checks, provenance, software versions and resource totals. Never publish the index, paths to individual records, patient IDs, individual labels, signal samples or private diagnostics.
+
+### How verification works
+
+The [indexer](../src/cardiolens/dataset.py) checks numeric ECG IDs, patient identity, the exact exclusion set, all binary targets and the publisher path convention. It intersects patient sets for each partition pair and cross-checks a fresh patient-to-fold mapping, for all source records and the eligible subset. Check both cohorts for three zero intersections. A patient spanning two training folds also blocks success. Only structural counts are reported. The saved CSV is compared byte for byte with a fresh reconstruction and its columns are independently checked against the original source and label rows.
+
+The [reader](../src/cardiolens/waveforms.py) requires a canonical local records500 reference, regular files, publisher hashes and single-file WFDB format 16 without skew or offsets. It requires explicit gain, baseline and mV per channel before WFDB decoding. Each result must be a finite float64 array of shape (5000, 12), 500 Hz for ten seconds. Only AVR, AVL and AVF spelling aliases are allowed. No channel permutation or second calibration is applied. Require 21,388 decoded records and 42,776 matching pair-member hashes in each successful report.
+
+### Stop on failure
+
+A nonzero exit is never success. Record the mode, run ID and reason. Initial prerequisite or overwrite refusals can occur before any failure report. A missing completion marker after interruption means the index is unusable. Preserve everything and investigate before retrying. Never delete or regenerate existing outputs to bypass a refusal. No source correction, patient reassignment, waveform repair or additional exclusion is authorized.
+
+### Reviewed CL-005 reference
+
+The [aggregate archive](../docs/tasks/CL-005-dataset-verification.json) preserves the common evidence from the original generation and verification once, both report hashes, structural counts by fold, calibration requirements and measured resource use. The [independent review](../docs/research_record.md#cl-005-structural-results) reconciles the original and eligible cohorts. The verification filename uses the verification run ID. Its `audit_run_id` points back to generation. A comparison using the wrong ID requires selecting the right existing report. Preserve the successful runs.

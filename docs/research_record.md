@@ -91,6 +91,51 @@ The audit establishes agreement with the frozen mapping. Both reconstructions de
 
 **2026-12-27 · [CL-004 accepted](project_log.md#cl-004-evidence-review).** The lead accepted the investigation and its limitations. All 353 flagged training recordings retain their original mapped labels. The eligible cohort remains 21,388 recordings with 411 excluded and zero quarantines. M1 verification remains pending.
 
+## CL-005 structural verification plan
+
+**2026-12-27 · Approved before execution.** [D-038 through D-045](decisions.md#cl-005-partitions-and-original-waveforms) implement protocol v1.2. The question is whether the original publisher assignments separate patients and whether the original 500 Hz files can be read in the documented physical units. Preserve the CL-004 recording identities, exclusions and targets, including eligible rows in the issues file.
+
+Check patient intersections in the source and eligible populations separately. Cross-check each assignment against a new pass over the original fold column. Repeated ECGs within a patient and fold are allowed. Require the original totals of 21,799 source, 21,388 eligible, 411 excluded and 17,084 eligible training recordings. Measure all other partition and patient counts during the audit.
+
+For every eligible recording, validate the original pair, calibration, lead identity and order, timing, dimensions, dtype and finiteness. Keep the original mV values. No amplitude summaries, signal-quality exclusions, clinical interpretation, label distribution analysis or experimental use of validation or test signals. Patient-ID separation cannot establish identity beyond the published identifiers. A structural pass cannot establish signal quality or model performance.
+
+The [synthetic checks](project_log.md#cl-005-partitions-and-waveforms) preceded the lead’s two real-data runs. See the [acceptance criteria](project_log.md#cl-005-evidence-review) and [aggregate archive](tasks/CL-005-dataset-verification.json).
+
+## CL-005 structural results
+
+**2026-12-27 · PTB-XL v1.0.3 · Protocol v1.2 · D-038 through D-045**
+
+The lead completed generation and verification. Codex compared both original manifests, the index digest and every saved row with the original metadata and accepted labels. The independent check used exact decimal patient IDs and built a set of publisher folds for each ID. Every set contained one fold. For each cohort, the three pairwise intersections of patient IDs were empty. The [archive](tasks/CL-005-dataset-verification.json) also lists the per-fold structural counts.
+
+| Partition | Source recordings | Source patients | Eligible recordings | Eligible patients | Excluded recordings |
+|---|---:|---:|---:|---:|---:|
+| Training, folds 1–8 | 17,418 | 15,023 | 17,084 | 14,823 | 334 |
+| Validation, fold 9 | 2,183 | 1,942 | 2,146 | 1,917 | 37 |
+| Test, fold 10 | 2,198 | 1,904 | 2,158 | 1,877 | 40 |
+| Total | 21,799 | 18,869 | 21,388 | 18,617 | 411 |
+
+The 411 exclusions involved 329 patients. Of these, 77 retained at least one eligible ECG and contributed 105 excluded recordings. The other 252 patients contributed 306 excluded recordings and had no eligible ECG. This accounts for the decline from 18,869 to 18,617 patients. Eligibility remained recording-based. No patient was reassigned and no additional exclusions were introduced.
+
+### Waveform and resource evidence
+
+Both linked executions streamed 21,388 distinct original references. Each required two matching publisher SHA-256 digests per recording, 42,776 checks per scan. The matching reader code requires explicit calibration, all configured leads in order, 5,000 samples per channel, 500 Hz, ten seconds and finite float64 values in mV. No rescaling after WFDB decoding or signal transformation occurred. The structural review used the reports and code without a third scan.
+
+| Run | Elapsed seconds | Peak process RSS (MiB) | Free at start (GiB) | Free before publication (GiB) |
+|---|---:|---:|---:|---:|
+| Generation | 58.571716 | 173.89 | 15.259 | 15.258 |
+| Verification | 58.809337 | 151.50 | 15.250 | 15.249 |
+
+Elapsed times use each manifest's UTC start and finish, excluding interpreter startup and final publication. Peak resident set size includes the process and libraries through report construction. These are machine-specific observations. The 1,187,391-byte index, stored digest and two manifests totaled 1,196,159 logical bytes, or 1,208,320 allocated file bytes (1.15 MiB). No waveform cache was produced. These file sizes exclude source data, earlier artifacts and directory overhead. Free-space readings are checkpoints on a shared filesystem. They do not measure continuous peak disk use or human effort.
+
+### Limits and remaining verification
+
+- Patient separation is established for the supplied identifiers. It cannot rule out identifier errors, other forms of leakage or dependence between repeated ECGs within a partition.
+- Both scans used the same WFDB version and reader. Repetition and synthetic known-voltage tests reduce risk, but shared implementation errors remain possible. A publisher digest establishes byte identity. It cannot validate electrode placement, physical device accuracy, signal quality or clinical annotations.
+- The reader supports the reviewed single-file format-16 layout, explicit mV calibration and the three approved aliases. A different layout or a replacement predecessor run needs review. The digest chain assumes trusted local artifacts and an idle source tree.
+- Only integrity and eligibility checks used protected folds. No held-out label or waveform distributions were analyzed. No adjudication, acquisition experiment, model performance, generalization, clinical validation or experimental reproducibility claim follows. CL-004 annotation uncertainty remains.
+
+**2026-12-27 · [CL-005 accepted](project_log.md#cl-005-evidence-review).** The project lead accepted the structural findings and limitations. Protocol v1.2, eligibility, patient assignments and original waveforms remain unchanged. Additional active time was unreported. Formal M1 verification requires separate authorization after CL-005 publication.
+
 ## Append a research session
 - Date / session ID:
 - Research question or engineering objective:

@@ -2,7 +2,7 @@
 
 ## Status
 
-Phase 1 — Research MVP. [M0 Foundation passed](#m0-foundation-verification) on 2026-12-26. The lead accepted [CL-003 dataset acquisition and provenance](#cl-003-evidence-review) on 2026-12-26 and [CL-004 diagnostic label mapping and audit](#cl-004-evidence-review) on 2026-12-27. M1 remains open.
+Phase 1 — Research MVP. [M0 Foundation passed](#m0-foundation-verification) on 2026-12-26. The lead accepted [CL-003 dataset acquisition and provenance](#cl-003-evidence-review) on 2026-12-26 and both [CL-004 diagnostic label mapping and audit](#cl-004-evidence-review) and [CL-005 patient-disjoint partitions and waveform ingestion](#cl-005-evidence-review) on 2026-12-27. M1 remains open.
 
 - [x] Product vision and constraints established.
 - [x] Research scope approved: multi-label five-superclass classification, research reproducibility, local + Colab.
@@ -17,7 +17,8 @@ Phase 1 — Research MVP. [M0 Foundation passed](#m0-foundation-verification) on
 - [x] M0 foundation verification passed.
 - [x] CL-003 accepted after PTB-XL acquisition, integrity checks and evidence review.
 - [x] CL-004 accepted after diagnostic label verification and training annotation review.
-- [ ] Dataset preprocessing and M1 verification.
+- [x] CL-005 accepted after patient separation and waveform evidence review.
+- [ ] Formal M1 verification.
 - [ ] Acquisition simulation.
 - [ ] Baseline training and benchmarking.
 - [ ] Design-space exploration and optimization.
@@ -61,10 +62,13 @@ The original target was 48 active hours. The lead reported 6 hours through the c
 | 2026-12-27 | Lead confirmed CL-003 publication and approved CL-004. Codex recorded the six policies and implemented the label audit and fixtures. | Not reported | [CL-004 checks](#cl-004-diagnostic-label-audit) |
 | 2026-12-27 | Lead executed CL-004 preflight, generation, verification and privacy checks. Codex independently checked evidence and training annotations. | Not reported | [CL-004 review](#cl-004-evidence-review) |
 | 2026-12-27 | Lead formally accepted CL-004, including the 353 training flags, aggregate archive and documented limitations. All eligibility decisions stand. | Not reported | [AC-20 passed](#cl-004-evidence-review) |
+| 2026-12-27 | Lead confirmed CL-004 publication and approved CL-005. Codex implemented indexing, waveform ingestion and fixture checks. | Not reported | [CL-005 checks](#cl-005-partitions-and-waveforms) |
+| 2026-12-27 | Lead completed both full CL-005 runs and independent artifact checks. Codex reconciled the index, assignments and reports. | Not reported | [CL-005 review](#cl-005-evidence-review) |
+| 2026-12-27 | Lead formally accepted CL-005 after reviewing both scans, the independent checks and the documented scientific limitations. | Not reported | [AC-24 passed](#cl-005-evidence-review) |
 
 ## Current status
 
-The lead published CL-003 at [1c19715](https://github.com/Janiciete/cardio-lens/commit/1c197155e0cec442b5a611ff63f33961813f9831). [All 20 CL-004 criteria passed](#cl-004-evidence-review). The M1 gate remains pending. The software license remains open (D-024).
+The lead published [CL-004](#cl-004-evidence-review) at [46e6273](https://github.com/Janiciete/cardio-lens/commit/46e62736588d9395c71b50790c6438fd674e0a67). [All 24 CL-005 criteria passed](#cl-005-evidence-review). Formal M1 verification requires separate authorization after CL-005 publication. The software license remains open (D-024).
 
 ## Starter v2 verification (2026-12-26, preparation environment)
 - `python -m unittest discover -s tests -v`: 4 passed, 0 failures. Tests cover configured fold sets, factorial grid/lead sets, reference raw rate, and ADC bounds. They do not test actual patients, signals, RF performance, or application behavior.
@@ -310,4 +314,59 @@ An additional local verification report (`420198f1da2349608e76d85779dd14c4`, SHA
 | AC-19 Tests and discrepancies | Passed. All 39 feature fixtures passed again. No unresolved technical discrepancy. Annotation uncertainty is documented in the research record. |
 | AC-20 Lead acceptance | Passed. On 2026-12-27 the lead formally accepted the technical verification, investigation of all 353 training flags, sanitized archive and scientific limitations. D-032 through D-037 and all eligibility decisions stand. Feature acceptance remains provisional until M1 verification. |
 
-Review checks included `shasum -a 256 scripts/audit_labels.py src/cardiolens/{labels,label_audit}.py data/manifests/cl-004-*.json data/processed/ptb-xl/1.0.3/*.csv`, a read-only `.venv/bin/python -I -B -` comparison, `.venv/bin/python -B -m unittest discover -s tests -p 'test_label*.py' -q`, `git ls-files -- data`, `git check-ignore -v` on private outputs and `git diff --check`. The complete suite and formal scientific checks remain pending the M1 gate. CL-005 has not begun.
+Review checks included `shasum -a 256 scripts/audit_labels.py src/cardiolens/{labels,label_audit}.py data/manifests/cl-004-*.json data/processed/ptb-xl/1.0.3/*.csv`, a read-only `.venv/bin/python -I -B -` comparison, `.venv/bin/python -B -m unittest discover -s tests -p 'test_label*.py' -q`, `git ls-files -- data`, `git check-ignore -v` on private outputs and `git diff --check`. The complete suite and formal scientific checks remain pending the M1 gate. CL-005 had not begun at the time of this CL-004 review.
+
+## CL-005 partitions and waveforms
+
+**2026-12-27 · Software checks only.** The lead approved 24 criteria and [D-038 through D-045](decisions.md#cl-005-partitions-and-original-waveforms). Codex recorded the decisions before execution and implemented the [indexer](../src/cardiolens/dataset.py), [reader](../src/cardiolens/waveforms.py) and [offline CLI](../scripts/verify_dataset.py) against the CL-004 checkout. The base revision predates this implementation. No dependencies or scientific rules changed. Additional active time unreported.
+
+| Feature-level command | Observed result on Python 3.11.15 |
+|---|---|
+| `.venv/bin/python -B scripts/verify_dataset.py --help` | All three modes listed. |
+| `.venv/bin/python -B -m unittest discover -s tests -p 'test_dataset.py' -q` | 19 passed. One initial exclusion fixture reused a flagged ID, triggering the duplicate guard first. The corrected fixture isolates the identity mismatch. |
+| `.venv/bin/python -B -m unittest discover -s tests -p 'test_waveforms.py' -q` | 13 passed. Synthetic WFDB files exercise the installed decoder, explicit calibration, units, missing-value handling, dimensions, order, access and integrity safeguards. |
+| `.venv/bin/python -B -m unittest discover -s tests -p 'test_verify_dataset.py' -q` | 17 passed. Temporary release, simulated Git and disk responses, provenance chain, sequential scans, independent verification, privacy, tampering, stale evidence and interruption. |
+
+Final total 49 passed. No real-data CLI mode ran during implementation. The [execution guide](../data/README.md#cl-005-patient-partitions-and-waveforms) distinguishes one-time generation from repeat verification. The [research record](research_record.md#cl-005-structural-verification-plan) describes the scope and limits.
+
+### CL-005 evidence review
+
+**2026-12-27 · Accepted by the project lead. All 24 criteria passed.** The lead executed the two [documented commands](../data/README.md#cl-005-patient-partitions-and-waveforms), independently checked the fingerprints and compared the reports. Codex reviewed the original files, the [aggregate archive](tasks/CL-005-dataset-verification.json) and the [structural results](research_record.md#cl-005-structural-results). Active time unreported.
+
+| Lead command | Result and run ID |
+|---|---|
+| `.venv/bin/python -B scripts/verify_dataset.py --run` | Generated `c464256d162b4d259e4fcd5731b368d9` |
+| `.venv/bin/python -B scripts/verify_dataset.py --verify-only` | Verified `8849ff92190e41c2bccccef3ee529de6` |
+
+The lead initially entered the generation ID when selecting a verification report. Selecting the verification ID resolved the lookup. Both original reports remain valid. No pipeline failure or change to the cohort occurred.
+
+Both runs recorded Python 3.11.15, WFDB 4.3.1 and NumPy 2.4.6 on Darwin arm64, using uncommitted code based on `46e62736588d9395c71b50790c6438fd674e0a67`. Three implementation hashes identify the executed code. Archive SHA-256 `4c27947be69051870ae55bb6353b4f750716399ae294c69661f6d488d78c0ede`.
+
+| Criterion | Disposition and evidence |
+|---|---|
+| AC-01 Provenance | Passed. CL-003 and CL-004 archives, original manifests, input hashes, implementation files and release checksum inventory matched. |
+| AC-02 Source IDs | Passed. 21,799 distinct positive ECG IDs. |
+| AC-03 Join | Passed. Every one of 21,388 eligible IDs joined once to the original metadata. |
+| AC-04 Exclusions | Passed. Exactly the 411 accepted exclusions form the complement. No quarantines or new exclusions. |
+| AC-05 Targets | Passed. Every binary vector matched CL-004 in NORM, MI, STTC, CD, HYP order. |
+| AC-06 Patient identifiers | Passed. Exact decimal checks confirmed positive integral identifiers and agreed with every saved patient assignment. |
+| AC-07 Fold mapping | Passed. All original fold assignments preserved. Folds 1–8 train, 9 validation and 10 test. |
+| AC-08 Totals | Passed. 17,084 + 2,146 + 2,158 = 21,388 eligible recordings. |
+| AC-09 Fold ownership | Passed. Each of the 18,869 original patient IDs appeared in exactly one publisher fold. |
+| AC-10 Patient intersections | Passed. All three pairwise intersections were empty in both cohorts. |
+| AC-11 Independent assignment | Passed. The CLI cross-check and a separate review of metadata, configuration and saved assignments agreed across all ten folds. |
+| AC-12 References | Passed. 21,388 distinct canonical high-resolution references matched the source and checksum inventory. Both scans enforced local path and header checks. |
+| AC-13 Pair integrity | Passed. Each scan checked 42,776 publisher hashes across all eligible header and data pairs. |
+| AC-14 Decoding | Passed. Each scan validated 21,388 arrays of shape (5000, 12). |
+| AC-15 Timing | Passed. 500 Hz and 10 seconds for every eligible waveform. |
+| AC-16 Leads | Passed. All 12 leads in configured order after the three permitted spelling aliases. No channel reordering. |
+| AC-17 Calibration | Passed. Explicit per-channel calibration checked before decoding and matched against WFDB metadata. Physical output in float64 mV. |
+| AC-18 Values | Passed. All decoded values finite in both scans. The reviewed code applies no further conversion, filtering or repair. |
+| AC-19 Resources | Passed. Sequential decoding. Four local outputs used 1.15 MiB allocated against 50 MiB. Free space checks cleared the 10 GiB reserve. |
+| AC-20 Repeatability | Passed. Both evidence sections and implementation fingerprints matched. The stored generation digest, verification linkage and independent index digest agreed. |
+| AC-21 Failure handling | Passed. Fixtures exercised stale reports, workflow interruption, overwrite refusal, invalid sources and unsafe references. |
+| AC-22 Privacy | Passed. Only the data README tracked under data. Index, reports, labels, private journal and environment ignored. Public evidence contains aggregate structural results only. |
+| AC-23 Review | Passed. 49 feature tests passed. No unresolved technical discrepancy. Measurements, limitations and the corrected report lookup are documented. |
+| AC-24 Lead acceptance | Passed. The lead formally accepted CL-005 on 2026-12-27, including the technical verification and scientific limitations. Acceptance remains provisional until the separate M1 gate passes. |
+
+Codex used a separate read-only `.venv/bin/python -I -B -` comparison with standard-library CSV, decimal, set and SHA-256 checks. It did not import the pipeline, rebuild the index or decode any waveform. Waveform coverage comes from the two linked executions and inspection of the matching code. The full regression suite and formal M1 session require separate authorization.

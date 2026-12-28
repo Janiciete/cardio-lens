@@ -1,6 +1,6 @@
 # CardioLens roadmap
 
-The starter is public and all three learning sections are approved. The lead accepted [CL-001](project_log.md#cl-001-local-verification) and [CL-002](project_log.md#accepted-hosted-run). [M0 Foundation](project_log.md#m0-foundation-verification) passed on 2026-12-26. The lead accepted [CL-003](project_log.md#cl-003-evidence-review) on 2026-12-26 and [CL-004](project_log.md#cl-004-evidence-review) on 2026-12-27. M1 remains open. Training and experimental evaluation have yet to begin. The 42-hour estimate dates to the curriculum checkpoint. Additional active hours were unreported.
+The starter is public and all three learning sections are approved. The lead accepted [CL-001](project_log.md#cl-001-local-verification) and [CL-002](project_log.md#accepted-hosted-run). [M0 Foundation](project_log.md#m0-foundation-verification) passed on 2026-12-26. The lead accepted [CL-003](project_log.md#cl-003-evidence-review) on 2026-12-26 and both [CL-004](project_log.md#cl-004-evidence-review) and [CL-005](project_log.md#cl-005-evidence-review) on 2026-12-27. M1 remains open. Training and experimental evaluation have yet to begin. The 42-hour estimate dates to the curriculum checkpoint. Additional active hours were unreported.
 
 Future features require separate approval. Split any row further if it exceeds 30–90 minutes of project-lead active work.
 
@@ -10,7 +10,7 @@ Future features require separate approval. Split any row further if it exceeds 3
 | M0 | CL-002 — Verify Colab setup against the published starter | Accepted 2026-12-26. [Run cl-002-dxyzo07y](tasks/CL-002-colab-verification.json) passed against `03ca886`. [Snapshot](../requirements-colab.txt) reviewed. |
 | M1: Data | CL-003 — Document and verify PTB-XL acquisition and provenance | Accepted 2026-12-26. [All 17 criteria satisfied](project_log.md#cl-003-evidence-review). [Aggregate evidence](tasks/CL-003-ptb-xl-provenance.json) archived. |
 | M1 | CL-004 — Diagnostic label mapping and audit | Accepted 2026-12-27. [All 20 criteria passed](project_log.md#cl-004-evidence-review). [Policies](decisions.md#cl-004-diagnostic-labels) unchanged. [Aggregate audit](tasks/CL-004-label-audit.json) archived. |
-| M1 | CL-005 — Patient-disjoint partitions and waveform ingestion | Verify patient independence; correct units, lead names/order, shape, sampling and fold counts |
+| M1 | CL-005 — Patient-disjoint partitions and waveform ingestion | Accepted 2026-12-27. [All 24 criteria passed](project_log.md#cl-005-evidence-review). [Decisions](decisions.md#cl-005-partitions-and-original-waveforms) unchanged. [Aggregate evidence](tasks/CL-005-dataset-verification.json) archived. |
 | M2: Acquisition | CL-006 — Lead selection and configuration enumeration | 27 unique configurations and reproducible lead selection |
 | M2 | CL-007 — Anti-aliased resampling | Correct rate, duration, shape and tests for synthetic signals |
 | M2 | CL-008 — Fixed-range quantizer and clipping audit | Explicit bin/boundary rule; training-only range assessment; error and clipping reports |
@@ -30,7 +30,7 @@ Future features require separate approval. Split any row further if it exceeds 3
 ## Milestone gates
 
 - **M0** passed on 2026-12-26. The [formal verification record](project_log.md#m0-foundation-verification) covers the local test suite, archived Colab run, source and configuration checks, snapshot reconciliation and repository review.
-- **M1** remains open. CL-003 confirmed the recording inventory. CL-004 reconciled label eligibility. Patient disjointness, waveform units and shape, and formal milestone verification remain outstanding. No benchmark before this gate.
+- **M1** remains open. CL-003 confirmed the recording inventory. CL-004 reconciled label eligibility. CL-005 confirmed patient-ID separation and waveform structure. Formal M1 verification requires separate authorization after CL-005 publication. No benchmark before this gate.
 - **M2**: signal-processing unit/integration checks, training clipping audit, grid and resource math.
 - **M3**: model workflow and metrics checks on controlled fixtures/pilot; no test-fold tuning.
 - **M4**: run reproducibility, validation-only selection, held-out finalist report, assumptions and uncertainty.
