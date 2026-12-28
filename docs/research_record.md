@@ -148,6 +148,18 @@ The original ten folds and the [partition counts](#cl-005-structural-results) we
 
 The results support repeatability of local data preparation with the reviewed inputs and implementation. Errors shared by the decoder, limitations of publisher identifiers, dependence between repeated observations and annotation uncertainty remain possible. These checks establish neither clinical accuracy nor device fidelity. Predictive performance and experimental reproducibility remain untested. No methodology changed. Additional active time was unreported.
 
+## CL-006 design and channel selection
+
+**2026-12-28 · [D-047 through D-052](decisions.md#cl-006-lead-selection-and-configuration-enumeration) · Feature checks only.** The question was whether each approved target can be named unambiguously and whether selecting channels preserves the original calibrated samples. The source contract and [MVP design](../configs/mvp.json) remain those of protocol v1.2. The input range remains provisional.
+
+The [inventory](tasks/CL-006-acquisition-design.json) contains nine designs per lead subset. Within a subset the three target rates and three bit depths all give the same selected samples at this stage. The synthetic checks compared full columns to independent expectations at zero-based positions 1, 0/1/7 and 0 through 11 for the one-, three- and twelve-lead designs respectively. The WFDB fixture exercised explicit channel gains and baselines. All selections preserved 5,000 samples per channel, ten seconds, 500 Hz and physical float64 mV. Selecting all twelve leads retains the original values in separate storage. The original remains outside the 27 planned designs.
+
+The [feature checks](project_log.md#cl-006-lead-selection-and-configuration-enumeration) used invented signals only. No patient waveforms or label distributions were analyzed. No partition, eligibility or diagnostic policy changed. Source channel selection alone cannot establish hardware equivalence, diagnostic sufficiency, waveform fidelity after simulation or predictive performance. No simulation or benchmark was run.
+
+**2026-12-28 · [Independent verification and review](project_log.md#cl-006-evidence-review).** The lead reproduced all 27 ordered designs and verified exact synthetic samples and independent read-only storage for every selection. The two executions used the same code and WFDB decoder. Separate execution and expected-column comparisons support software repeatability. They cannot rule out all shared errors or establish integrated performance on PTB-XL recordings.
+
+**2026-12-28 · [Feature acceptance](project_log.md#cl-006-formal-acceptance).** The lead accepted the software evidence and its limitations. Clinical effectiveness and diagnostic performance remain unevaluated. Integrated real-data acquisition verification remains pending for M2. Active time unreported.
+
 ## Append a research session
 - Date / session ID:
 - Research question or engineering objective:

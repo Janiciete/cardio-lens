@@ -11,7 +11,7 @@ Future features require separate approval. Split any row further if it exceeds 3
 | M1: Data | CL-003 — Document and verify PTB-XL acquisition and provenance | Accepted 2026-12-26. [All 17 criteria satisfied](project_log.md#cl-003-evidence-review). [Aggregate evidence](tasks/CL-003-ptb-xl-provenance.json) archived. |
 | M1 | CL-004 — Diagnostic label mapping and audit | Accepted 2026-12-27. [All 20 criteria passed](project_log.md#cl-004-evidence-review). [Policies](decisions.md#cl-004-diagnostic-labels) unchanged. [Aggregate audit](tasks/CL-004-label-audit.json) archived. |
 | M1 | CL-005 — Patient-disjoint partitions and waveform ingestion | Accepted 2026-12-27. [All 24 criteria passed](project_log.md#cl-005-evidence-review). [Decisions](decisions.md#cl-005-partitions-and-original-waveforms) unchanged. [Aggregate evidence](tasks/CL-005-dataset-verification.json) archived. |
-| M2: Acquisition | CL-006 — Lead selection and configuration enumeration | 27 unique configurations and reproducible lead selection |
+| M2: Acquisition | CL-006 — Lead selection and configuration enumeration | Accepted 2026-12-28. [All 22 criteria passed](project_log.md#cl-006-evidence-review) for the [27 planned designs](tasks/CL-006-acquisition-design.json) and synthetic lead selection. |
 | M2 | CL-007 — Anti-aliased resampling | Correct rate, duration, shape and tests for synthetic signals |
 | M2 | CL-008 — Fixed-range quantizer and clipping audit | Explicit bin/boundary rule; training-only range assessment; error and clipping reports |
 | M2 | CL-009 — Payload and waveform fidelity metrics | Reference and raw data-rate arithmetic; distinction from physical storage/cost |
@@ -30,8 +30,8 @@ Future features require separate approval. Split any row further if it exceeds 3
 ## Milestone gates
 
 - **M0** passed on 2026-12-26. The [formal verification record](project_log.md#m0-foundation-verification) covers the local test suite, archived Colab run, source and configuration checks, snapshot reconciliation and repository review.
-- **M1** passed on 2026-12-27. The [integrated evidence](tasks/M1-data-verification.json) covers CL-003 through CL-005, 127 passing tests, all 12 scientific safeguards and all 26 milestone criteria. The lead accepted the [scope and limitations](research_record.md#m1-data-review). Publication is a separate step. M2 and CL-006 await separate authorization.
-- **M2**: signal-processing unit/integration checks, training clipping audit, grid and resource math.
+- **M1** passed on 2026-12-27. The [integrated evidence](tasks/M1-data-verification.json) covers CL-003 through CL-005, 127 passing tests, all 12 scientific safeguards and all 26 milestone criteria. The lead accepted the [scope and limitations](research_record.md#m1-data-review) and published the record at `d27bd90` with annotated tag `v0.2.0-m1`.
+- **M2** is open. The lead accepted CL-006. Integrated real-data verification, the training clipping audit and milestone grid and resource checks remain pending.
 - **M3**: model workflow and metrics checks on controlled fixtures/pilot; no test-fold tuning.
 - **M4**: run reproducibility, validation-only selection, held-out finalist report, assumptions and uncertainty.
 - **M5**: local app functionality and deployment smoke tests (separate environments).

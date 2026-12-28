@@ -19,6 +19,9 @@ Phase 1 — Research MVP. [M0 Foundation passed](#m0-foundation-verification) on
 - [x] CL-004 accepted after diagnostic label verification and training annotation review.
 - [x] CL-005 accepted after patient separation and waveform evidence review.
 - [x] Formal M1 verification and acceptance.
+- [x] CL-006 implementation and targeted software checks.
+- [x] CL-006 independent execution and evidence review.
+- [x] CL-006 formal feature acceptance.
 - [ ] Acquisition simulation.
 - [ ] Baseline training and benchmarking.
 - [ ] Design-space exploration and optimization.
@@ -67,10 +70,13 @@ The original target was 48 active hours. The lead reported 6 hours through the c
 | 2026-12-27 | Lead formally accepted CL-005 after reviewing both scans, the independent checks and the documented scientific limitations. | Not reported | [AC-24 passed](#cl-005-evidence-review) |
 | 2026-12-27 | Lead published CL-005 and ran the nine approved M1 verification phases. Codex reconciled the reports and reviewed the safeguards. | Not reported | [M1 execution](#m1-data-verification) |
 | 2026-12-27 | Lead formally accepted M1, satisfying M1-26. | Not reported | [D-046](decisions.md#m1-data-acceptance) and [aggregate evidence](tasks/M1-data-verification.json) |
+| 2026-12-28 | Lead confirmed M1 publication and approved CL-006. Codex implemented the design grid and selector and ran synthetic and regression checks. | Not reported | [CL-006 checks](#cl-006-lead-selection-and-configuration-enumeration) |
+| 2026-12-28 | Lead completed V1–V6. Codex reconciled the two executions, fingerprints and design inventory. | Not reported | [CL-006 technical review](#cl-006-evidence-review) |
+| 2026-12-28 | Lead formally accepted CL-006 and its scientific limitations. | Not reported | [AC-22 and final archive](#cl-006-formal-acceptance) |
 
 ## Current status
 
-The lead published [CL-004](#cl-004-evidence-review) at [46e6273](https://github.com/Janiciete/cardio-lens/commit/46e62736588d9395c71b50790c6438fd674e0a67) and [CL-005](#cl-005-evidence-review) at [78e1e9d](https://github.com/Janiciete/cardio-lens/commit/78e1e9d4051e63ec5a5c11c23ebb734ffc0ac515). All 26 M1 criteria passed. Publication of the milestone record and its annotated tag was pending at acceptance. CL-006 and M2 require separate approval. The software license remains open (D-024).
+The lead published [CL-004](#cl-004-evidence-review) at [46e6273](https://github.com/Janiciete/cardio-lens/commit/46e62736588d9395c71b50790c6438fd674e0a67) and [CL-005](#cl-005-evidence-review) at [78e1e9d](https://github.com/Janiciete/cardio-lens/commit/78e1e9d4051e63ec5a5c11c23ebb734ffc0ac515). All 26 M1 criteria passed. The lead confirmed publication of the [M1 acceptance record](https://github.com/Janiciete/cardio-lens/commit/d27bd909e4cd4a25275b92f2d954fa2f84b90650) with annotated tag `v0.2.0-m1`. M2 is open. The lead [accepted CL-006](#cl-006-formal-acceptance) on 2026-12-28. The software license remains open (D-024).
 
 ## Starter v2 verification (2026-12-26, preparation environment)
 - `python -m unittest discover -s tests -v`: 4 passed, 0 failures. Tests cover configured fold sets, factorial grid/lead sets, reference raw rate, and ADC bounds. They do not test actual patients, signals, RF performance, or application behavior.
@@ -400,3 +406,62 @@ Both E and F passed `--preflight` before verification. The lead supplied executi
 - **M1-H7-01 resolved.** Screening flagged one file because four intentional exclusion rules in the root `.gitignore` matched a private-document pattern. The corrected inspection verified the digest and equality with HEAD and the index, then exempted only the four exact rules at their reviewed positions from that pattern. All six credential checks still covered the file. The lead reran the check with zero findings and exit code 0. No exclusion rule changed.
 - **Additional label verifications.** Runs `420198f1da2349608e76d85779dd14c4` before the session and `f40f38d7f4d740b991af85305ade280b` during it matched the original generation and scientific evidence. Their causes are unknown. Neither replaced the designated Phase E report.
 - **Resources.** Phase F peaked at 154.91 MiB process RSS. Five CL-005 files occupied 1.160 MiB allocated against 50 MiB. The lead reported 15.045 GiB free at closure, with 4.996 GiB above the 10 GiB reserve and feature budget. Free space was sampled at checkpoints. The lead confirmed zero additional infrastructure expenditure. The session elapsed time was 7,545 seconds. Additional active working time was unreported.
+
+## CL-006 Lead selection and configuration enumeration
+
+**2026-12-28 · Implemented, targeted checks passed.** The lead approved [D-047 through D-052](decisions.md#cl-006-lead-selection-and-configuration-enumeration) and 22 feature criteria. The checkout and index were clean at `d27bd909e4cd4a25275b92f2d954fa2f84b90650`, the local target of annotated tag `v0.2.0-m1`. That revision predates the uncommitted CL-006 changes. The [aggregate inventory](tasks/CL-006-acquisition-design.json) identifies the actual code and tests by SHA-256. No installation, external service or additional expenditure was required.
+
+Codex ran the following from the repository root using Python 3.11.15, NumPy 2.4.6 and WFDB 4.3.1 on macOS arm64.
+
+```bash
+PYTHONPATH=tests .venv/bin/python -B -m unittest -v test_acquisition test_leads test_config test_waveforms
+```
+
+The recorded run passed 46/46 tests, with zero failures, errors or skips and exit code 0. The test runner reported 0.075 s. A parent process measured 0.712 s including startup and 110 MiB peak child RSS. These machine-specific measurements cover Python, imports, fixtures and tests. The three selected arrays individually occupied 40,000, 120,000 and 480,000 bytes. Fixtures used temporary storage and no selected signals were saved.
+
+## CL-006 evidence review
+
+**2026-12-28 · 21/21 technical criteria passed.** The lead reported successful independent execution of V1–V6 at the same M1 baseline. Codex reviewed the code, test assertions and recorded outputs, compared the archive with the approved grid by position, and rechecked fingerprints and exclusions. No additional test run or real-data scan was needed.
+
+| Measurement | Original Codex execution | Independent lead execution |
+|---|---:|---:|
+| Targeted tests passed | 46/46 | 46/46 |
+| Test runner seconds | 0.075 | 0.084 |
+| Failures, errors, skips | 0, 0, 0 | 0, 0, 0 |
+| Test exit code | 0 | 0 |
+| Peak test process RSS | 110 MiB | Unreported |
+
+V5 matched the pre-review archive SHA-256 `235331ecb6ec5d725370441ca6a44907fc394a656795274a0480cdd18c760110`. Adding the lead results and technical decision changed the archive digest. The [reviewed archive](tasks/CL-006-acquisition-design.json) preserves both executions separately. The protected inventory SHA-256 remained `20ceb8002bf49a7bbbd0748caea0c13d9f823776447ff07d59c1d8b3abcfb403`.
+
+| Criterion | Disposition and evidence |
+|---|---|
+| AC-01 Approved inputs | Passed. The loader reads the unchanged MVP JSON. Protocol and configuration fingerprints match M1. |
+| AC-02 Immutable representation | Passed. Validated frozen records store ordered tuples and derive the lead count. |
+| AC-03 Grid size | Passed. Both runs produced 27 designs. |
+| AC-04 Uniqueness | Passed. All 27 parameter tuples and IDs are distinct. |
+| AC-05 Coverage | Passed. Each of the three subsets occurs with all nine rate and depth pairs exactly once. |
+| AC-06 Determinism | Passed. Repeated enumeration and equivalent key and factor orderings give the same numeric order. |
+| AC-07 Invalid parameters | Passed. [Design tests](../tests/test_acquisition.py) cover duplicate keys, wrong levels, malformed types, incomplete designs and inconsistent reference settings. |
+| AC-08 Single lead | Passed. II selects zero-based column 1. |
+| AC-09 Three leads | Passed. I, II, V2 select columns 0, 1, 7 in order. |
+| AC-10 All leads | Passed. All twelve CL-005 canonical identities remain in source order. |
+| AC-11 Shape | Passed. All outputs retain 5,000 rows with 1, 3 or 12 columns, including a two-dimensional single lead. |
+| AC-12 Exact samples | Passed. Selected bytes matched the expected synthetic columns across all 27 selections. |
+| AC-13 Physical metadata | Passed. All results retain ten seconds at 500 Hz in float64 mV. Target rates and ADC depths remain design parameters. |
+| AC-14 Ownership | Passed. Independent read-only output buffers resist writes and re-enabling writes. Original bytes remain unchanged. |
+| AC-15 Invalid input | Passed. [Lead tests](../tests/test_leads.py) reject malformed arrays, non-finite values, invalid timing and unsupported or misordered channels. |
+| AC-16 Reader integration | Passed. The unchanged CL-005 reader decoded an invented WFDB pair with distinct channel gains and baselines. Expected mV values matched. |
+| AC-17 Reference separation | Passed. The original is outside the grid. The twelve-lead copy has separate storage. `L12-F500-B16` identifies a future simulation. |
+| AC-18 Preservation | Passed. All four implementation and test fingerprints matched. All 49 protected files matched, including prior evidence, labels and index. |
+| AC-19 Resources and privacy | Passed. The lead reported 15.405 GiB free and 163,840 allocated public bytes at V5. The 10 GiB reserve and 10 MiB budget held. V6 confirmed exclusions, no tracked ignored files and no staged changes. |
+| AC-20 Tests | Passed. Both executions passed 14 design, 15 selection, 4 configuration and 13 reader tests. |
+| AC-21 Documentation | Passed. Decisions, aggregate inventory, measurements and [scientific limitations](research_record.md#cl-006-design-and-channel-selection) recorded. |
+| AC-22 Lead acceptance | Passed. On 2026-12-28 the lead formally accepted the 21 technical results and documented scientific limitations. |
+
+## CL-006 formal acceptance
+
+**2026-12-28 · 22/22 criteria passed.** The lead accepted configuration enumeration and lead selection. GitHub publication was pending at acceptance. The evidence covers synthetic software behavior only. The original ECG remains separate from the planned simulated reference.
+
+The archive reviewed before acceptance had SHA-256 `db13be80a52268d90db63a6412e3f4d42a3e657ae8f8ae928e17437047551827`. The [final archive](tasks/CL-006-acquisition-design.json) records AC-22 and has SHA-256 `7d3d786a455843eafe2175cf5fa11bd66f96ac021f2e5dbb02dd1253f937bd9c`. Both executions, the four implementation and test fingerprints and the 49-file protected inventory remain unchanged.
+
+Full regression, integrated real-data checks and formal M2 verification remain pending. Additional active time was unreported.

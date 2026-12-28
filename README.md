@@ -34,7 +34,25 @@ The planned experimental framework evaluates 27 acquisition configurations.
 | Sampling frequency | 100, 250, 500 Hz |
 | ADC resolution | 8, 12, 16 bits |
 
-The acquisition simulation will incorporate lead selection, anti-alias filtering, resampling, fixed-range quantization, and waveform fidelity analysis.
+CL-006 enumerates the [27 planned designs](docs/tasks/CL-006-acquisition-design.json) and selects leads from a verified source. Run this example from the repository root after [local setup](#local-setup). It uses invented voltages.
+
+```bash
+PYTHONPATH=src .venv/bin/python -B - <<'PY'
+import numpy as np
+from cardiolens.acquisition import load_configurations
+from cardiolens.leads import select_leads
+from cardiolens.waveforms import Waveform
+
+designs = load_configurations()
+target = next(c for c in designs if c.config_id == "L03-F250-B12")
+source = Waveform(np.zeros((5000, 12), dtype=np.float64))
+selected = select_leads(source, target.leads)
+print(len(designs), target.config_id, selected.lead_names)
+print(selected.signal_mv.shape, selected.sampling_hz)
+PY
+```
+
+The result contains I, II and V2 in a read-only `(5000, 3)` float64 array in mV at **500 Hz**. The ID describes a future 250 Hz, 12-bit design. Selection copies the original samples without changing rate or precision. For verified signals, supply the original `Waveform` from the [CL-005 reader](src/cardiolens/waveforms.py). Preserve it separately from the planned simulated reference `L12-F500-B16`. Filtering, resampling, quantization and waveform fidelity analysis remain planned.
 
 These experiments use previously digitized ECG recordings to approximate acquisition-related effects rather than simulate or validate an entire physical ECG device.
 
@@ -236,6 +254,9 @@ CardioLens maintains a structured record of research methodology, engineering de
 - [x] Patient separation and waveform evidence review
 - [x] CL-005 acceptance
 - [x] Formal M1 verification
+- [x] Implement CL-006 configuration enumeration and lead selection
+- [x] CL-006 independent verification and evidence review
+- [x] CL-006 formal feature acceptance
 - [ ] ECG acquisition simulation
 - [ ] Machine learning pipeline
 - [ ] Experimental benchmarking
@@ -247,6 +268,8 @@ CardioLens maintains a structured record of research methodology, engineering de
 **[M1 Data](docs/project_log.md#m1-data-verification) passed on 2026-12-27**, following [M0 Foundation](docs/project_log.md#m0-foundation-verification). The project lead accepted all 26 criteria. Verification covered 127 automated tests and 87,203 publisher checksums. The eligible cohort contains 21,388 ECGs from 18,617 patients with no shared patient IDs across partitions.
 
 The [aggregate evidence](docs/tasks/M1-data-verification.json) links the verified inputs, labels and waveform checks. The [research record](docs/research_record.md#m1-data-review) explains what these checks establish. Acquisition simulations and model evaluation have yet to begin. Experimental reproducibility and clinical validity remain untested.
+
+**M2 Acquisition is open.** The project lead accepted CL-006 on 2026-12-28 with [all 22 criteria satisfied](docs/project_log.md#cl-006-evidence-review). Both runs passed all 46 targeted tests on synthetic inputs and configuration data. Integrated real-data verification remains pending for M2.
 
 ## Limitations
 

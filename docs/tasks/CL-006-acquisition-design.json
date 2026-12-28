@@ -1,0 +1,231 @@
+{
+  "task": "CL-006",
+  "milestone": "M2",
+  "protocol": "1.2",
+  "date_local": "2026-12-28",
+  "status": "accepted",
+  "decisions": [
+    "D-047",
+    "D-048",
+    "D-049",
+    "D-050",
+    "D-051",
+    "D-052"
+  ],
+  "scope": "Synthetic fixture checks of design enumeration and exact lead selection. Rates and bits in the grid are targets only.",
+  "baseline": {
+    "commit": "d27bd909e4cd4a25275b92f2d954fa2f84b90650",
+    "annotated_tag": "v0.2.0-m1",
+    "clean_before_implementation": true,
+    "implementation_at_test": "uncommitted",
+    "configuration_sha256": "afe589569ecfd3841b250d23aa12114c13a7cbac0911cafceacb5f658d127909",
+    "protocol_sha256": "6aa6b11adc265cc71938ff69fa9112a7766253549a2b20cf0db3f153ff2c2eb4",
+    "m1_archive_sha256": "3bc93e8e48f808764492d170d99982b8be29909d544ac1b75d2bee9c3059d3c4",
+    "reader_sha256": "c219fdf3c64d14115002519f19a902fc4b26524b40e061b9613f4d155ea0ba19"
+  },
+  "implementation_sha256": {
+    "src/cardiolens/acquisition.py": "87abdd0d2a8663b7233ab87ab076ecd107301604633f320b200822408b7b9a11",
+    "src/cardiolens/leads.py": "b1fbb2075e8a9a0098bf0cc23dd08521a76c47f0819bbec8b1eab3c7b12e8ecd",
+    "tests/test_acquisition.py": "5f20ea2ea8ab0c5b0578f196c4405c20d1cb855c9f38b24a09facab1eb7e06c0",
+    "tests/test_leads.py": "261a7195a47e070916bdf6fa8778c3ccf80038d99ded4a4a66cb3c3457e39ca6"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "os": "Darwin",
+    "architecture": "arm64",
+    "numpy": "2.4.6",
+    "wfdb": "4.3.1"
+  },
+  "lead_sets": {
+    "1": [
+      "II"
+    ],
+    "3": [
+      "I",
+      "II",
+      "V2"
+    ],
+    "12": [
+      "I",
+      "II",
+      "III",
+      "aVR",
+      "aVL",
+      "aVF",
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6"
+    ]
+  },
+  "order": [
+    "lead_count",
+    "sampling_hz",
+    "adc_bits"
+  ],
+  "configuration_count": 27,
+  "simulated_reference_id": "L12-F500-B16",
+  "original_source_in_grid": false,
+  "configurations": [
+    {"config_id": "L01-F100-B08", "lead_count": 1, "sampling_hz": 100, "adc_bits": 8},
+    {"config_id": "L01-F100-B12", "lead_count": 1, "sampling_hz": 100, "adc_bits": 12},
+    {"config_id": "L01-F100-B16", "lead_count": 1, "sampling_hz": 100, "adc_bits": 16},
+    {"config_id": "L01-F250-B08", "lead_count": 1, "sampling_hz": 250, "adc_bits": 8},
+    {"config_id": "L01-F250-B12", "lead_count": 1, "sampling_hz": 250, "adc_bits": 12},
+    {"config_id": "L01-F250-B16", "lead_count": 1, "sampling_hz": 250, "adc_bits": 16},
+    {"config_id": "L01-F500-B08", "lead_count": 1, "sampling_hz": 500, "adc_bits": 8},
+    {"config_id": "L01-F500-B12", "lead_count": 1, "sampling_hz": 500, "adc_bits": 12},
+    {"config_id": "L01-F500-B16", "lead_count": 1, "sampling_hz": 500, "adc_bits": 16},
+    {"config_id": "L03-F100-B08", "lead_count": 3, "sampling_hz": 100, "adc_bits": 8},
+    {"config_id": "L03-F100-B12", "lead_count": 3, "sampling_hz": 100, "adc_bits": 12},
+    {"config_id": "L03-F100-B16", "lead_count": 3, "sampling_hz": 100, "adc_bits": 16},
+    {"config_id": "L03-F250-B08", "lead_count": 3, "sampling_hz": 250, "adc_bits": 8},
+    {"config_id": "L03-F250-B12", "lead_count": 3, "sampling_hz": 250, "adc_bits": 12},
+    {"config_id": "L03-F250-B16", "lead_count": 3, "sampling_hz": 250, "adc_bits": 16},
+    {"config_id": "L03-F500-B08", "lead_count": 3, "sampling_hz": 500, "adc_bits": 8},
+    {"config_id": "L03-F500-B12", "lead_count": 3, "sampling_hz": 500, "adc_bits": 12},
+    {"config_id": "L03-F500-B16", "lead_count": 3, "sampling_hz": 500, "adc_bits": 16},
+    {"config_id": "L12-F100-B08", "lead_count": 12, "sampling_hz": 100, "adc_bits": 8},
+    {"config_id": "L12-F100-B12", "lead_count": 12, "sampling_hz": 100, "adc_bits": 12},
+    {"config_id": "L12-F100-B16", "lead_count": 12, "sampling_hz": 100, "adc_bits": 16},
+    {"config_id": "L12-F250-B08", "lead_count": 12, "sampling_hz": 250, "adc_bits": 8},
+    {"config_id": "L12-F250-B12", "lead_count": 12, "sampling_hz": 250, "adc_bits": 12},
+    {"config_id": "L12-F250-B16", "lead_count": 12, "sampling_hz": 250, "adc_bits": 16},
+    {"config_id": "L12-F500-B08", "lead_count": 12, "sampling_hz": 500, "adc_bits": 8},
+    {"config_id": "L12-F500-B12", "lead_count": 12, "sampling_hz": 500, "adc_bits": 12},
+    {"config_id": "L12-F500-B16", "lead_count": 12, "sampling_hz": 500, "adc_bits": 16}
+  ],
+  "selection": {
+    "sampling_hz": 500,
+    "duration_seconds": 10,
+    "samples_per_lead": 5000,
+    "dtype": "float64",
+    "units": "mV",
+    "source_array_bytes": 480000,
+    "selected_array_bytes": {
+      "1": 40000,
+      "3": 120000,
+      "12": 480000
+    },
+    "exact_sample_bytes": true,
+    "read_only": true,
+    "shares_source_memory": false,
+    "source_preserved": true,
+    "synthetic_wfdb_decoder": "passed",
+    "persistent_selected_waveforms": 0
+  },
+  "software_checks": {
+    "executor": "Codex",
+    "started_utc": "2026-12-28T08:48:14.191261+00:00",
+    "command": "PYTHONPATH=tests .venv/bin/python -B -m unittest -v test_acquisition test_leads test_config test_waveforms",
+    "passed_by_module": {
+      "test_acquisition": 14,
+      "test_leads": 15,
+      "test_config": 4,
+      "test_waveforms": 13
+    },
+    "passed": 46,
+    "exit_code": 0,
+    "process_elapsed_seconds": 0.711999,
+    "peak_process_rss_bytes": 115343360,
+    "free_before_bytes": 16559468544,
+    "free_after_bytes": 16559468544,
+    "unittest_seconds": 0.075,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "expected_failures": 0,
+    "unexpected_successes": 0
+  },
+  "preservation": {
+    "protected_files": 49,
+    "protected_file_groups": "33 baseline tracked files outside the five edited documents, 11 local JSON manifests and five derived CSV or digest files.",
+    "digest_method": "SHA-256 of Python json.dumps(relative_path_to_sha256, sort_keys=True) encoded as UTF-8.",
+    "before_sha256": "20ceb8002bf49a7bbbd0748caea0c13d9f823776447ff07d59c1d8b3abcfb403",
+    "after_sha256": "20ceb8002bf49a7bbbd0748caea0c13d9f823776447ff07d59c1d8b3abcfb403",
+    "tracked_ignored_files": 0
+  },
+  "resources": {
+    "disk_budget_bytes": 10485760,
+    "reserve_bytes": 10737418240,
+    "public_files": 10,
+    "public_allocated_bytes": 163840,
+    "baseline_free_bytes": 16579063808,
+    "pre_archive_free_bytes": 16546525184,
+    "additional_cost_usd": 0,
+    "scope": "RSS covers the test subprocess including imports. Allocation includes the five existing documents in full. Free space is sampled on a shared filesystem."
+  },
+  "lead_verification": {
+    "source": "Project lead's reported independent execution of V1 through V6 on 2026-12-28",
+    "V1": {
+      "baseline_and_annotated_tag_matched": true,
+      "python": "3.11.15",
+      "modified_files": 5,
+      "new_files": 5,
+      "staged_files": 0
+    },
+    "V2": {
+      "executed": 46,
+      "passed": 46,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "unittest_seconds": 0.084,
+      "exit_code": 0
+    },
+    "V3": {
+      "configurations": 27,
+      "unique_ids": 27,
+      "complete_and_deterministic": true,
+      "exit_code": 0
+    },
+    "V4": {
+      "selections_checked": 27,
+      "shapes": [[5000, 1], [5000, 3], [5000, 12]],
+      "actual_sampling_hz": 500,
+      "exact_samples": true,
+      "independent_read_only_outputs": true,
+      "source_preserved": true,
+      "exit_code": 0
+    },
+    "V5": {
+      "implementation_digests_matched": 4,
+      "protected_files_matched": 49,
+      "protected_inventory_sha256": "20ceb8002bf49a7bbbd0748caea0c13d9f823776447ff07d59c1d8b3abcfb403",
+      "archive_before_review_sha256": "235331ecb6ec5d725370441ca6a44907fc394a656795274a0480cdd18c760110",
+      "public_allocated_bytes": 163840,
+      "free_gib": 15.405,
+      "exit_code": 0
+    },
+    "V6": {
+      "expected_public_files": 10,
+      "privacy_exclusions_confirmed": true,
+      "tracked_ignored_files": 0,
+      "staged_files": 0,
+      "whitespace_exit_code": 0,
+      "staging_area_exit_code": 0
+    }
+  },
+  "final_evidence_review": {
+    "date_local": "2026-12-28",
+    "result": "passed",
+    "basis": "Codex compared the two executions with the reviewed code, tests, local fingerprints and an independent check of all 27 archived design positions. No tests or waveform scans were repeated during review.",
+    "technical_criteria_satisfied": 21,
+    "technical_criteria_total": 21,
+    "scope": "Synthetic software checks including WFDB decoding. Integrated real-data verification and scientific evaluation remain outside this feature."
+  },
+  "feature_acceptance": {
+    "status": "accepted",
+    "date_local": "2026-12-28",
+    "accepted_by": "project lead",
+    "AC-22": "passed",
+    "criteria_satisfied": 22,
+    "criteria_total": 22,
+    "reviewed_archive_sha256_before_acceptance": "db13be80a52268d90db63a6412e3f4d42a3e657ae8f8ae928e17437047551827",
+    "publication_at_acceptance": "pending",
+    "limitations": "Synthetic checks establish software behavior only. Integrated real-data verification remains pending for M2. Clinical effectiveness and diagnostic performance have not been evaluated."
+  },
+  "m2_verification": "pending"
+}

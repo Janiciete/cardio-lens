@@ -74,6 +74,19 @@ The original feature reviews established individual results. Fresh verification 
 
 D-002 through D-004 and D-032 through D-045 remain in force. Acceptance covers data preparation only. The lead handles publication separately under D-027. Starting M2 requires a new approval.
 
+### CL-006 lead selection and configuration enumeration
+
+The project lead approved these implementation decisions on 2026-12-28 under D-002, D-005, D-008 and D-040 through D-042. Following [independent verification and technical review](project_log.md#cl-006-evidence-review), the lead formally accepted CL-006 the same day. All six decisions stand. Protocol v1.2 remains unchanged.
+
+| ID | Approved approach | Rationale and alternative |
+|---|---|---|
+| D-047 | Frozen acquisition dataclass with an ordered tuple of canonical lead names. Derive the count. | A mutable dictionary can retain a stale count after its lead list changes. |
+| D-048 | Read the JSON design and enforce the approved factors, source and reference settings. Reject duplicate keys and levels. | Counting levels alone can conceal a missing design. Silent deduplication would discard evidence of an error. |
+| D-049 | Enumerate by increasing lead count, then Hz, then bits. Derive IDs such as `L03-F250-B12`. | Positional IDs depend on input order. Count-based IDs are unique because this protocol allows exactly one subset per count. Revisit before adding another subset of the same size. |
+| D-050 | Validate the entire canonical source, select by name and return a separate read-only array at the original timing in mV. | Independent immutable storage costs a small copy and prevents accidental source edits through a shared view. Target Hz and ADC depth belong to the design. |
+| D-051 | Use invented arrays and a temporary calibrated WFDB pair with the actual CL-005 reader. | Known expected samples expose wrong columns and repeated voltage conversion without a new patient-data scan. |
+| D-052 | Store the [ordered inventory and aggregate results](tasks/CL-006-acquisition-design.json) locally in the repository. | A compact JSON file supports comparison without a tracking service, patient identifiers or signal samples. |
+
 ## How to add a decision
 Record date/phase, ID, question, alternatives and trade-offs, chosen approach, approval by project lead, verification plan, actual evidence/status and any superseded decision. Minor code refactors without a meaningful trade-off need not get separate decision IDs; material assumptions, exclusions, metric changes, experimental outcomes and deviations do.
 
