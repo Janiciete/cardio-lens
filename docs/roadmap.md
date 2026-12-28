@@ -1,6 +1,6 @@
 # CardioLens roadmap
 
-The starter is public and all three learning sections are approved. The lead accepted [CL-001](project_log.md#cl-001-local-verification) and [CL-002](project_log.md#accepted-hosted-run). [M0 Foundation](project_log.md#m0-foundation-verification) passed on 2026-12-26. The lead accepted [CL-003](project_log.md#cl-003-evidence-review) on 2026-12-26 and both [CL-004](project_log.md#cl-004-evidence-review) and [CL-005](project_log.md#cl-005-evidence-review) on 2026-12-27. M1 remains open. Training and experimental evaluation have yet to begin. The 42-hour estimate dates to the curriculum checkpoint. Additional active hours were unreported.
+The starter is public and all three learning sections are approved. The lead accepted [CL-001](project_log.md#cl-001-local-verification) and [CL-002](project_log.md#accepted-hosted-run). [M0 Foundation](project_log.md#m0-foundation-verification) passed on 2026-12-26. The lead accepted [CL-003](project_log.md#cl-003-evidence-review) on 2026-12-26 and both [CL-004](project_log.md#cl-004-evidence-review) and [CL-005](project_log.md#cl-005-evidence-review) on 2026-12-27. The lead formally accepted [M1 Data](project_log.md#m1-data-verification) on 2026-12-27. Training and experimental evaluation have yet to begin. The 42-hour estimate dates to the curriculum checkpoint. Additional active hours were unreported.
 
 Future features require separate approval. Split any row further if it exceeds 30–90 minutes of project-lead active work.
 
@@ -30,7 +30,7 @@ Future features require separate approval. Split any row further if it exceeds 3
 ## Milestone gates
 
 - **M0** passed on 2026-12-26. The [formal verification record](project_log.md#m0-foundation-verification) covers the local test suite, archived Colab run, source and configuration checks, snapshot reconciliation and repository review.
-- **M1** remains open. CL-003 confirmed the recording inventory. CL-004 reconciled label eligibility. CL-005 confirmed patient-ID separation and waveform structure. Formal M1 verification requires separate authorization after CL-005 publication. No benchmark before this gate.
+- **M1** passed on 2026-12-27. The [integrated evidence](tasks/M1-data-verification.json) covers CL-003 through CL-005, 127 passing tests, all 12 scientific safeguards and all 26 milestone criteria. The lead accepted the [scope and limitations](research_record.md#m1-data-review). Publication is a separate step. M2 and CL-006 await separate authorization.
 - **M2**: signal-processing unit/integration checks, training clipping audit, grid and resource math.
 - **M3**: model workflow and metrics checks on controlled fixtures/pilot; no test-fold tuning.
 - **M4**: run reproducibility, validation-only selection, held-out finalist report, assumptions and uncertainty.

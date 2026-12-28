@@ -2,7 +2,7 @@
 
 ## Status
 
-Phase 1 — Research MVP. [M0 Foundation passed](#m0-foundation-verification) on 2026-12-26. The lead accepted [CL-003 dataset acquisition and provenance](#cl-003-evidence-review) on 2026-12-26 and both [CL-004 diagnostic label mapping and audit](#cl-004-evidence-review) and [CL-005 patient-disjoint partitions and waveform ingestion](#cl-005-evidence-review) on 2026-12-27. M1 remains open.
+Phase 1 — Research MVP. [M0 Foundation passed](#m0-foundation-verification) on 2026-12-26. The lead accepted [CL-003 dataset acquisition and provenance](#cl-003-evidence-review) on 2026-12-26 and both [CL-004 diagnostic label mapping and audit](#cl-004-evidence-review) and [CL-005 patient-disjoint partitions and waveform ingestion](#cl-005-evidence-review) on 2026-12-27. The lead formally accepted [M1 Data](#m1-data-verification) on 2026-12-27.
 
 - [x] Product vision and constraints established.
 - [x] Research scope approved: multi-label five-superclass classification, research reproducibility, local + Colab.
@@ -18,7 +18,7 @@ Phase 1 — Research MVP. [M0 Foundation passed](#m0-foundation-verification) on
 - [x] CL-003 accepted after PTB-XL acquisition, integrity checks and evidence review.
 - [x] CL-004 accepted after diagnostic label verification and training annotation review.
 - [x] CL-005 accepted after patient separation and waveform evidence review.
-- [ ] Formal M1 verification.
+- [x] Formal M1 verification and acceptance.
 - [ ] Acquisition simulation.
 - [ ] Baseline training and benchmarking.
 - [ ] Design-space exploration and optimization.
@@ -65,10 +65,12 @@ The original target was 48 active hours. The lead reported 6 hours through the c
 | 2026-12-27 | Lead confirmed CL-004 publication and approved CL-005. Codex implemented indexing, waveform ingestion and fixture checks. | Not reported | [CL-005 checks](#cl-005-partitions-and-waveforms) |
 | 2026-12-27 | Lead completed both full CL-005 runs and independent artifact checks. Codex reconciled the index, assignments and reports. | Not reported | [CL-005 review](#cl-005-evidence-review) |
 | 2026-12-27 | Lead formally accepted CL-005 after reviewing both scans, the independent checks and the documented scientific limitations. | Not reported | [AC-24 passed](#cl-005-evidence-review) |
+| 2026-12-27 | Lead published CL-005 and ran the nine approved M1 verification phases. Codex reconciled the reports and reviewed the safeguards. | Not reported | [M1 execution](#m1-data-verification) |
+| 2026-12-27 | Lead formally accepted M1, satisfying M1-26. | Not reported | [D-046](decisions.md#m1-data-acceptance) and [aggregate evidence](tasks/M1-data-verification.json) |
 
 ## Current status
 
-The lead published [CL-004](#cl-004-evidence-review) at [46e6273](https://github.com/Janiciete/cardio-lens/commit/46e62736588d9395c71b50790c6438fd674e0a67). [All 24 CL-005 criteria passed](#cl-005-evidence-review). Formal M1 verification requires separate authorization after CL-005 publication. The software license remains open (D-024).
+The lead published [CL-004](#cl-004-evidence-review) at [46e6273](https://github.com/Janiciete/cardio-lens/commit/46e62736588d9395c71b50790c6438fd674e0a67) and [CL-005](#cl-005-evidence-review) at [78e1e9d](https://github.com/Janiciete/cardio-lens/commit/78e1e9d4051e63ec5a5c11c23ebb734ffc0ac515). All 26 M1 criteria passed. Publication of the milestone record and its annotated tag was pending at acceptance. CL-006 and M2 require separate approval. The software license remains open (D-024).
 
 ## Starter v2 verification (2026-12-26, preparation environment)
 - `python -m unittest discover -s tests -v`: 4 passed, 0 failures. Tests cover configured fold sets, factorial grid/lead sets, reference raw rate, and ADC bounds. They do not test actual patients, signals, RF performance, or application behavior.
@@ -255,13 +257,13 @@ Both runs used Python 3.11.15 on macOS arm64. The script fingerprint matched the
 | AC-14 Failure handling | Passed. All 35 fixtures passed again, including interrupted transfers, unsafe redirects, invalid archives, corruption and stale success. The initial real failure stopped before writing ZIP bytes. |
 | AC-15 Repeat verification | Passed. A distinct later run independently rehashed the source tree offline against the retained index. |
 | AC-16 Scope | Passed. No changes to the protocol, configuration or training code. No diagnostic, partition or waveform analysis. |
-| AC-17 Lead acceptance | Passed. The lead explicitly accepted CL-003 on 2026-12-26 after reviewing the technical evidence. All 17 feature criteria are satisfied. Acceptance remains provisional until M1 verification. |
+| AC-17 Lead acceptance | Passed. The lead explicitly accepted CL-003 on 2026-12-26 after reviewing the technical evidence. All 17 feature criteria are satisfied. Acceptance was provisional until [M1 verification](#m1-data-verification). |
 
 Review commands included `shasum -a 256 scripts/acquire_ptbxl.py data/manifests/*.json data/raw/ptb-xl/1.0.3/SHA256SUMS.txt`, `.venv/bin/python -m unittest discover -s tests -p 'test_acquire_ptbxl.py' -v`, `git ls-files -- data`, `git check-ignore -v` on representative paths and `git diff --check`. A separate read-only `.venv/bin/python -I -B -` audit used the standard library to compare manifest fields, hash the ZIP and extracted files, compare ZIP names and the embedded index, and reconcile recording references with the inventory. It created no additional run or raw artifacts.
 
 The decision applies to acquisition, file integrity and provenance. The [learning assessment](development_workflow.md#learning-assessment-after-publication) is pending and separate from acceptance. Additional active working time remains unreported.
 
-The ZIP occupied approximately 1.72 GiB of allocated space at acquisition. The lead may reclaim it after review while preserving the complete raw tree, checksum index and both original manifests. No files were removed during review. M1 still requires label, patient-separation and waveform checks and a separately authorized milestone gate.
+The ZIP occupied approximately 1.72 GiB of allocated space at acquisition. The lead may reclaim it after review while preserving the complete raw tree, checksum index and both original manifests. No files were removed during review. At that point, the label, patient-separation and waveform checks and the M1 gate were still pending.
 
 ## CL-004 diagnostic label audit
 
@@ -312,9 +314,9 @@ An additional local verification report (`420198f1da2349608e76d85779dd14c4`, SHA
 | AC-17 Evidence | Passed. The archive reconciles with both local reports and the training-only review. No individual identifiers, source rows or individual vectors are included. |
 | AC-18 Scope | Passed. Source metadata fingerprints unchanged. No waveform, partition validation, acquisition simulation or model work. |
 | AC-19 Tests and discrepancies | Passed. All 39 feature fixtures passed again. No unresolved technical discrepancy. Annotation uncertainty is documented in the research record. |
-| AC-20 Lead acceptance | Passed. On 2026-12-27 the lead formally accepted the technical verification, investigation of all 353 training flags, sanitized archive and scientific limitations. D-032 through D-037 and all eligibility decisions stand. Feature acceptance remains provisional until M1 verification. |
+| AC-20 Lead acceptance | Passed. On 2026-12-27 the lead formally accepted the technical verification, investigation of all 353 training flags, sanitized archive and scientific limitations. D-032 through D-037 and all eligibility decisions stand. Feature acceptance was provisional until [M1 verification](#m1-data-verification). |
 
-Review checks included `shasum -a 256 scripts/audit_labels.py src/cardiolens/{labels,label_audit}.py data/manifests/cl-004-*.json data/processed/ptb-xl/1.0.3/*.csv`, a read-only `.venv/bin/python -I -B -` comparison, `.venv/bin/python -B -m unittest discover -s tests -p 'test_label*.py' -q`, `git ls-files -- data`, `git check-ignore -v` on private outputs and `git diff --check`. The complete suite and formal scientific checks remain pending the M1 gate. CL-005 had not begun at the time of this CL-004 review.
+Review checks included `shasum -a 256 scripts/audit_labels.py src/cardiolens/{labels,label_audit}.py data/manifests/cl-004-*.json data/processed/ptb-xl/1.0.3/*.csv`, a read-only `.venv/bin/python -I -B -` comparison, `.venv/bin/python -B -m unittest discover -s tests -p 'test_label*.py' -q`, `git ls-files -- data`, `git check-ignore -v` on private outputs and `git diff --check`. The complete suite and formal scientific checks were deferred to the M1 gate. CL-005 had not begun at the time of this CL-004 review.
 
 ## CL-005 partitions and waveforms
 
@@ -367,6 +369,34 @@ Both runs recorded Python 3.11.15, WFDB 4.3.1 and NumPy 2.4.6 on Darwin arm64, u
 | AC-21 Failure handling | Passed. Fixtures exercised stale reports, workflow interruption, overwrite refusal, invalid sources and unsafe references. |
 | AC-22 Privacy | Passed. Only the data README tracked under data. Index, reports, labels, private journal and environment ignored. Public evidence contains aggregate structural results only. |
 | AC-23 Review | Passed. 49 feature tests passed. No unresolved technical discrepancy. Measurements, limitations and the corrected report lookup are documented. |
-| AC-24 Lead acceptance | Passed. The lead formally accepted CL-005 on 2026-12-27, including the technical verification and scientific limitations. Acceptance remains provisional until the separate M1 gate passes. |
+| AC-24 Lead acceptance | Passed. The lead formally accepted CL-005 on 2026-12-27, including the technical verification and scientific limitations. Acceptance was provisional until [M1 verification](#m1-data-verification). |
 
-Codex used a separate read-only `.venv/bin/python -I -B -` comparison with standard-library CSV, decimal, set and SHA-256 checks. It did not import the pipeline, rebuild the index or decode any waveform. Waveform coverage comes from the two linked executions and inspection of the matching code. The full regression suite and formal M1 session require separate authorization.
+Codex used a separate read-only `.venv/bin/python -I -B -` comparison with standard-library CSV, decimal, set and SHA-256 checks. It did not import the pipeline, rebuild the index or decode any waveform. Waveform coverage comes from the two linked executions and inspection of the matching code. The lead subsequently authorized the full regression suite and formal M1 session.
+
+## M1 Data verification
+
+**Accepted 2026-12-27 Pacific · 26/26 criteria satisfied.** The project lead ran phases A–I against `78e1e9d4051e63ec5a5c11c23ebb734ffc0ac515` on `main`. After reviewing the 25 technical criteria, 12 scientific safeguards and [research limitations](research_record.md#m1-data-review), the lead formally accepted M1. This satisfies M1-26 under [D-046](decisions.md#m1-data-acceptance). The verified revision identifies the CL-005 baseline. Publishing the acceptance record and verifying its annotated tag are separate lead actions.
+
+The [sanitized archive](tasks/M1-data-verification.json) records all 26 dispositions, run IDs and SHA-256 links. Its SHA-256 is `3bc93e8e48f808764492d170d99982b8be29909d544ac1b75d2bee9c3059d3c4`. The original CL-003, CL-004 and CL-005 archives remain unchanged.
+
+### M1 execution and evidence
+
+| Phase | Check | Result |
+|---|---|---|
+| A | Revision, Git status, local storage | Clean baseline matching local `origin/main`. Lead confirmed local-only storage. 14.123 GiB free. |
+| B | Environment checker, pip consistency and local pins | Python 3.11.15 on macOS arm64. Eight imports passed, no broken requirements and 62/62 matching versions. |
+| C | `.venv/bin/python -B -m unittest discover -s tests -v` | 127/127 passed in 3.911 s. Four configuration, 35 acquisition, 39 label and 49 dataset tests. No failures, errors, skips, expected failures or unexpected successes. |
+| D | `.venv/bin/python -B scripts/acquire_ptbxl.py --verify-only` | `159436d0bd234450875b5b3fb4a93097` in 26.300 s. 87,203 publisher checksums matched. The checksum list accounts for the additional release file. The retained ZIP matched its original local digest. |
+| E | `.venv/bin/python -B scripts/audit_labels.py --verify-only` | `094cd665842243ea96f0c80e61ed29a0` in 1.093 s. Both CSVs matched. 21,388 eligible plus 411 excluded reconciled to 21,799. Zero quarantines or unknown statements. |
+| F | `.venv/bin/python -B scripts/verify_dataset.py --verify-only` | `aa846567202d47f891cf6bf17ed52515` in 100.553 s. All six patient intersections empty. 21,388 waveforms and 42,776 file hashes checked. |
+| G | Cross-feature comparison | All seven implementation hashes, the three original and three accepted verification manifests, source inputs, configuration, derived files and designated fresh reports reconciled. |
+| H | Tracked inventory, ignored paths and content screening | 37 tracked files reviewed. All seven private paths ignored and untracked. No remaining findings after M1-H7-01. |
+| I | Final preservation, resource and research checks | All four final fingerprints matched. Clean working tree and index, whitespace checks passed, all 12 safeguards satisfied. |
+
+Both E and F passed `--preflight` before verification. The lead supplied execution results and conduct confirmations. Codex checked the test inventory, installed versions, code, report linkage and file fingerprints independently, without repeating the scans. The [research record](research_record.md#m1-data-review) distinguishes local evidence from personal confirmations.
+
+### M1 review observations
+
+- **M1-H7-01 resolved.** Screening flagged one file because four intentional exclusion rules in the root `.gitignore` matched a private-document pattern. The corrected inspection verified the digest and equality with HEAD and the index, then exempted only the four exact rules at their reviewed positions from that pattern. All six credential checks still covered the file. The lead reran the check with zero findings and exit code 0. No exclusion rule changed.
+- **Additional label verifications.** Runs `420198f1da2349608e76d85779dd14c4` before the session and `f40f38d7f4d740b991af85305ade280b` during it matched the original generation and scientific evidence. Their causes are unknown. Neither replaced the designated Phase E report.
+- **Resources.** Phase F peaked at 154.91 MiB process RSS. Five CL-005 files occupied 1.160 MiB allocated against 50 MiB. The lead reported 15.045 GiB free at closure, with 4.996 GiB above the 10 GiB reserve and feature budget. Free space was sampled at checkpoints. The lead confirmed zero additional infrastructure expenditure. The session elapsed time was 7,545 seconds. Additional active working time was unreported.

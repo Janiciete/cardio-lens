@@ -7,9 +7,9 @@ This is the canonical record of decisions, not a transcript of conversations. ID
 | ID | Decision (and alternatives considered) | Rationale | Status / evidence |
 |---|---|---|---|
 | D-001 | Software-only ECG device-design exploration; not a diagnostic app or hardware prototype | No physical equipment available; prioritize engineering performance/resource trade-offs | Approved at discovery; retrospective simulation only |
-| D-002 | PTB-XL v1.0.3; use 500 Hz source, not the low-resolution source | Standardized annotated ECG dataset with recommended patient folds; higher-resolution source enables controlled degradation | [Source files and recording counts checked](project_log.md#cl-003-evidence-review). [CL-005 checked waveform units and sampling](research_record.md#cl-005-structural-results). M1 remains open. |
-| D-003 | Five diagnostic superclasses, multi-label, not a single mutually exclusive class | A recording may have multiple diagnostic findings; preserves co-occurrence | Approved; map/audit in M1 |
-| D-004 | Folds 1–8 training, 9 validation, 10 test; verify patient separation | Avoid leakage and select designs without tuning to held-out data | [Zero pairwise patient-ID overlaps](research_record.md#cl-005-structural-results) in both cohorts. Formal M1 review pending. |
+| D-002 | PTB-XL v1.0.3; use 500 Hz source, not the low-resolution source | Standardized annotated ECG dataset with recommended patient folds; higher-resolution source enables controlled degradation | [Source files and recording counts checked](project_log.md#cl-003-evidence-review). [CL-005 checked waveform units and sampling](research_record.md#cl-005-structural-results). [M1 accepted](#m1-data-acceptance). |
+| D-003 | Five diagnostic superclasses, multi-label, not a single mutually exclusive class | A recording may have multiple diagnostic findings; preserves co-occurrence | [Mapping and audit verified](project_log.md#cl-004-evidence-review) under D-032 through D-037. |
+| D-004 | Folds 1–8 training, 9 validation, 10 test; verify patient separation | Avoid leakage and select designs without tuning to held-out data | [Zero pairwise patient-ID overlaps](research_record.md#cl-005-structural-results) in both cohorts. [M1 accepted](#m1-data-acceptance). |
 | D-005 | 1/3/12 lead sets (II; I, II, V2; conventional 12), 100/250/500 Hz, 8/12/16 bits | Factorial grid enables controlled comparisons; not electrode count or physical circuit validation | Planned protocol approved; 27 configurations; verify in M2 |
 | D-006 | Fixed input-referred ADC range, training-only clipping check; initial ±10 mV | Fair bit-depth comparisons, preserves physical amplitude; reject record-by-record scaling before quantization | Fixed-range approach approved; numeric range provisional; audit before benchmark |
 | D-007 | Anti-alias before resampling; proposed polyphase resampling and uniform midrise quantizer | Avoid aliasing; explicit quantization error and clip handling | Protocol specifies principles; implementation details to confirm before CL-007/008 |
@@ -53,7 +53,7 @@ The lead approved these six policies on 2026-12-27 before the first real label a
 
 ### CL-005 partitions and original waveforms
 
-The project lead approved D-038 through D-045 on 2026-12-27 before real-data execution. These implement D-002, D-004 and D-008 under protocol v1.2. The CL-004 cohort and label policies remain frozen. The lead [accepted CL-005](project_log.md#cl-005-evidence-review) on 2026-12-27 after reviewing the [structural results and limitations](research_record.md#cl-005-structural-results). All eight decisions stand. M1 verification remains pending.
+The project lead approved D-038 through D-045 on 2026-12-27 before real-data execution. These implement D-002, D-004 and D-008 under protocol v1.2. The CL-004 cohort and label policies remain frozen. The lead [accepted CL-005](project_log.md#cl-005-evidence-review) on 2026-12-27 after reviewing the [structural results and limitations](research_record.md#cl-005-structural-results). All eight decisions stand after the [M1 review](#m1-data-acceptance).
 
 | ID | Approved decision | Reason and alternative considered |
 |---|---|---|
@@ -65,6 +65,14 @@ The project lead approved D-038 through D-045 on 2026-12-27 before real-data exe
 | D-043 | Stream all 21,388 eligible 500 Hz records on generation and again on verification. | Sampling can miss a single bad record. Restrict these checks to structure and integrity. |
 | D-044 | Block success on unresolved discrepancies. Preserve source, labels and assignments. | Repair, reassignment or extra exclusions would alter the study and require separate approval. |
 | D-045 | Local CSV index and JSON reports, sequential decoding, 50 MiB storage budget and 10 GiB system reserve. | Avoid waveform caches, new services and dataset-sized arrays. |
+
+### M1 Data acceptance
+
+**D-046 · Accepted by the project lead on 2026-12-27.** Close the data milestone under [protocol v1.2](research_protocol.md) using the [integrated verification](project_log.md#m1-data-verification) at `78e1e9d`. The lead accepted all 25 technical criteria, 12 scientific safeguards and [documented limitations](research_record.md#m1-data-review). That decision satisfies M1-26.
+
+The original feature reviews established individual results. Fresh verification against the same published revision also checked the links between them. Reusing the original inputs and derived files allowed byte comparisons with the accepted outputs. Replacing the originals would have removed the baseline for that comparison. The [aggregate archive](tasks/M1-data-verification.json) retains the original and fresh report fingerprints.
+
+D-002 through D-004 and D-032 through D-045 remain in force. Acceptance covers data preparation only. The lead handles publication separately under D-027. Starting M2 requires a new approval.
 
 ## How to add a decision
 Record date/phase, ID, question, alternatives and trade-offs, chosen approach, approval by project lead, verification plan, actual evidence/status and any superseded decision. Minor code refactors without a meaningful trade-off need not get separate decision IDs; material assumptions, exclusions, metric changes, experimental outcomes and deviations do.

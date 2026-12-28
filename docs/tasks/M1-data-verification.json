@@ -1,0 +1,484 @@
+{
+  "milestone": "M1 Data",
+  "protocol": "1.2",
+  "status": "accepted",
+  "scope": "Local verification of PTB-XL provenance, label integrity, patient separation and waveform structure.",
+  "session": {
+    "local_date": "2026-12-27",
+    "timezone": "America/Los_Angeles",
+    "started_utc": "2026-12-28T04:11:59+00:00",
+    "finished_utc": "2026-12-28T06:17:44+00:00",
+    "elapsed_seconds": 7545,
+    "additional_active_hours": null,
+    "active_time_status": "unreported",
+    "revision": "78e1e9d4051e63ec5a5c11c23ebb734ffc0ac515",
+    "branch": "main",
+    "local_origin_main_matched": true,
+    "clean_at_start_and_finish": true,
+    "whitespace_and_staging_checks_passed": true,
+    "phases_passed": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "I"
+    ]
+  },
+  "evidence_basis": {
+    "execution": "The project lead ran phases A through I. Terminal results include imports, dependency consistency, regression outcomes and the final storage checks.",
+    "independent_review": "Codex compared tracked bytes, package metadata, test inventory, code, local SHA-256 digests and linked reports. This review reused the recorded scans and test execution.",
+    "safeguards": "I6.1 through I6.5 supported by local evidence. I6.6 through I6.12 include project-lead confirmations. External activity and billing were not independently audited."
+  },
+  "environment": {
+    "python": "3.11.15",
+    "os": "Darwin",
+    "architecture": "arm64",
+    "wfdb": "4.3.1",
+    "numpy": "2.4.6",
+    "isolated": true,
+    "imports_passed": 8,
+    "pip_check_exit_code": 0,
+    "snapshot": "requirements-local-macos-arm64.txt",
+    "snapshot_sha256": "0ecd005daeb2005b9896c40c283640f2b4cdf70723641ecd369802a9de5b1139",
+    "pins_checked": 62,
+    "version_differences": 0
+  },
+  "regression": {
+    "command": ".venv/bin/python -B -m unittest discover -s tests -v",
+    "inventory": {
+      "configuration": 4,
+      "CL-003": 35,
+      "CL-004": 39,
+      "CL-005": 49
+    },
+    "executed": 127,
+    "passed": 127,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "expected_failures": 0,
+    "unexpected_successes": 0,
+    "exit_code": 0,
+    "elapsed_seconds": 3.911
+  },
+  "designated_verifications": {
+    "CL-003": {
+      "phase": "D",
+      "archive": "docs/tasks/CL-003-ptb-xl-provenance.json",
+      "archive_sha256": "46193efd3f4d95a8be74f87746331a4d88c4deb1b42627659ad74eb0da9646f4",
+      "original_run_id": "35e43591ab1e42f399bcbd9d5af75022",
+      "original_manifest_sha256": "3678642564644b71abdd6d3a732104941e893b1926900a6fde43c823bfccec61",
+      "accepted_verification_id": "a0d9daefa073497e962eff51ab2ba9ad",
+      "accepted_verification_sha256": "15c7c88aa1c736c14120468ddeb648fff8a37d71c9b292e0af1e1aac97ec987e",
+      "verification_command": ".venv/bin/python -B scripts/acquire_ptbxl.py --verify-only",
+      "run_id": "159436d0bd234450875b5b3fb4a93097",
+      "started_utc": "2026-12-28T05:15:41.150630+00:00",
+      "finished_utc": "2026-12-28T05:16:07.450390+00:00",
+      "result": "passed",
+      "elapsed_seconds": 26.29976,
+      "manifest_sha256": "6d7e3ecc53eb32d84fc35d973fc503c828d8ae130908ff14f8b2cf9650dff4ca"
+    },
+    "CL-004": {
+      "phase": "E",
+      "archive": "docs/tasks/CL-004-label-audit.json",
+      "archive_sha256": "5fd9d97d57d38356bdb11029e2201d486ec763bda9b412a19c627321f5d85519",
+      "original_run_id": "385fae5d7e2c4a6f87bb7c65f7526972",
+      "original_manifest_sha256": "9aca11c1c408c9cdcff72bfcd0a1ee895d12ecbde6dbed8b5cb0c81a15b9815f",
+      "accepted_verification_id": "9646f842d11841d797378430f4658646",
+      "accepted_verification_sha256": "b8430c9d1d87359cce12829e04ba32ce5891b56b4e9f34869e72bb575bf0d26d",
+      "verification_command": ".venv/bin/python -B scripts/audit_labels.py --verify-only",
+      "run_id": "094cd665842243ea96f0c80e61ed29a0",
+      "started_utc": "2026-12-28T05:28:34.056869+00:00",
+      "finished_utc": "2026-12-28T05:28:35.149581+00:00",
+      "result": "verified",
+      "elapsed_seconds": 1.092712,
+      "manifest_sha256": "d68c387424b911b76840d6ba39fd0dbc43c30117015bc233d5a03fa9a74679f5"
+    },
+    "CL-005": {
+      "phase": "F",
+      "archive": "docs/tasks/CL-005-dataset-verification.json",
+      "archive_sha256": "4c27947be69051870ae55bb6353b4f750716399ae294c69661f6d488d78c0ede",
+      "original_run_id": "c464256d162b4d259e4fcd5731b368d9",
+      "original_manifest_sha256": "34f84e9fa91e079ec6b25ec8ef3faeb5583d31a927da94d21d7148702c3fa3fc",
+      "accepted_verification_id": "8849ff92190e41c2bccccef3ee529de6",
+      "accepted_verification_sha256": "eca3628913eb27484081bb87e1bce3013a379649192df37a8452f86e21468d33",
+      "verification_command": ".venv/bin/python -B scripts/verify_dataset.py --verify-only",
+      "run_id": "aa846567202d47f891cf6bf17ed52515",
+      "started_utc": "2026-12-28T05:47:55.229513+00:00",
+      "finished_utc": "2026-12-28T05:49:35.782232+00:00",
+      "result": "verified",
+      "elapsed_seconds": 100.552719,
+      "manifest_sha256": "c4a35d630d74657693919e8f915bd990ebea4e7d69e9221129269040607c2a11"
+    }
+  },
+  "integrity": {
+    "protocol_sha256": "6aa6b11adc265cc71938ff69fa9112a7766253549a2b20cf0db3f153ff2c2eb4",
+    "configuration_sha256": "afe589569ecfd3841b250d23aa12114c13a7cbac0911cafceacb5f658d127909",
+    "implementation_sha256": {
+      "scripts/acquire_ptbxl.py": "e90ade12c1912f3c2905af0cca6a03c2af76081b2a196f8bd91eda24d8f83b2d",
+      "scripts/audit_labels.py": "7fcffbb8227f7271ec91daa6a0fe937afe13c5d31836152b351eb2ada5d0b08c",
+      "src/cardiolens/label_audit.py": "96dc118b201a6b31961781f6014b98963cac3235376c580d86f9814bc8a44fdb",
+      "src/cardiolens/labels.py": "4479d5712b129236e77b1d6ca338a09d67cdabf787e12d0da7d801f2d3b92fe7",
+      "scripts/verify_dataset.py": "8d25e4ceeff1c43ca25bc697e4dcf865ecb8cc1951eee5c378fd91d39fe621d2",
+      "src/cardiolens/dataset.py": "9fa7c7a27ead80bd13e7463944915d63feeb1c3292cb65be89c8f6076a0130fe",
+      "src/cardiolens/waveforms.py": "c219fdf3c64d14115002519f19a902fc4b26524b40e061b9613f4d155ea0ba19"
+    },
+    "metadata_sha256": {
+      "ptbxl_database.csv": "7600de9c1b27d181d850b3c6038a35d7c3ddb6bb33b702e3a20252a6859d216b",
+      "scp_statements.csv": "ad05b0b1fcae83bb1230755ad9cfc7c96f303feddc08a4a9ad5bdc9ca63bac8f"
+    },
+    "label_outputs_sha256": {
+      "labels.csv": "67fc01d5f3beaad34011073eaf3b4cd7f51c11b3cc1c5832489915d270439aca",
+      "label_issues.csv": "53fd02afa79c844b90dad7df4c9cab0c96914a2d8fb2ca73c8f620fbc645405a"
+    },
+    "index_sha256": "3e4842fad72ea6e9b6f6b6235195c14eccf82cd19ebac582990f3ade392a6e4a",
+    "generation_digests_matched": 2
+  },
+  "source": {
+    "dataset": "PTB-XL",
+    "version": "1.0.3",
+    "doi": "10.13026/kfzx-aw45",
+    "license": "CC-BY-4.0",
+    "release_url": "https://physionet.org/content/ptb-xl/1.0.3/",
+    "research_source_hz": 500,
+    "publisher_index_sha256": "b7224b92b341511ec3ceb13dc6652079b2c36a06504bcb49506f157f51dc695d",
+    "local_zip_sha256": "2d98687a9c69c8df03dbd69e0c569b3363981a0f667861c279c747d4aec29812",
+    "inventory": {
+      "expected_records": 21799,
+      "metadata_records": 21799,
+      "files": 87204,
+      "pairs_500_hz": 21799,
+      "pairs_100_hz": 21799,
+      "verified_sha256": 87203,
+      "checksum_mismatches": 0,
+      "missing_files": 0,
+      "unexpected_files": 0,
+      "raw_file_bytes": 3181524022,
+      "raw_allocated_file_bytes": 3409039360
+    },
+    "coverage": "The checksum index is the additional release file. The ZIP digest is local. Publisher checksums cover individual files."
+  },
+  "labels": {
+    "policies": [
+      "D-032",
+      "D-033",
+      "D-034",
+      "D-035",
+      "D-036",
+      "D-037"
+    ],
+    "class_order": [
+      "NORM",
+      "MI",
+      "STTC",
+      "CD",
+      "HYP"
+    ],
+    "cohort": {
+      "original": 21799,
+      "eligible": 21388,
+      "excluded": 411,
+      "quarantined": 0,
+      "unknown_statements": 0
+    },
+    "exclusion_reason": "no_eligible_diagnostic",
+    "training_only": {
+      "folds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "eligible": 17084,
+      "class_counts": [
+        7596,
+        4379,
+        4186,
+        3907,
+        2119
+      ],
+      "norm_with_abnormal_records": 353
+    },
+    "training_matrix_and_prevalence_match_archive": true
+  },
+  "partitions": {
+    "folds": {
+      "train": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "validation": [
+        9
+      ],
+      "test": [
+        10
+      ]
+    },
+    "one_fold_per_patient": true,
+    "assignments_matched": true,
+    "source": {
+      "recordings": {
+        "test": 2198,
+        "train": 17418,
+        "validation": 2183
+      },
+      "patients": {
+        "test": 1904,
+        "train": 15023,
+        "validation": 1942
+      },
+      "unique_patients": 18869,
+      "overlaps": {
+        "train_test": 0,
+        "train_validation": 0,
+        "validation_test": 0
+      }
+    },
+    "eligible": {
+      "recordings": {
+        "test": 2158,
+        "train": 17084,
+        "validation": 2146
+      },
+      "patients": {
+        "test": 1877,
+        "train": 14823,
+        "validation": 1917
+      },
+      "unique_patients": 18617,
+      "overlaps": {
+        "train_test": 0,
+        "train_validation": 0,
+        "validation_test": 0
+      }
+    }
+  },
+  "waveforms": {
+    "validated": 21388,
+    "publisher_hashes_matched": 42776,
+    "shape": [
+      5000,
+      12
+    ],
+    "sampling_hz": 500,
+    "duration_seconds": 10,
+    "lead_names": [
+      "I",
+      "II",
+      "III",
+      "aVR",
+      "aVL",
+      "aVF",
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6"
+    ],
+    "units": "mV",
+    "dtype": "float64",
+    "all_finite": true,
+    "explicit_calibration_required": true,
+    "hash_scope": "Two publisher checks per eligible recording in the designated CL-005 verification. These hashes overlap the CL-003 inventory."
+  },
+  "resources": {
+    "reserve_gib": 10,
+    "cl005_budget_mib": 50,
+    "cl005_files": 5,
+    "cl005_logical_bytes": 1200586,
+    "cl005_allocated_bytes": 1216512,
+    "cl005_verification": {
+      "peak_rss_bytes": 162430976,
+      "free_start_bytes": 15154855936,
+      "free_before_write_bytes": 15151288320
+    },
+    "lead_reported_gib": {
+      "initial_free": 14.123,
+      "final_free": 15.045,
+      "final_headroom_after_reserve_and_budget": 4.996
+    },
+    "scope": "Free space is sampled on a shared filesystem. Per-run durations use manifest timestamps. Session duration includes time between checks."
+  },
+  "privacy": {
+    "tracked_files_at_review": 37,
+    "private_paths_ignored": 7,
+    "private_paths_tracked": 0,
+    "archive_findings": 0,
+    "investigation": "M1-H7-01",
+    "status": "resolved",
+    "initial_findings": 1,
+    "cause": "The private-document pattern matched four intentional exclusion rules in the unchanged root .gitignore.",
+    "resolution": "Only the four exact rules at reviewed positions were exempted from that pattern after checking the file digest and equality with HEAD and the index. All six credential categories still covered the file.",
+    "gitignore_sha256": "9c116038d00e2f7b3c6d9b7be2ed9c29f127c317c38794b703deae065d76069c",
+    "final_findings": 0,
+    "corrected_exit_code": 0
+  },
+  "additional_cl004_verifications": {
+    "observations": [
+      {
+        "run_id": "420198f1da2349608e76d85779dd14c4",
+        "started_utc": "2026-12-27T20:43:49.369187+00:00",
+        "result": "verified",
+        "manifest_sha256": "a2205dfd7a66fb4a79349259fd89d9ffaef938243139a2d3fca8f048a959c777",
+        "during_session": false,
+        "same_generation_and_evidence": true
+      },
+      {
+        "run_id": "f40f38d7f4d740b991af85305ade280b",
+        "started_utc": "2026-12-28T05:26:22.475617+00:00",
+        "result": "verified",
+        "manifest_sha256": "a76e455d3987feac0155992fcde7a3489666135a46c10e96eac3e79f9ac5801a",
+        "during_session": true,
+        "same_generation_and_evidence": true
+      }
+    ],
+    "interpretation": "Both reports match the generation linkage and scientific evidence. Their causes are unknown. The designated Phase E run remains unchanged."
+  },
+  "lead_confirmations": {
+    "I6.6": "Validation and test label distributions remained protected.",
+    "I6.7": "Protected waveform access was limited to structural and integrity checks.",
+    "I6.8": "No signal transformations, feature extraction, training, acquisition experiments or predictive benchmarks.",
+    "I6.9": "No unnecessary dataset or waveform copies.",
+    "I6.10": "No external upload or synchronization of biomedical or patient-level data.",
+    "I6.11": "No additional infrastructure or offer activation or redemption. Additional expenditure was USD 0.",
+    "I6.12": "No known unresolved material scientific or technical discrepancies."
+  },
+  "limitations": [
+    "Checksums establish file agreement at verification time. Trust depends on the reference inventory and preserved reports.",
+    "Publisher annotations remain uncertain. Explicit NORM overlaps do not establish clinical contradiction.",
+    "Separation applies to supplied patient identifiers. Repeated ECGs within partitions can be dependent.",
+    "The scans share the WFDB reader. Structural checks cannot validate clinical quality, electrode placement or device accuracy.",
+    "Privacy screening covered the reviewed checkout. It cannot establish all historical or external activity.",
+    "No modeling experiment was conducted. Predictive performance, generalization, clinical validity and experimental reproducibility remain untested."
+  ],
+  "acceptance": {
+    "decision": "D-046",
+    "accepted_by": "project lead",
+    "accepted_local_date": "2026-12-27",
+    "publication_at_acceptance": "pending separate commit, push and annotated tag verification",
+    "scientific_safeguards_satisfied": 12,
+    "satisfied": 26,
+    "total": 26,
+    "criteria": {
+      "M1-01": {
+        "status": "satisfied",
+        "basis": "Published baseline on main and clean checkout at both session boundaries."
+      },
+      "M1-02": {
+        "status": "satisfied",
+        "basis": "Supported isolated Python, eight successful imports and consistent dependencies."
+      },
+      "M1-03": {
+        "status": "satisfied",
+        "basis": "All 62 installed versions agree with the local snapshot."
+      },
+      "M1-04": {
+        "status": "satisfied",
+        "basis": "All 127 regression tests passed in the lead execution."
+      },
+      "M1-05": {
+        "status": "satisfied",
+        "basis": "PhysioNet release, DOI, attribution and dataset license agree with CL-003."
+      },
+      "M1-06": {
+        "status": "satisfied",
+        "basis": "All publisher-listed digests matched with no missing or unexpected files."
+      },
+      "M1-07": {
+        "status": "satisfied",
+        "basis": "Both resolutions cover the same 21,799 recordings."
+      },
+      "M1-08": {
+        "status": "satisfied",
+        "basis": "Acquisition linkage, publisher inventory digest and local ZIP fingerprint agree."
+      },
+      "M1-09": {
+        "status": "satisfied",
+        "basis": "Metadata, configuration and all seven implementation digests agree."
+      },
+      "M1-10": {
+        "status": "satisfied",
+        "basis": "Eligible, excluded and quarantined counts reconcile to the source."
+      },
+      "M1-11": {
+        "status": "satisfied",
+        "basis": "Five-class order and policies D-032 through D-037 remain frozen."
+      },
+      "M1-12": {
+        "status": "satisfied",
+        "basis": "Both label outputs match the original bytes and no unknown statements remain."
+      },
+      "M1-13": {
+        "status": "satisfied",
+        "basis": "Only training folds contribute to label statistics. All 353 flagged overlaps remain."
+      },
+      "M1-14": {
+        "status": "satisfied",
+        "basis": "Every eligible recording joins once to its patient, fold, source reference and unchanged target."
+      },
+      "M1-15": {
+        "status": "satisfied",
+        "basis": "Unique patient counts reconcile across source and eligible cohorts."
+      },
+      "M1-16": {
+        "status": "satisfied",
+        "basis": "Assigned recording counts sum to the full eligible cohort."
+      },
+      "M1-17": {
+        "status": "satisfied",
+        "basis": "One fold per patient and all six pairwise patient intersections empty."
+      },
+      "M1-18": {
+        "status": "satisfied",
+        "basis": "Independent source assignment checks and the original index digest agree."
+      },
+      "M1-19": {
+        "status": "satisfied",
+        "basis": "All eligible pairs passed integrity checks and structural decoding."
+      },
+      "M1-20": {
+        "status": "satisfied",
+        "basis": "Dimensions, timing, lead identity and configured order agree."
+      },
+      "M1-21": {
+        "status": "satisfied",
+        "basis": "Explicit calibration and finite float64 mV output verified without further transformation."
+      },
+      "M1-22": {
+        "status": "satisfied",
+        "basis": "Three fresh reports reconcile with original runs and accepted archives across features."
+      },
+      "M1-23": {
+        "status": "satisfied",
+        "basis": "Sequential decoding and artifact storage satisfy the resource limits at observed checkpoints."
+      },
+      "M1-24": {
+        "status": "satisfied",
+        "basis": "Tracked inventory, ignore rules, archive review and corrected sensitive-content screening passed."
+      },
+      "M1-25": {
+        "status": "satisfied",
+        "basis": "Protocol v1.2 and research boundaries preserved. Limitations reviewed and no material issue outstanding."
+      },
+      "M1-26": {
+        "status": "satisfied",
+        "basis": "The project lead formally accepted M1 after reviewing all 25 technical criteria, all 12 scientific safeguards and the documented limitations."
+      }
+    }
+  }
+}

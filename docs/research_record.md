@@ -34,7 +34,7 @@ Codex implemented the [procedure](../data/README.md) and ran [synthetic checks](
 
 The lead executed acquisition and a separate offline verification after the publisher redirect fix. The [aggregate evidence](tasks/CL-003-ptb-xl-provenance.json) preserves UTC times, source identifiers, the script fingerprint, both report hashes and their linkage. The base Git commit preceded the untracked script (D-029, D-030).
 
-The metadata referenced 21,799 distinct recording IDs, each with a header and data file at both resolutions. The two resolutions describe the same collection. A separate read-only review matched 87,203 publisher checksums and the embedded checksum index. On 2026-12-26 the project lead formally accepted CL-003 after [reviewing all 17 feature criteria](project_log.md#cl-003-evidence-review). The archived aggregate preserves the original run evidence. The M1 gate remains open.
+The metadata referenced 21,799 distinct recording IDs, each with a header and data file at both resolutions. The two resolutions describe the same collection. A separate read-only review matched 87,203 publisher checksums and the embedded checksum index. On 2026-12-26 the project lead formally accepted CL-003 after [reviewing all 17 feature criteria](project_log.md#cl-003-evidence-review). The archived aggregate preserves the original run evidence. The M1 gate was still open at this acquisition review.
 
 These observations establish the integrity of this local release. The approved 500 Hz research input remains unchanged. Patient counts, diagnostic eligibility, patient separation, waveform characteristics and research outcomes were outside this review. No scientific methodology changed. Active time unreported.
 
@@ -89,7 +89,7 @@ The result identifies co-annotations in published metadata. A normal statement p
 
 The audit establishes agreement with the frozen mapping. Both reconstructions depend on the same publisher taxonomy. Reference-label uncertainty may affect downstream evaluation even with perfect implementation fidelity. Preserve the labels and flags. No held-out distribution analysis, clinical report review, waveform interpretation, patient-separation check or experiment was performed. Clinical adjudication or methodological changes require a separate decision. Active time unreported.
 
-**2026-12-27 · [CL-004 accepted](project_log.md#cl-004-evidence-review).** The lead accepted the investigation and its limitations. All 353 flagged training recordings retain their original mapped labels. The eligible cohort remains 21,388 recordings with 411 excluded and zero quarantines. M1 verification remains pending.
+**2026-12-27 · [CL-004 accepted](project_log.md#cl-004-evidence-review).** The lead accepted the investigation and its limitations. All 353 flagged training recordings retain their original mapped labels. The eligible cohort remains 21,388 recordings with 411 excluded and zero quarantines. M1 verification was still pending at this label review.
 
 ## CL-005 structural verification plan
 
@@ -134,7 +134,19 @@ Elapsed times use each manifest's UTC start and finish, excluding interpreter st
 - The reader supports the reviewed single-file format-16 layout, explicit mV calibration and the three approved aliases. A different layout or a replacement predecessor run needs review. The digest chain assumes trusted local artifacts and an idle source tree.
 - Only integrity and eligibility checks used protected folds. No held-out label or waveform distributions were analyzed. No adjudication, acquisition experiment, model performance, generalization, clinical validation or experimental reproducibility claim follows. CL-004 annotation uncertainty remains.
 
-**2026-12-27 · [CL-005 accepted](project_log.md#cl-005-evidence-review).** The project lead accepted the structural findings and limitations. Protocol v1.2, eligibility, patient assignments and original waveforms remain unchanged. Additional active time was unreported. Formal M1 verification requires separate authorization after CL-005 publication.
+**2026-12-27 · [CL-005 accepted](project_log.md#cl-005-evidence-review).** The project lead accepted the structural findings and limitations. Protocol v1.2, eligibility, patient assignments and original waveforms remain unchanged. Additional active time was unreported. The lead subsequently published CL-005 and authorized the integrated review below.
+
+## M1 Data review
+
+**2026-12-27 Pacific · [D-046](decisions.md#m1-data-acceptance) · Accepted by the project lead.** The research question for this gate was whether the published CL-003 through CL-005 pipeline preserved the same source, eligible targets, patient assignments and calibrated waveform reference under [protocol v1.2](research_protocol.md). The [execution record](project_log.md#m1-data-verification) and [aggregate archive](tasks/M1-data-verification.json) identify the commands, inputs and verification runs at `78e1e9d`.
+
+The offline check matched all 87,203 publisher-listed files. Of 21,799 recordings, 21,388 remained eligible and 411 had no eligible diagnostic superclass. There were no unknown statements or unresolved quarantines. All 353 training recordings flagged for explicit NORM alongside abnormal labels retained their targets. These flags remain unadjudicated.
+
+The original ten folds and the [partition counts](#cl-005-structural-results) were unchanged. Each of the 18,869 source patient IDs belonged to one fold. Pairwise patient intersections were empty in both the source and eligible cohorts. The 18,617 eligible patients contributed 17,084 training, 2,146 validation and 2,158 test recordings. Sequential verification checked all 21,388 eligible signals and 42,776 corresponding file digests within the release inventory.
+
+**Evidence boundaries.** Local evidence supported safeguards I6.1–I6.5. For I6.6–I6.12 the lead also confirmed protected-fold conduct, no experiments, no unnecessary copies or external biomedical transfers, no added infrastructure or spending, and no known material discrepancy. Descriptive label analysis remained restricted to folds 1–8. Protected folds were used only for frozen mapping, eligibility, partition and integrity checks. No model or preprocessing choice was made from their distributions.
+
+The results support repeatability of local data preparation with the reviewed inputs and implementation. Errors shared by the decoder, limitations of publisher identifiers, dependence between repeated observations and annotation uncertainty remain possible. These checks establish neither clinical accuracy nor device fidelity. Predictive performance and experimental reproducibility remain untested. No methodology changed. Additional active time was unreported.
 
 ## Append a research session
 - Date / session ID:

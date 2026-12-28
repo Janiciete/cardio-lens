@@ -109,7 +109,7 @@ CardioLens uses PTB-XL version 1.0.3. The table summarizes publisher specificati
 | Source sampling frequency | 500 Hz |
 | ECG leads | 12 |
 
-The proposed dataset partition follows the recommended PTB-XL folds:
+The verified partitions preserve the publisher’s fold assignments.
 
 - Training: Folds 1–8
 - Validation: Fold 9
@@ -235,7 +235,7 @@ CardioLens maintains a structured record of research methodology, engineering de
 - [x] Diagnostic label generation and audit review
 - [x] Patient separation and waveform evidence review
 - [x] CL-005 acceptance
-- [ ] Formal M1 verification
+- [x] Formal M1 verification
 - [ ] ECG acquisition simulation
 - [ ] Machine learning pipeline
 - [ ] Experimental benchmarking
@@ -244,7 +244,9 @@ CardioLens maintains a structured record of research methodology, engineering de
 - [ ] UI/UX design and refinement
 - [ ] Final verification and research documentation
 
-**Current status** — [M0 Foundation passed on 2026-12-26](docs/project_log.md#m0-foundation-verification). The project lead accepted [CL-003 dataset acquisition and provenance](docs/project_log.md#cl-003-evidence-review) on 2026-12-26 and [CL-004 diagnostic label mapping and audit](docs/project_log.md#cl-004-evidence-review) on 2026-12-27. The lead accepted [CL-005 patient-disjoint partitions and waveform ingestion](docs/project_log.md#cl-005-evidence-review) on 2026-12-27. The eligible cohort contains 21,388 recordings from 18,617 patients. M1 remains open. Scientific reproducibility remains untested.
+**[M1 Data](docs/project_log.md#m1-data-verification) passed on 2026-12-27**, following [M0 Foundation](docs/project_log.md#m0-foundation-verification). The project lead accepted all 26 criteria. Verification covered 127 automated tests and 87,203 publisher checksums. The eligible cohort contains 21,388 ECGs from 18,617 patients with no shared patient IDs across partitions.
+
+The [aggregate evidence](docs/tasks/M1-data-verification.json) links the verified inputs, labels and waveform checks. The [research record](docs/research_record.md#m1-data-review) explains what these checks establish. Acquisition simulations and model evaluation have yet to begin. Experimental reproducibility and clinical validity remain untested.
 
 ## Limitations
 
