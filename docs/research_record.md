@@ -160,6 +160,28 @@ The [feature checks](project_log.md#cl-006-lead-selection-and-configuration-enum
 
 **2026-12-28 · [Feature acceptance](project_log.md#cl-006-formal-acceptance).** The lead accepted the software evidence and its limitations. Clinical effectiveness and diagnostic performance remain unevaluated. Integrated real-data acquisition verification remains pending for M2. Active time unreported.
 
+## CL-007 resampling
+
+**2026-12-28 · [D-053 through D-060](decisions.md#cl-007-anti-aliased-resampling) · Synthetic software checks.** The experiment design fixes each filter before evaluation. The question here is whether rate reduction attenuates out-of-band tones while retaining alignment, channel order and calibrated voltage units. Use only a ten-second 500 Hz selection as input. The original reference stays separate. Planned ADC depth has no numerical effect at this stage.
+
+| Target | Decimation | Output rows | Passband through | Cutoff | Stopband from | Taps | Half support |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 100 Hz | 5 | 1,000 | 40 Hz | 45 Hz | 50 Hz | 301 | 300 ms |
+| 250 Hz | 2 | 2,500 | 100 Hz | 112.5 Hz | 125 Hz | 121 | 120 ms |
+| 500 Hz | 1 | 5,000 | — | — | — | bypass | 0 ms |
+
+SciPy `firwin` uses a symmetric Kaiser window (β = 8.6), unity DC scaling and a half-amplitude cutoff. `resample_poly` processes each lead along the time axis, up 1, with the coefficients above. Centering compensates the linear-phase delay of 150 or 60 input samples. Sample k belongs at k divided by the output rate on [0, 10) seconds. A matching time origin does not guarantee unchanged endpoint voltages. Reflection excludes the endpoint itself from the mirrored extension. This assumes local symmetry and can affect samples within the half support of either end. Keep every output sample.
+
+The [synthetic evidence](tasks/CL-007-resampling.json) reports frequency responses at 100,001 points spaced 0.0025 Hz apart from DC through 250 Hz, including the band edges. Maximum passband magnitude errors were 0.004836% and 0.004760% respectively against a 0.1% limit. Minimum sampled stopband attenuation was 87.756 and 87.831 dB against a 60 dB minimum. The finite grid cannot establish a continuous supremum.
+
+For the 1 mV sine tests, projections on sine and cosine over [1, 9) seconds isolate steady-state amplitude. Unfiltered decimation maps 70 Hz to 30 Hz and 180 Hz to 70 Hz at the respective rates. Residuals after filtering measured 4.54 × 10⁻⁶ and 8.13 × 10⁻⁶ mV. Each corresponding mixture with a 10 Hz tone also passed. Full-record direct convolution checks include the endpoints, off-grid impulses and seeded noise. Both methods use the same approved boundary assumption, so agreement cannot establish what an ECG would have contained outside the recording.
+
+**2026-12-28 · [Independent execution and technical review](project_log.md#cl-007-evidence-review).** The lead reproduced both coefficient fingerprints, all reported response extrema, single-tone residuals and maximum differences from the direct reference. The lead reported that mixed tones passed. The detailed mixed-tone values in the archive come from the original execution. Peak indices 500, 1250 and 2500 place the impulse at five seconds on every grid. The 500 Hz bypass preserved signed zero and exact bytes.
+
+Both runs used the same software and fixtures. The separate NumPy calculation checks the polyphase algorithm under the same reflection assumption. Centering uses future samples and cannot establish real-time hardware behavior. The finite grid leaves between-bin behavior unmeasured. Reflection can influence the first and last 300 ms or 120 ms respectively. Passband and transition choices can affect morphology. No patient waveforms, diagnostic distributions, signal fidelity benchmarks or clinical outcomes were evaluated in CL-007.
+
+**2026-12-28 · [Feature acceptance](project_log.md#cl-007-formal-acceptance).** The lead accepted the offline resampling implementation and its limitations after independent execution of V1–V6. Protocol v1.2, filter specifications, numerical thresholds, eligibility and partitions remain unchanged. Integrated real-data verification remains pending for M2.
+
 ## Append a research session
 - Date / session ID:
 - Research question or engineering objective:

@@ -1,0 +1,305 @@
+{
+  "task": "CL-007",
+  "milestone": "M2",
+  "protocol": "1.2",
+  "date_local": "2026-12-28",
+  "status": "accepted",
+  "decisions": [
+    "D-053",
+    "D-054",
+    "D-055",
+    "D-056",
+    "D-057",
+    "D-058",
+    "D-059",
+    "D-060"
+  ],
+  "scope": "Invented NumPy and WFDB inputs only. No PTB-XL processing or ADC simulation.",
+  "baseline": {
+    "commit": "984cf08b69cb4b8e1eeec94ab2c626994521a137",
+    "implementation_at_test": "uncommitted",
+    "prior_changes": "Only CL-006 publication updates to project log and roadmap. Staging area empty.",
+    "m1_tag": "v0.2.0-m1",
+    "m1_target": "d27bd909e4cd4a25275b92f2d954fa2f84b90650",
+    "sha256": {
+      "docs/tasks/M1-data-verification.json": "3bc93e8e48f808764492d170d99982b8be29909d544ac1b75d2bee9c3059d3c4",
+      "docs/tasks/CL-006-acquisition-design.json": "7d3d786a455843eafe2175cf5fa11bd66f96ac021f2e5dbb02dd1253f937bd9c",
+      "docs/research_protocol.md": "6aa6b11adc265cc71938ff69fa9112a7766253549a2b20cf0db3f153ff2c2eb4",
+      "configs/mvp.json": "afe589569ecfd3841b250d23aa12114c13a7cbac0911cafceacb5f658d127909",
+      "src/cardiolens/waveforms.py": "c219fdf3c64d14115002519f19a902fc4b26524b40e061b9613f4d155ea0ba19",
+      "src/cardiolens/acquisition.py": "87abdd0d2a8663b7233ab87ab076ecd107301604633f320b200822408b7b9a11",
+      "src/cardiolens/leads.py": "b1fbb2075e8a9a0098bf0cc23dd08521a76c47f0819bbec8b1eab3c7b12e8ecd"
+    }
+  },
+  "implementation_sha256": {
+    "src/cardiolens/resampling.py": "082d496d88e53dc5a93de75f1094c35312dead579890b3f6b91df06d8b90dc64",
+    "tests/test_resampling.py": "21979afbbb79b39f2da8e553775c0b13afbe401856e175bc778af8349a3b1d62"
+  },
+  "preservation": {
+    "files": 54,
+    "method": "SHA-256 of Python json.dumps(path_to_sha256, sort_keys=True) in UTF-8. Baseline tracked files except the five edited Markdown documents, plus local manifest JSON and processed CSV and SHA-256 files.",
+    "before_sha256": "632b527f07af9b57e338f5ecb9250f73d55426bacc82872c22e19e3f9655a493",
+    "after_sha256": "632b527f07af9b57e338f5ecb9250f73d55426bacc82872c22e19e3f9655a493"
+  },
+  "method": {
+    "source_hz": 500,
+    "duration_seconds": 10,
+    "units": "mV",
+    "dtype": "float64",
+    "axis": 0,
+    "origin_seconds": 0,
+    "up": 1,
+    "padtype": "reflect",
+    "design": "scipy.signal.firwin, low-pass, scale=True, symmetric Kaiser beta 8.6 at 500 Hz. Centered scipy.signal.resample_poly.",
+    "coefficient_encoding": "SHA-256 over ordered little-endian float64 bytes",
+    "identity_500_hz": "Bypass, byte-identical independent read-only copy including signed zero.",
+    "reference": "Independent NumPy sinc and Kaiser kernel normalized to unit sum, reflection padding, direct valid convolution per lead, then stride from zero."
+  },
+  "requirements": {
+    "symmetry_abs": 1e-14,
+    "dc_abs": 1e-12,
+    "max_passband_error": 0.001,
+    "max_stopband_gain": 0.001,
+    "min_attenuation_db": 60,
+    "min_frequency_positions": 65536,
+    "reference_rtol": 1e-12,
+    "reference_atol_mv": 1e-12,
+    "tone_gain_error": 0.001,
+    "max_alias_mv": 0.001
+  },
+  "measurements": {
+    "response": "freqz, 0 to 250 Hz inclusive, 0.0025 Hz spacing. Independent FFT cross-check on the same grid.",
+    "tones": "1 mV sine inputs and their 10 Hz plus out-of-band mixture. Quadrature amplitude over [1, 9) s. Full arrays used for direct comparisons.",
+    "noise": "default_rng(7), uniform [-1,1) mV, three channels.",
+    "filters": [
+      {
+        "target_hz": 100,
+        "down": 5,
+        "taps": 301,
+        "pass_edge_hz": 40,
+        "cutoff_hz": 45,
+        "stop_edge_hz": 50,
+        "half_support_ms": 300,
+        "unwanted_hz": 70,
+        "alias_hz": 30,
+        "positions": 100001,
+        "coefficient_sha256": "bd6726937cf1cd87674d5a686f69ec34e75e67df871682a9a5316c822d305fbb",
+        "symmetry_error": 0,
+        "dc_gain": 1.0000000000000002,
+        "max_passband_error": 0.000048356219863432415,
+        "max_stopband_gain": 0.00004094276295847071,
+        "attenuation_db": 87.75645705998286,
+        "gain_10hz": 1.000000192787227,
+        "gain_pass_edge": 1.000029114336486,
+        "alias_mv": 0.000004539293477291116,
+        "mixed_gain_10hz": 1.000000192787231,
+        "mixed_alias_mv": 0.000004539293480260218,
+        "noise_max_abs_mv": 7.771561172376096e-16,
+        "boundary_and_offgrid_max_abs_mv": 3.469446951953614e-17
+      },
+      {
+        "target_hz": 250,
+        "down": 2,
+        "taps": 121,
+        "pass_edge_hz": 100,
+        "cutoff_hz": 112.5,
+        "stop_edge_hz": 125,
+        "half_support_ms": 120,
+        "unwanted_hz": 180,
+        "alias_hz": 70,
+        "positions": 100001,
+        "coefficient_sha256": "5b1d0fd401a01fe770132ea61f77772854ff324d868538db37b3d4055605537d",
+        "symmetry_error": 0,
+        "dc_gain": 0.9999999999999999,
+        "max_passband_error": 0.00004759742854165694,
+        "max_stopband_gain": 0.00004059064232021252,
+        "attenuation_db": 87.83148152407718,
+        "gain_10hz": 0.9999942569981938,
+        "gain_pass_edge": 1.0000289611698252,
+        "alias_mv": 0.00000812675677394082,
+        "mixed_gain_10hz": 0.9999942569981919,
+        "mixed_alias_mv": 0.000008126756769896846,
+        "noise_max_abs_mv": 1.5543122344752192e-15,
+        "boundary_and_offgrid_max_abs_mv": 6.591949208711867e-17
+      }
+    ],
+    "rates_hz": [
+      100,
+      250,
+      500
+    ],
+    "samples_per_lead": [
+      1000,
+      2500,
+      5000
+    ],
+    "five_second_impulse_peaks": [
+      500,
+      1250,
+      2500
+    ],
+    "lead_counts": [
+      1,
+      3,
+      12
+    ],
+    "grids_checked": 9,
+    "configurations_checked": 27,
+    "bit_depth_independence": true,
+    "immutable_independent_arrays": true,
+    "source_preserved": true
+  },
+  "software_checks": {
+    "command": "PYTHONPATH=tests .venv/bin/python -B -m unittest -v test_resampling test_acquisition test_leads test_config test_waveforms",
+    "python": "3.11.15",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "wfdb": "4.3.1",
+    "platform": "macOS arm64",
+    "passed_by_module": {
+      "test_resampling": 28,
+      "test_acquisition": 14,
+      "test_leads": 15,
+      "test_config": 4,
+      "test_waveforms": 13
+    },
+    "passed": 74,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "unittest_seconds": 0.285,
+    "started_utc": "2026-12-29T00:29:37.218395+00:00",
+    "wall_seconds": 1.712308,
+    "peak_child_rss_bytes": 180977664,
+    "exit_code": 0
+  },
+  "resources": {
+    "free_gib_before": 15.26171875,
+    "free_gib_after_checks": 15.258338928222656,
+    "reserve_gib": 10,
+    "disk_budget_mib": 10,
+    "persistent_resampled_waveforms": 0,
+    "additional_cost_usd": 0
+  },
+  "limitations": "Finite frequency grid. Mirrored edges and noncausal centering are offline assumptions. No integrated real-data, clinical, diagnostic or hardware conclusions.",
+  "lead_verification": {
+    "source": "Project lead's reported independent execution of V1–V6",
+    "result": "passed",
+    "V1": {
+      "head": "984cf08b69cb4b8e1eeec94ab2c626994521a137",
+      "m1_tag_preserved": true,
+      "python": "3.11.15",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "wfdb": "4.3.1",
+      "free_gib": 15.250694,
+      "public_files": 8
+    },
+    "V2": {
+      "executed": 74,
+      "passed": 74,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "unittest_seconds": 0.185,
+      "elapsed_seconds": 1.94,
+      "max_rss_bytes": 188760064,
+      "peak_memory_footprint_bytes": 130680768,
+      "exit_code": 0
+    },
+    "V3": {
+      "independent_response_check": "passed",
+      "filters": [
+        {
+          "target_hz": 100,
+          "positions": 100001,
+          "coefficient_sha256": "bd6726937cf1cd87674d5a686f69ec34e75e67df871682a9a5316c822d305fbb",
+          "symmetry_error": 0,
+          "dc_gain": 1.0000000000000002,
+          "max_passband_error": 0.000048356219863432415,
+          "max_stopband_gain": 0.00004094276295847071,
+          "attenuation_db": 87.75645705998286
+        },
+        {
+          "target_hz": 250,
+          "positions": 100001,
+          "coefficient_sha256": "5b1d0fd401a01fe770132ea61f77772854ff324d868538db37b3d4055605537d",
+          "symmetry_error": 0,
+          "dc_gain": 0.9999999999999999,
+          "max_passband_error": 0.00004759742854165694,
+          "max_stopband_gain": 0.00004059064232021252,
+          "attenuation_db": 87.83148152407718
+        }
+      ]
+    },
+    "V4": {
+      "rates_hz": [
+        100,
+        250,
+        500
+      ],
+      "samples_per_lead": [
+        1000,
+        2500,
+        5000
+      ],
+      "five_second_impulse_peaks": [
+        500,
+        1250,
+        2500
+      ],
+      "identity_500_hz": "passed",
+      "mixed_frequency": "passed",
+      "filters": [
+        {
+          "target_hz": 100,
+          "alias_mv": 0.000004539293477291116,
+          "noise_max_abs_mv": 7.771561172376096e-16,
+          "boundary_and_offgrid_max_abs_mv": 3.469446951953614e-17
+        },
+        {
+          "target_hz": 250,
+          "alias_mv": 0.00000812675677394082,
+          "noise_max_abs_mv": 1.5543122344752192e-15,
+          "boundary_and_offgrid_max_abs_mv": 6.591949208711867e-17
+        }
+      ]
+    },
+    "V5": {
+      "initial_archive_sha256": "1058043c039fd709c27a2581001556815440591e6c0e6de2124ff3c3650db8de",
+      "protected_files_matched": 54,
+      "protected_inventory_sha256": "632b527f07af9b57e338f5ecb9250f73d55426bacc82872c22e19e3f9655a493",
+      "public_allocated_bytes": 172032,
+      "free_gib": 15.246356964111328
+    },
+    "V6": {
+      "modified": 5,
+      "new": 3,
+      "unexpected": 0,
+      "privacy_exclusions_preserved": true,
+      "staged": 0,
+      "whitespace_issues": 0
+    }
+  },
+  "final_evidence_review": {
+    "date_local": "2026-12-28",
+    "result": "passed",
+    "technical_criteria_satisfied": 23,
+    "technical_criteria_total": 23,
+    "basis": "Compared the original archive, test output, implementation and test assertions with the lead's reported V1–V6 results. Reconciled both coefficient digests, reported numerical values, response limits, timing, implementation fingerprints and 54 protected files. No test rerun or real waveform processing.",
+    "mixed_tones": "The lead reported a pass. Detailed mixed-tone amplitudes belong to the original execution.",
+    "limitations": "The responses sample a finite frequency grid. Centering uses future samples and reflection assumes mirrored context at the boundaries. Integrated real-data checks remain pending for M2."
+  },
+  "feature_acceptance": {
+    "status": "accepted",
+    "date_local": "2026-12-28",
+    "accepted_by": "project lead",
+    "AC-24": "passed",
+    "criteria_satisfied": 24,
+    "criteria_total": 24,
+    "reviewed_archive_sha256_before_acceptance": "c316938fae6f777d5484c8b1c3009af3b25b2f9b9dae5116768495d1050c9385",
+    "basis": "All 23 technical criteria, independent V1–V6 results and documented limitations of synthetic offline verification.",
+    "publication_at_acceptance": "pending"
+  },
+  "m2_verification": "pending"
+}

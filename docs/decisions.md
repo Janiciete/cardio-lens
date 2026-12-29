@@ -12,7 +12,7 @@ This is the canonical record of decisions, not a transcript of conversations. ID
 | D-004 | Folds 1–8 training, 9 validation, 10 test; verify patient separation | Avoid leakage and select designs without tuning to held-out data | [Zero pairwise patient-ID overlaps](research_record.md#cl-005-structural-results) in both cohorts. [M1 accepted](#m1-data-acceptance). |
 | D-005 | 1/3/12 lead sets (II; I, II, V2; conventional 12), 100/250/500 Hz, 8/12/16 bits | Factorial grid enables controlled comparisons; not electrode count or physical circuit validation | Planned protocol approved; 27 configurations; verify in M2 |
 | D-006 | Fixed input-referred ADC range, training-only clipping check; initial ±10 mV | Fair bit-depth comparisons, preserves physical amplitude; reject record-by-record scaling before quantization | Fixed-range approach approved; numeric range provisional; audit before benchmark |
-| D-007 | Anti-alias before resampling; proposed polyphase resampling and uniform midrise quantizer | Avoid aliasing; explicit quantization error and clip handling | Protocol specifies principles; implementation details to confirm before CL-007/008 |
+| D-007 | Anti-alias before resampling; proposed polyphase resampling and uniform midrise quantizer | Avoid aliasing; explicit quantization error and clip handling | [CL-007 resampling details approved](#cl-007-anti-aliased-resampling). Quantizer details remain open. |
 | D-008 | Preserve unmodified source and use simulated 12-lead/500 Hz/16-bit reference separately | Requantizing source is not identical to original digitization; separates simulation effects | Planned protocol; validate implementation |
 | D-009 | Feature-based multi-label RF required; prevalence baseline; CNN 1D optional | Practical, interpretable baseline; richer learned features if time/resources permit | Approved; exact features/hyperparameters and CNN subset open |
 | D-010 | Unweighted and balanced per-label RF baselines; defer SMOTE/ADASYN and synthetic training data | Class imbalance requires comparison, while synthetic examples in multi-label ECG may distort labels/morphology | Explicitly approved after Lesson 1.5; actual performance pending |
@@ -87,12 +87,27 @@ The project lead approved these implementation decisions on 2026-12-28 under D-0
 | D-051 | Use invented arrays and a temporary calibrated WFDB pair with the actual CL-005 reader. | Known expected samples expose wrong columns and repeated voltage conversion without a new patient-data scan. |
 | D-052 | Store the [ordered inventory and aggregate results](tasks/CL-006-acquisition-design.json) locally in the repository. | A compact JSON file supports comparison without a tracking service, patient identifiers or signal samples. |
 
+### CL-007 anti-aliased resampling
+
+The project lead approved D-053 through D-060 on 2026-12-28 under protocol v1.2. The [technical review](project_log.md#cl-007-evidence-review) confirmed both filters met the original requirements without redesign or tolerance changes. The lead [formally accepted CL-007](project_log.md#cl-007-formal-acceptance) that day based on the [synthetic evidence](tasks/CL-007-resampling.json) and [documented limitations](research_record.md#cl-007-resampling). M2 verification remains pending.
+
+| ID | Approved approach | Rationale and alternative |
+|---|---|---|
+| D-053 | Apply SciPy polyphase FIR directly to 500 Hz along the time axis, up 1 and down 5 or 2. | Avoid cascaded conversions and the periodic extension assumed by Fourier resampling. |
+| D-054 | Use explicit unity-DC Kaiser FIRs, beta 8.6. For 100 and 250 Hz use 301 and 121 taps, cutoffs 45 and 112.5 Hz. Require ≤0.1% passband error through 40 and 100 Hz, ≥60 dB rejection from 50 and 125 Hz. | Fixed specifications make the bandwidth trade-off testable across library versions. Default windows leave that choice implicit. |
+| D-055 | Reflect at each boundary without repeating endpoints. Retain all ten seconds. | Zero extension can introduce a step. Reflection assumes mirrored structure near the ends. |
+| D-056 | Center symmetric odd-length kernels, compensating delay. Start the grid at zero. | Preserves offline alignment. A causal filter would delay features. |
+| D-057 | At 500 Hz bypass filtering and copy the selected bytes exactly. | Avoid arithmetic and shared storage, including for the planned reference. |
+| D-058 | Return immutable physical float64 mV with actual rate, duration and ordered leads. | A bare array loses metadata. Planned ADC resolution stays with the design. |
+| D-059 | Reject malformed inputs, numerical failures and unexpected shapes. | Implicit repairs or skips could change the experimental inputs. |
+| D-060 | Compare synthetic outputs with direct convolution, analytic tones and an invented WFDB fixture. | A second polyphase call could reproduce the same errors. Defer integrated real-data checks to M2. |
+
 ## How to add a decision
 Record date/phase, ID, question, alternatives and trade-offs, chosen approach, approval by project lead, verification plan, actual evidence/status and any superseded decision. Minor code refactors without a meaningful trade-off need not get separate decision IDs; material assumptions, exclusions, metric changes, experimental outcomes and deviations do.
 
 ## Open research choices
 - Clinical annotation uncertainty remains a limitation. Any adjudication or change to D-032 through D-037 requires separate approval.
-- Quantizer implementation/boundary rules and final training-validated range; precise resampling behavior.
+- Quantizer implementation/boundary rules and final training-validated range.
 - Feature set, model parameters, class threshold policy, undefined metrics, validation selection and pilot resource budget.
 - Finalists, uncertainty strategy, optional CNN/noise experiment scope and deployment artifact policy.
 - Software license (D-024).

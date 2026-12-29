@@ -41,6 +41,7 @@ PYTHONPATH=src .venv/bin/python -B - <<'PY'
 import numpy as np
 from cardiolens.acquisition import load_configurations
 from cardiolens.leads import select_leads
+from cardiolens.resampling import resample_waveform
 from cardiolens.waveforms import Waveform
 
 designs = load_configurations()
@@ -49,10 +50,14 @@ source = Waveform(np.zeros((5000, 12), dtype=np.float64))
 selected = select_leads(source, target.leads)
 print(len(designs), target.config_id, selected.lead_names)
 print(selected.signal_mv.shape, selected.sampling_hz)
+sampled = resample_waveform(selected, target.sampling_hz)
+print(sampled.signal_mv.shape, sampled.sampling_hz)
 PY
 ```
 
-The result contains I, II and V2 in a read-only `(5000, 3)` float64 array in mV at **500 Hz**. The ID describes a future 250 Hz, 12-bit design. Selection copies the original samples without changing rate or precision. For verified signals, supply the original `Waveform` from the [CL-005 reader](src/cardiolens/waveforms.py). Preserve it separately from the planned simulated reference `L12-F500-B16`. Filtering, resampling, quantization and waveform fidelity analysis remain planned.
+Selection copies I, II and V2 at **500 Hz** into a read-only `(5000, 3)` array. [CL-007](src/cardiolens/resampling.py) returns a separate read-only `(2500, 3)` array at **250 Hz**. Both contain ten seconds of float64 mV. The 12-bit setting remains a design parameter. Quantization and waveform fidelity analysis remain planned.
+
+Always start from the original 500 Hz selection. The 100 and 250 Hz paths apply [centered anti-alias filters](docs/research_record.md#cl-007-resampling). At 500 Hz the result is a byte-identical copy. Preserve the original [CL-005 waveform](src/cardiolens/waveforms.py) separately from the planned simulated reference `L12-F500-B16`.
 
 These experiments use previously digitized ECG recordings to approximate acquisition-related effects rather than simulate or validate an entire physical ECG device.
 
@@ -257,6 +262,9 @@ CardioLens maintains a structured record of research methodology, engineering de
 - [x] Implement CL-006 configuration enumeration and lead selection
 - [x] CL-006 independent verification and evidence review
 - [x] CL-006 formal feature acceptance
+- [x] CL-007 implementation and synthetic checks
+- [x] CL-007 independent verification and evidence review
+- [x] CL-007 formal feature acceptance
 - [ ] ECG acquisition simulation
 - [ ] Machine learning pipeline
 - [ ] Experimental benchmarking
@@ -269,7 +277,7 @@ CardioLens maintains a structured record of research methodology, engineering de
 
 The [aggregate evidence](docs/tasks/M1-data-verification.json) links the verified inputs, labels and waveform checks. The [research record](docs/research_record.md#m1-data-review) explains what these checks establish. Acquisition simulations and model evaluation have yet to begin. Experimental reproducibility and clinical validity remain untested.
 
-**M2 Acquisition is open.** The project lead accepted CL-006 on 2026-12-28 with [all 22 criteria satisfied](docs/project_log.md#cl-006-evidence-review). Both runs passed all 46 targeted tests on synthetic inputs and configuration data. Integrated real-data verification remains pending for M2.
+**M2 Acquisition is open.** The lead [accepted and published CL-006](docs/project_log.md#cl-006-publication) and [formally accepted CL-007](docs/project_log.md#cl-007-formal-acceptance) on 2026-12-28. All 24 CL-007 criteria passed. Both executions passed all 74 targeted tests. Integrated real-data verification remains pending for M2.
 
 ## Limitations
 

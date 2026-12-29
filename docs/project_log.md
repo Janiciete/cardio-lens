@@ -22,6 +22,9 @@ Phase 1 — Research MVP. [M0 Foundation passed](#m0-foundation-verification) on
 - [x] CL-006 implementation and targeted software checks.
 - [x] CL-006 independent execution and evidence review.
 - [x] CL-006 formal feature acceptance.
+- [x] CL-007 implementation and initial synthetic checks.
+- [x] CL-007 independent verification and evidence review.
+- [x] CL-007 formal feature acceptance.
 - [ ] Acquisition simulation.
 - [ ] Baseline training and benchmarking.
 - [ ] Design-space exploration and optimization.
@@ -73,10 +76,14 @@ The original target was 48 active hours. The lead reported 6 hours through the c
 | 2026-12-28 | Lead confirmed M1 publication and approved CL-006. Codex implemented the design grid and selector and ran synthetic and regression checks. | Not reported | [CL-006 checks](#cl-006-lead-selection-and-configuration-enumeration) |
 | 2026-12-28 | Lead completed V1–V6. Codex reconciled the two executions, fingerprints and design inventory. | Not reported | [CL-006 technical review](#cl-006-evidence-review) |
 | 2026-12-28 | Lead formally accepted CL-006 and its scientific limitations. | Not reported | [AC-22 and final archive](#cl-006-formal-acceptance) |
+| 2026-12-28 | Lead reported independent GitHub verification of CL-006. Codex reconciled the local commit with the reviewed files. | Not reported | [CL-006 publication](#cl-006-publication) |
+| 2026-12-28 | Lead approved CL-007. Codex implemented resampling and ran synthetic and regression checks. | Not reported | [CL-007 checks](#cl-007-anti-aliased-resampling) |
+| 2026-12-28 | Lead completed V1–V6. Codex compared the reported results with the original execution, code, tests and protected files. | Not reported | [CL-007 evidence review](#cl-007-evidence-review) |
+| 2026-12-28 | Lead formally accepted CL-007 based on both executions and the documented scientific limitations. | Not reported | [AC-24 and final archive](#cl-007-formal-acceptance) |
 
 ## Current status
 
-The lead published [CL-004](#cl-004-evidence-review) at [46e6273](https://github.com/Janiciete/cardio-lens/commit/46e62736588d9395c71b50790c6438fd674e0a67) and [CL-005](#cl-005-evidence-review) at [78e1e9d](https://github.com/Janiciete/cardio-lens/commit/78e1e9d4051e63ec5a5c11c23ebb734ffc0ac515). All 26 M1 criteria passed. The lead confirmed publication of the [M1 acceptance record](https://github.com/Janiciete/cardio-lens/commit/d27bd909e4cd4a25275b92f2d954fa2f84b90650) with annotated tag `v0.2.0-m1`. M2 is open. The lead [accepted CL-006](#cl-006-formal-acceptance) on 2026-12-28. The software license remains open (D-024).
+The lead published [CL-004](#cl-004-evidence-review) at [46e6273](https://github.com/Janiciete/cardio-lens/commit/46e62736588d9395c71b50790c6438fd674e0a67) and [CL-005](#cl-005-evidence-review) at [78e1e9d](https://github.com/Janiciete/cardio-lens/commit/78e1e9d4051e63ec5a5c11c23ebb734ffc0ac515). All 26 M1 criteria passed. The lead confirmed publication of the [M1 acceptance record](https://github.com/Janiciete/cardio-lens/commit/d27bd909e4cd4a25275b92f2d954fa2f84b90650) with annotated tag `v0.2.0-m1`. M2 is open. The lead [accepted CL-006](#cl-006-formal-acceptance) and confirmed [publication](#cl-006-publication) on 2026-12-28. The lead also [accepted CL-007](#cl-007-formal-acceptance) that day. The software license remains open (D-024).
 
 ## Starter v2 verification (2026-12-26, preparation environment)
 - `python -m unittest discover -s tests -v`: 4 passed, 0 failures. Tests cover configured fold sets, factorial grid/lead sets, reference raw rate, and ADC bounds. They do not test actual patients, signals, RF performance, or application behavior.
@@ -465,3 +472,197 @@ V5 matched the pre-review archive SHA-256 `235331ecb6ec5d725370441ca6a44907fc394
 The archive reviewed before acceptance had SHA-256 `db13be80a52268d90db63a6412e3f4d42a3e657ae8f8ae928e17437047551827`. The [final archive](tasks/CL-006-acquisition-design.json) records AC-22 and has SHA-256 `7d3d786a455843eafe2175cf5fa11bd66f96ac021f2e5dbb02dd1253f937bd9c`. Both executions, the four implementation and test fingerprints and the 49-file protected inventory remain unchanged.
 
 Full regression, integrated real-data checks and formal M2 verification remain pending. Additional active time was unreported.
+
+## CL-006 publication
+
+**2026-12-28.** The lead reported that ChatGPT independently verified the GitHub publication at [984cf08](https://github.com/Janiciete/cardio-lens/commit/984cf08b69cb4b8e1eeec94ab2c626994521a137). Before this documentation update, Codex confirmed a clean local checkout with HEAD and the local `origin/main` at that commit. Its parent matched the annotated `v0.2.0-m1` target. The ten changed files matched the reviewed inventory and combined SHA-256 `66477b5f5ed1c0a0adf0dd27b5aa44339a6967c4d4fcf0e80bd61ca99efa7092` (SHA-256 of the sorted `shasum -a 256` output by repository-relative path).
+
+All nine individual fingerprints matched the reviewed values for the four CL-006 modules and tests, CL-005 reader, MVP configuration, protocol, M1 archive and CL-006 archive. The unchanged [acceptance archive](tasks/CL-006-acquisition-design.json) records all 27 design IDs and 22 passing criteria. Its publication field describes the earlier acceptance date. Integrated acquisition verification remains pending for M2.
+
+## CL-007 anti-aliased resampling
+
+**2026-12-28 · Implementation checks passed.** The lead approved [D-053 through D-060](decisions.md#cl-007-anti-aliased-resampling) and 24 criteria. Codex checked the CL-006 baseline `984cf08b69cb4b8e1eeec94ab2c626994521a137` and preserved the two prior publication edits to this log and the roadmap. The [resampler](../src/cardiolens/resampling.py) and [tests](../tests/test_resampling.py) were uncommitted at execution. Their fingerprints and the protected inventory of 54 files are in the [aggregate evidence](tasks/CL-007-resampling.json). The initial archive SHA-256 was `1058043c039fd709c27a2581001556815440591e6c0e6de2124ff3c3650db8de`.
+
+Codex ran `PYTHONPATH=tests .venv/bin/python -B -m unittest -v test_resampling test_acquisition test_leads test_config test_waveforms` on macOS arm64, Python 3.11.15, NumPy 2.4.6, SciPy 1.17.1 and WFDB 4.3.1. All 74 tests passed (28 new and 46 existing), 0 failures, errors or skips, exit 0. Runner time was 0.285 s. A Python parent measured 1.712308 s including startup and 180,977,664 bytes peak child RSS. These measurements cover imports, fixtures and tests. The machine had 15.262 GiB free before work and 15.258 GiB after checks. Local resources sufficed at $0 additional cost. Temporary WFDB files contained invented inputs. No resampled arrays were persisted.
+
+All 27 designs yielded the expected nine lead/rate combinations independently of planned bit depth. Both filters met the [approved numerical limits](research_record.md#cl-007-resampling). Maximum absolute differences from the direct reference on seeded noise were 7.77 × 10⁻¹⁶ and 1.55 × 10⁻¹⁵ mV at 100 and 250 Hz. The respective boundary and off-grid impulse differences were 3.47 × 10⁻¹⁷ and 6.59 × 10⁻¹⁷ mV. Impulses at five seconds peaked at indices 500, 1250 and 2500. The identity branch preserved signed zero. No changes to the approved designs or tolerances were needed.
+
+The [subsequent evidence review](#cl-007-evidence-review) covers both executions. Full regression and integrated real-data checks were deferred to M2. No patient data were processed for resampling.
+
+## CL-007 independent execution
+
+Historical handoff for the verified macOS environment, run from the repository root. V2 runs the tests once. V3 and V4 expose numerical measurements. V5 hashes local artifacts without interpreting their contents. Its pinned digest applies only to the initial archive before the review update. V6 expects the unpublished eight-file scope. Preserve these checks as the record of the original handoff.
+
+### V1 Baseline and storage
+
+```bash
+git --no-optional-locks status --short --branch --untracked-files=all
+.venv/bin/python -I -B - <<'PY'
+import sys, subprocess, shutil, numpy, scipy, wfdb
+def git(*args):
+    return subprocess.check_output(['git','--no-optional-locks',*args]).decode().splitlines()
+base = '984cf08b69cb4b8e1eeec94ab2c626994521a137'
+assert git('rev-parse','HEAD','origin/main') == [base]*2
+assert git('branch','--show-current') == ['main']
+assert git('cat-file','-t','v0.2.0-m1') == ['tag']
+assert git('rev-parse','v0.2.0-m1^{commit}') == ['d27bd909e4cd4a25275b92f2d954fa2f84b90650']
+assert not git('diff','--cached','--name-only')
+free = shutil.disk_usage('.').free
+assert free >= 10*2**30 + 10*2**20
+print(base, sys.version.split()[0], numpy.__version__, scipy.__version__, wfdb.__version__, free/2**30)
+PY
+```
+
+### V2 Targeted tests
+
+```bash
+/usr/bin/time -l env PYTHONPATH=tests .venv/bin/python -B -m unittest -v \
+  test_resampling test_acquisition test_leads test_config test_waveforms
+echo "V2 exit code $?"
+```
+
+### V3 Independent filter response
+
+```bash
+PYTHONPATH=tests .venv/bin/python -B - <<'PY'
+import numpy as np
+from test_resampling import response_measurements, reference_kernel
+for rate in (100, 250):
+    r = response_measurements(rate)
+    a = abs(np.fft.rfft(reference_kernel(rate), 200000))
+    err, stop = max(abs(a[:rate*160+1]-1)), max(a[rate*200:])
+    assert len(a) == 100001 and err <= .001 and stop <= .001
+    assert abs(err-r['max_passband_error']) < 1e-12
+    assert abs(stop-r['max_stopband_gain']) < 1e-12
+    print(rate, r)
+PY
+```
+
+### V4 Tone and time-domain checks
+
+```bash
+PYTHONPATH=tests .venv/bin/python -B - <<'PY'
+import numpy as np
+from test_resampling import reference_measurements, tone_measurements, single
+x = np.zeros(5000)
+x[2500] = 1
+for rate in (100, 250, 500):
+    y = single(x, rate)
+    assert len(y) == 10*rate and np.argmax(abs(y)) == 5*rate
+    print(rate, len(y), int(np.argmax(abs(y))))
+    if rate != 500:
+        m = tone_measurements(rate)
+        assert all(abs(v-(0 if 'alias' in k else 1)) <= .001 for k,v in m.items())
+        print(m, reference_measurements(rate))
+    else:
+        assert x.tobytes() == y.tobytes()
+PY
+```
+
+### V5 Evidence and preservation
+
+```bash
+.venv/bin/python -I -B - <<'PY'
+from pathlib import Path
+import hashlib, json, subprocess, shutil
+def sha(p):
+    with Path(p).open('rb') as f:
+        return hashlib.file_digest(f, 'sha256').hexdigest()
+a = Path('docs/tasks/CL-007-resampling.json')
+assert sha(a) == '1058043c039fd709c27a2581001556815440591e6c0e6de2124ff3c3650db8de'
+r = json.loads(a.read_text())
+for p, h in {**r['baseline']['sha256'], **r['implementation_sha256']}.items():
+    assert sha(p) == h, p
+docs = {'README.md','docs/decisions.md','docs/roadmap.md','docs/research_record.md','docs/project_log.md'}
+tracked = subprocess.check_output(['git','--no-optional-locks','ls-files']).decode().splitlines()
+protected = {p:sha(p) for p in tracked if p not in docs}
+root = Path('data/processed/ptb-xl/1.0.3')
+for p in [*Path('data/manifests').glob('*.json'), *root.rglob('*.csv'), *root.rglob('*.sha256')]:
+    protected[str(p)] = sha(p)
+digest = hashlib.sha256(json.dumps(protected,sort_keys=True).encode()).hexdigest()
+assert len(protected) == 54
+assert digest == r['preservation']['before_sha256'] == r['preservation']['after_sha256']
+files = docs | set(r['implementation_sha256']) | {str(a)}
+size = sum(Path(p).stat().st_blocks*512 for p in files)
+free = shutil.disk_usage('.').free
+assert size <= 10*2**20 and free >= 10*2**30
+print('PASS',sha(a),len(protected),digest,size,free/2**30)
+PY
+```
+
+### V6 Git scope and privacy
+
+```bash
+.venv/bin/python -I -B - <<'PY'
+import subprocess
+def git(*args):
+    return subprocess.check_output(['git','--no-optional-locks',*args]).decode().splitlines()
+assert set(git('diff','--name-only')) == {
+    'README.md','docs/decisions.md','docs/project_log.md','docs/research_record.md','docs/roadmap.md'}
+assert set(git('ls-files','--others','--exclude-standard')) == {
+    'src/cardiolens/resampling.py','tests/test_resampling.py','docs/tasks/CL-007-resampling.json'}
+assert not git('ls-files','-ci','--exclude-standard')
+assert git('ls-files','--','artifacts','data','results') == [
+    'artifacts/README.md','data/README.md','results/README.md']
+paths = ['.env','.venv/bin/python','.streamlit/secrets.toml','data/raw/','data/processed/','data/manifests/']
+assert set(git('check-ignore','--',*paths)) == set(paths)
+assert not git('diff','--cached','--name-only')
+git('diff','--check')
+git('diff','--cached','--check')
+print('PASS: five modified, three new, exclusions intact, no staged changes or whitespace errors')
+PY
+```
+
+## CL-007 evidence review
+
+**2026-12-28 · 23/23 technical criteria passed.** The project lead reported successful execution of V1–V6. Codex checked the original test output and [archive](tasks/CL-007-resampling.json), inspected the [implementation](../src/cardiolens/resampling.py) and [assertions](../tests/test_resampling.py), recomputed attenuation from the recorded gains and reconciled the protected inventory. No tests or waveform scans were repeated. The lead's mixed-tone result was a pass. Per-tone mixed amplitudes belong to the initial run.
+
+| Measurement | Initial Codex execution | Independent lead execution |
+|---|---:|---:|
+| Tests passed | 74/74 | 74/74 |
+| Failures, errors, skips | 0, 0, 0 | 0, 0, 0 |
+| Exit code | 0 | 0 |
+| Runner time (s) | 0.285 | 0.185 |
+| Elapsed time (s) | 1.712308 | 1.94 |
+| Maximum RSS (bytes) | 180,977,664 | 188,760,064 |
+| Peak memory footprint (bytes) | Unreported | 130,680,768 |
+| Free GiB before / after checks | 15.261719 / 15.258339 | 15.250694 / 15.246357 |
+
+The original parent process measured child RSS and elapsed time. The lead used macOS `/usr/bin/time -l`. Memory footprint and RSS are distinct measurements. Runtime differences between the two runs do not establish a speed change.
+
+V5 matched the initial archive digest recorded above. Adding the second execution and review changed the archive SHA-256 to `c316938fae6f777d5484c8b1c3009af3b25b2f9b9dae5116768495d1050c9385`. Both implementation and test hashes remained fixed. The protected inventory SHA-256 remained `632b527f07af9b57e338f5ecb9250f73d55426bacc82872c22e19e3f9655a493`.
+
+| Criterion | Disposition and evidence |
+|---|---|
+| AC-01 Baseline | Passed. CL-006 commit `984cf08`, its reviewed ten files and the annotated M1 parent were verified before implementation. V1 confirmed the same baseline. |
+| AC-02 Policies | Passed. Protocol v1.2, MVP configuration, eligibility and partition fingerprints remain unchanged. |
+| AC-03 Interface | Passed. The unchanged CL-006 selection feeds the resampler. CL-005 and CL-006 source fingerprints match. |
+| AC-04 Rates | Passed. Only integer 100, 250 and 500 Hz targets accepted. |
+| AC-05 Direct conversion | Passed. Original 500 Hz selection only, up 1 and down 5 or 2. A resampled input is rejected. |
+| AC-06 FIR design | Passed. Both coefficient hashes match the approved 301/121-tap Kaiser designs with beta 8.6 and cutoffs 45/112.5 Hz. |
+| AC-07 Coefficients | Passed. Exact lengths, finite coefficients, zero measured asymmetry and DC error within 1e-12. |
+| AC-08 Passband | Passed. Maximum magnitude errors 0.004836% and 0.004760% through 40 and 100 Hz, below 0.1%. |
+| AC-09 Stopband and tones | Passed. 87.756 and 87.831 dB on 100,001 positions per filter against 60 dB. Alias residuals 4.54e-6 and 8.13e-6 mV against 0.001 mV. Mixed tones passed. |
+| AC-10 Boundaries | Passed. Explicit reflection and full-length convolution matched the edge impulses and asymmetric ramp. No output samples discarded. |
+| AC-11 Alignment | Passed. The five-second impulse peaked at 500, 1250 and 2500. Off-grid impulses agreed with the centered reference. |
+| AC-12 Duration | Passed. 1,000, 2,500 and 5,000 rows per channel over ten seconds. |
+| AC-13 Channels | Passed. All nine grids matched canonical columns in order. The isolated channel stayed separate. |
+| AC-14 Configuration coverage | Passed. All 27 designs covered. The three planned bit depths gave identical bytes within each grid. |
+| AC-15 Physical representation | Passed. Finite float64 mV and actual rate retained. No scaling, clipping or ADC processing. |
+| AC-16 Identity | Passed. The 500 Hz bypass preserved signed zero and exact bytes without calling the filter or resampler. |
+| AC-17 Ownership | Passed. Independent read-only buffers, unchanged inputs, immutable metadata and rejected attempts to enable writes. |
+| AC-18 Validation | Passed. Invalid types, timing, lead order, shape, coefficients, non-finite samples and invalid numerical outputs triggered rejection. |
+| AC-19 Independent reference | Passed. Windowed sinc, reflection, direct convolution and explicit stride agreed within relative 1e-12 and absolute 1e-12 mV on bounded fixtures. |
+| AC-20 Tests | Passed. Both 74-test runs included 28 new tests with an invented WFDB pair and 46 regressions. |
+| AC-21 Preservation | Passed. 54/54 protected fingerprints matched. V6 confirmed privacy exclusions, eight expected public changes, no staged changes and clean whitespace. |
+| AC-22 Resources | Passed. V5 measured 172,032 allocated public bytes and 15.246 GiB free. The 10 MiB budget and 10 GiB reserve held. Zero persistent resampled copies and $0 additional cost. |
+| AC-23 Evidence | Passed. The sanitized archive distinguishes the two executions and records thresholds, measurements, hashes and [scientific limitations](research_record.md#cl-007-resampling). |
+| AC-24 Lead acceptance | Passed. On 2026-12-28 the lead formally accepted CL-007 based on all 23 technical criteria, independent V1–V6 results and the documented scientific limitations. |
+
+## CL-007 formal acceptance
+
+**2026-12-28 · 24/24 criteria passed.** The lead accepted the synthetic verification of offline resampling. Publication was pending at acceptance. Full regression and integrated real-data verification remain pending for M2.
+
+The [final archive](tasks/CL-007-resampling.json) has SHA-256 `69118212b844907ea67d3075711f259dd2b00f617a1d7132d7d5e6ede92af88a`. Its V5 entry identifies the initial archive and its acceptance entry identifies the technical-review archive. The two execution records, both coefficient hashes, numerical limits, implementation and test fingerprints and protected inventory remain unchanged.
+
+Additional active time was unreported. M2 remains open.
