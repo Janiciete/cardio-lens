@@ -77,6 +77,16 @@ Run these synthetic checks from the repository root. They use invented inputs an
 
 There is no dataset input or benchmark mode in this CLI. [Training-only range review](docs/research_record.md#cl-008-clipping-review-rubric) requires separate approval. Artificial overrange pulses stress the implementation and cannot establish an appropriate ECG range.
 
+### Training audit software
+
+The lead published the synthetic checkpoint at [9011233](docs/project_log.md#cl-008ar1-publication). The separate [training CLI](scripts/audit_training_clipping.py) is implemented. **Current verification is synthetic only.** The following tests use invented arrays and temporary WFDB pairs. Run them from the repository root without any local dataset.
+
+```bash
+PYTHONPATH=tests .venv/bin/python -B -m unittest test_training_audit test_clipping_verification test_audit_training_clipping
+```
+
+The [independent synthetic review](docs/project_log.md#cl-008b-independent-evidence-review) satisfied all 13 software criteria. The lead [accepted the software](docs/project_log.md#cl-008b-software-acceptance) and approved a separate checkpoint before experimentation. All training CLI modes, including real preflight, await separate authorization. The range remains provisional.
+
 ### Machine Learning
 
 CardioLens uses a multi-label classification framework covering five diagnostic superclasses.
@@ -285,7 +295,11 @@ CardioLens maintains a structured record of research methodology, engineering de
 - [x] CL-008A independent verification and evidence review
 - [x] CL-008A-R1 independent verification and evidence review
 - [x] CL-008A-R1 formal acceptance and approval of the combined synthetic checkpoint
-- [ ] CL-008A/R1 publication confirmed
+- [x] [CL-008A/R1 publication confirmed](docs/project_log.md#cl-008ar1-publication)
+- [x] CL-008B software implemented and tested on synthetic inputs
+- [x] CL-008B project-lead synthetic verification and review
+- [x] CL-008B formal software acceptance
+- [ ] CL-008B publication confirmed
 - [ ] CL-008B training-only audit and independent replay, subject to authorization
 - [ ] Approval of one common ADC range and formal CL-008 acceptance
 - [ ] ECG acquisition simulation
@@ -300,7 +314,7 @@ CardioLens maintains a structured record of research methodology, engineering de
 
 The [aggregate evidence](docs/tasks/M1-data-verification.json) links the verified inputs, labels and waveform checks. The [research record](docs/research_record.md#m1-data-review) explains what these checks establish. Acquisition simulations and model evaluation have yet to begin. Experimental reproducibility and clinical validity remain untested.
 
-**M2 Acquisition is open.** The lead published [CL-006](docs/project_log.md#cl-006-publication) and [CL-007](docs/project_log.md#cl-007-publication). After [Phase A](docs/project_log.md#cl-008a-evidence-review), both [R1 executions](docs/project_log.md#r1-independent-evidence-review) passed 120 targeted tests and 230 regression tests and detected all 38 selected mutations. On 2026-12-29 the lead [accepted R1 and approved the combined CL-008A/R1 checkpoint for publication](docs/project_log.md#cl-008a-r1-formal-acceptance). The training-only audit, common range decision and integrated M2 verification remain pending.
+**M2 Acquisition is open.** The lead published [CL-006](docs/project_log.md#cl-006-publication) and [CL-007](docs/project_log.md#cl-007-publication). After [Phase A](docs/project_log.md#cl-008a-evidence-review), both [R1 executions](docs/project_log.md#r1-independent-evidence-review) passed 120 targeted tests and 230 regression tests and detected all 38 selected mutations. On 2026-12-29 the lead [accepted R1 and approved the combined CL-008A/R1 checkpoint for publication](docs/project_log.md#cl-008a-r1-formal-acceptance). The lead [accepted CL-008B software](docs/project_log.md#cl-008b-software-acceptance) on 2026-12-30. Publication confirmation, the training-only audit, the common range decision and integrated M2 verification remain pending.
 
 ## Limitations
 

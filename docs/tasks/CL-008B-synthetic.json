@@ -1,0 +1,266 @@
+{
+  "task": "CL-008B",
+  "phase": "synthetic_software_verification_only",
+  "date_local": "2026-12-29",
+  "executed_by": "Codex",
+  "project_lead_verification": "pending",
+  "real_data_executed": false,
+  "final_range_approved": false,
+  "base_commit": "9011233c2c66ce66c1311b89765f078747a66cb8",
+  "working_tree": "uncommitted Phase B work",
+  "baseline": {
+    "parent": "5e53bde46c833df228825816ac4a1e341f7b2561",
+    "public_files": 14,
+    "combined_sha256": "abc545e0feeba173134a965987f647993d8ebd79b264d4ef0faad3f1c81260fa",
+    "protected_files": 57,
+    "protected_sha256": "77462abfd06673d865206cc9c65e79f5566e0915100e6f50aee7f8ea3d4c66b1",
+    "phase_a_sha256": "8e22fa9bbdcd2e670b83d5662daf0dde2a0cd3dd28d72947cc60af5332dd81c6",
+    "r1_sha256": "51cb061f4b9013d357622b40262d9fdc3501f67e571ef369b3201bd697730526",
+    "checkout_replay_passed": 1,
+    "checkout_replay_seconds": 0.302
+  },
+  "environment": {
+    "python": "3.11.15",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "wfdb": "4.3.1",
+    "free_gib_before": 21.717506408691406
+  },
+  "software_sha256": {
+    "src/cardiolens/training_audit.py": "c389ef0329245a0a1e6c323f554f8004b6479c86cf8813a422cd7ad230c26d78",
+    "src/cardiolens/clipping_verification.py": "9717f3fa443271ccc2f7b180ab0cdc601c033deeca2c3b22ba24271fb5b7889d",
+    "scripts/audit_training_clipping.py": "c16faf050fc36be3ccdf7f771cfeebf90f6cce630971965a9b5675a18ab4364f",
+    "tests/check_training_mutations.py": "ddbd8e23d7d4aa822c631682d267a2897f295025fa7713460d830fb5b7e3c1a9",
+    "tests/test_training_audit.py": "be5e3cbb46d71277ed5beeecc605b5bb6e9b0c75e67a877d512220e3c97e96a9",
+    "tests/test_audit_training_clipping.py": "93348417917c3d8c3d9c312c5aec5de5bf1ff0012f1272fcca67d76562d29210",
+    "tests/test_clipping_verification.py": "19e17ffad5241f3b8c9f3e192e1c5d107f7d75ca7dd0edfade4557dcea7e4c64"
+  },
+  "tests": {
+    "phase_b": {
+      "command": "PYTHONPATH=tests .venv/bin/python -B -m unittest test_training_audit test_clipping_verification test_audit_training_clipping",
+      "passed": 46,
+      "seconds": 2.299,
+      "exit": 0,
+      "inventory": {
+        "test_training_audit": 15,
+        "test_clipping_verification": 9,
+        "test_audit_training_clipping": 22
+      }
+    },
+    "regression": {
+      "command": ".venv/bin/python -B -m unittest discover -s tests -q",
+      "previous": 230,
+      "passed": 276,
+      "seconds": 8.023,
+      "exit": 0
+    },
+    "exact_rational_comparisons": 629019,
+    "rtol": 1e-12,
+    "atol": 1e-12
+  },
+  "mutations": {
+    "command": ".venv/bin/python -I -B tests/check_training_mutations.py",
+    "method": "One source replacement per fresh temporary copy. Only the named assertion with the expected diagnostic counts. B01 and B02 expose a missing first gate even though Phase A still rejects the row.",
+    "first_run": "17/18 credited. B04 caused one unauthorized decoder call in a synthetic stub. The runner expected a later error. A named call-count diagnostic replaced that expectation.",
+    "control_tests": 18,
+    "control_exit": 0,
+    "detected": 18,
+    "campaign_exit": 0,
+    "results": [
+      {
+        "id": "B01",
+        "file": "src/cardiolens/training_audit.py",
+        "from": "re.fullmatch(\"[1-8]\", fold)",
+        "to": "re.fullmatch(\"[1-9]|10\", fold)",
+        "detector": "test_training_audit.RosterTests.test_protected_partition",
+        "marker": "Invalid training roster or partition",
+        "exit": 1
+      },
+      {
+        "id": "B02",
+        "file": "src/cardiolens/training_audit.py",
+        "from": "int(key) > last",
+        "to": "int(key) >= last",
+        "detector": "test_training_audit.RosterTests.test_roster_rejections",
+        "marker": "Invalid training roster or partition",
+        "exit": 1
+      },
+      {
+        "id": "B03",
+        "file": "src/cardiolens/training_audit.py",
+        "from": "and len(owners) == patients",
+        "to": "and True",
+        "detector": "test_training_audit.RosterTests.test_missing_or_unsafe",
+        "marker": "ValueError not raised",
+        "exit": 1
+      },
+      {
+        "id": "B04",
+        "file": "src/cardiolens/training_audit.py",
+        "from": "and row == rows[position]",
+        "to": "and True",
+        "detector": "test_training_audit.RosterTests.test_decoder_gate",
+        "marker": "1 != 0 : unexpected decode count",
+        "exit": 1
+      },
+      {
+        "id": "B05",
+        "file": "src/cardiolens/training_audit.py",
+        "from": "row[\"samples\"] == n * hz * 10",
+        "to": "True",
+        "detector": "test_training_audit.ComparisonTests.test_lead_denominator",
+        "marker": "ValueError not raised",
+        "exit": 1
+      },
+      {
+        "id": "B06",
+        "file": "src/cardiolens/training_audit.py",
+        "from": "if previous:",
+        "to": "if False:",
+        "detector": "test_training_audit.ComparisonTests.test_non_nested",
+        "marker": "ValueError not raised",
+        "exit": 1
+      },
+      {
+        "id": "B07",
+        "file": "src/cardiolens/training_audit.py",
+        "from": "reconcile(populations, oracle.report())",
+        "to": "pass",
+        "detector": "test_training_audit.ComparisonTests.test_replay_disagreement",
+        "marker": "ValueError not raised",
+        "exit": 1
+      },
+      {
+        "id": "B08",
+        "file": "src/cardiolens/clipping_verification.py",
+        "from": "2 * k + 1",
+        "to": "2 * k + 0",
+        "detector": "test_clipping_verification.OracleTests.test_exact_edges",
+        "marker": "Arrays are not equal",
+        "exit": 1
+      },
+      {
+        "id": "B09",
+        "file": "src/cardiolens/clipping_verification.py",
+        "from": "np.abs(x) <= r",
+        "to": "np.abs(x) < r",
+        "detector": "test_clipping_verification.OracleTests.test_asymmetry",
+        "marker": "max_record_fraction",
+        "exit": 1
+      },
+      {
+        "id": "B10",
+        "file": "src/cardiolens/clipping_verification.py",
+        "from": "math.sqrt(mse)",
+        "to": "mse",
+        "detector": "test_clipping_verification.OracleTests.test_unequal_batches",
+        "marker": "rmse_mv",
+        "exit": 1
+      },
+      {
+        "id": "B11",
+        "file": "src/cardiolens/clipping_verification.py",
+        "from": "abs_tol=1e-12",
+        "to": "abs_tol=1e-5",
+        "detector": "test_clipping_verification.OracleTests.test_strict_numeric",
+        "marker": "ValueError not raised",
+        "exit": 1
+      },
+      {
+        "id": "B12",
+        "file": "scripts/audit_training_clipping.py",
+        "from": "checked(local / \"cl-005/index.csv\", inputs[\"index.csv\"])",
+        "to": "checked(local / \"cl-005/index.csv\")",
+        "detector": "test_audit_training_clipping.LocalTests.test_bad_index",
+        "marker": "ValueError not raised",
+        "exit": 1
+      },
+      {
+        "id": "B13",
+        "file": "scripts/audit_training_clipping.py",
+        "from": "checked(reports / name, digest)",
+        "to": "checked(reports / name)",
+        "detector": "test_audit_training_clipping.LocalTests.test_bad_predecessor",
+        "marker": "ValueError not raised",
+        "exit": 1
+      },
+      {
+        "id": "B14",
+        "file": "scripts/audit_training_clipping.py",
+        "from": "free >= RESERVE + BUDGET",
+        "to": "free >= RESERVE",
+        "detector": "test_audit_training_clipping.LocalTests.test_space",
+        "marker": "ValueError not raised",
+        "exit": 1
+      },
+      {
+        "id": "B15",
+        "file": "scripts/audit_training_clipping.py",
+        "from": "os.link(temp.name, destination)",
+        "to": "shutil.copyfile(temp.name, destination)",
+        "detector": "test_audit_training_clipping.LocalTests.test_collision",
+        "marker": "FileExistsError not raised",
+        "exit": 1
+      },
+      {
+        "id": "B16",
+        "file": "scripts/audit_training_clipping.py",
+        "from": "and encoded(aggregate) == encoded(original[\"aggregate\"])",
+        "to": "and True",
+        "detector": "test_audit_training_clipping.LocalTests.test_forged_aggregate",
+        "marker": "ValueError not raised",
+        "exit": 1
+      },
+      {
+        "id": "B17",
+        "file": "scripts/audit_training_clipping.py",
+        "from": "prepare(raw, reports)[0] == provenance",
+        "to": "True",
+        "detector": "test_audit_training_clipping.LocalTests.test_changed_during_execution",
+        "marker": "ValueError not raised",
+        "exit": 1
+      },
+      {
+        "id": "B18",
+        "file": "scripts/audit_training_clipping.py",
+        "from": "== \"data/README.md\"",
+        "to": "!= \"\"",
+        "detector": "test_audit_training_clipping.LocalTests.test_git_gate",
+        "marker": "ValueError not raised",
+        "exit": 1
+      }
+    ]
+  },
+  "throughput": {
+    "scope": "32 invented sources per pass. Production repeated with a second arithmetic path on replay. Cumulative high-water RSS. Excludes disk decoding and real provenance checks.",
+    "records": 32,
+    "per_pass_production_scalar_evaluations": 39168000,
+    "per_pass_clipping_observations": 13056000,
+    "matched_phase_a_populations_sha256": "5e2cba12d2779d4a40987b21ee775adae7de73aed9a72653e145cd2275b6a82e",
+    "audit_seconds": 3.3703781659714878,
+    "replay_seconds": 5.130099874979351,
+    "process_peak_rss_bytes": 189923328,
+    "linear_projection_minutes": {
+      "audit": 29.989344055967134,
+      "replay": 45.647201179243346
+    }
+  },
+  "future_workload_per_pass": {
+    "status": "planned_only",
+    "training_recordings": 17084,
+    "training_patients": 14823,
+    "grids": 9,
+    "populations": 27,
+    "comparisons": 81,
+    "grid_evaluations": 153756,
+    "record_populations": 461268,
+    "record_comparisons": 1383804,
+    "scalar_observations": 6970272000,
+    "scalar_evaluations": 20910816000
+  },
+  "limitations": [
+    "Targeted mutations measure only the selected faults.",
+    "WFDB integration used invented files. No actual training CLI run or protected waveform access.",
+    "Replay shares source decoding, selection and resampling. Hardware, clinical performance and cohort clipping remain untested."
+  ]
+}

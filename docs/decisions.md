@@ -127,6 +127,20 @@ On 2026-12-29 the project lead approved the following decisions in D1–D14 orde
 
 **2026-12-29 checkpoint decision.** The lead [formally accepted R1](project_log.md#cl-008a-r1-formal-acceptance) and approved publishing the synthetic implementation and hardened tests together. This preserves a reviewable baseline before real-data integration. Both evidence archives retain their original fingerprints. The lead approved B1–B5 option A for subsequent software work only, conditional on publication confirmation. These choices cover a separate CLI, complete replay with independent calculations, atomic reports with full restart, a separate audit archive and local sequential execution. No training access or voltage range was approved.
 
+### CL-008B engineering decisions
+
+On 2026-12-29 the lead confirmed [checkpoint publication](project_log.md#cl-008ar1-publication), satisfying the condition for software and synthetic verification only. D-061 through D-074 and protocol v1.2 stand.
+
+| Approved choice | Reason and trade-off |
+|---|---|
+| B1 Separate CLI | Isolate the training adapter from the reproducible synthetic interface. All modes need explicit authorization and local storage confirmation. |
+| B2 Full replay and independent arithmetic | Extra computation checks production aggregates against a second derivation. Decoding, selection and resampling remain shared dependencies. |
+| B3 Atomic final files and complete restart | Hard linking a fully written file prevents replacement. Restarting from the beginning avoids stale partial statistics at the cost of lost compute. |
+| B4 Separate evidence | Retain both historical archives. The new software evidence contains synthetic checks only. A public training summary requires actual execution and review. |
+| B5 Local sequential work | Bound memory and keep data local. Synthetic measurements give no reason to provision additional infrastructure. |
+
+**2026-12-30 · [Evidence review](project_log.md#cl-008b-independent-evidence-review).** Both synthetic executions support B1–B5. The lead [accepted the software and approved a separate checkpoint](project_log.md#cl-008b-software-acceptance) to freeze the implementation before observing any training results. Publication leaves the pinned predecessors intact. Keep the runtime revision and environment unchanged from production through replay. Lead acceptance, publication and permission for real-data access remain distinct decisions.
+
 ## How to add a decision
 Record date/phase, ID, question, alternatives and trade-offs, chosen approach, approval by project lead, verification plan, actual evidence/status and any superseded decision. Minor code refactors without a meaningful trade-off need not get separate decision IDs; material assumptions, exclusions, metric changes, experimental outcomes and deviations do.
 

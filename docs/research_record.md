@@ -218,6 +218,18 @@ On 2026-12-29 the lead [accepted the R1 test hardening](project_log.md#cl-008a-r
 4. **Compare resolution with saturation.** Within each grid and depth compare granular and total bias, MAE, RMSE and maximum error, plus in-range metrics and their changing denominators. Check error decomposition and the half-step bound. A wider range doubles the step for each doubling of R. Discuss how the change trades granular precision for lower overrange severity. Keep all clipped samples.
 5. **Escalate the scientific decision.** Show trade-offs and unresolved concerns for all three candidates. No automatic ranking rule, clinical cutoff or implied approval from zero observed clipping. The lead must document the rationale, limitations, policy version and evidence for one shared range. Any new candidate or substantive method change requires prior approval and re-verification. Preserve the original reference and all historical fingerprints.
 
+## CL-008B software review
+
+**2026-12-29.** The lead published the combined Phase A/R1 checkpoint at `9011233`. The [new verification](project_log.md#cl-008b-synthetic-verification) uses invented inputs. The [predetermined rubric](#cl-008-clipping-review-rubric) applies unchanged. No cohort clipping findings or ADC decision exist.
+
+The planned audit streams one calibrated source per training record. Production uses the accepted ordered-threshold quantizer. Replay repeats production and independently estimates zero-centered integer bins by division, correcting at the exact binary edges. The second path reconstructs midpoints directly from signed integers. It pools separate signed, absolute and squared sums, retains extrema and uses strict overrange comparisons. Counts must match exactly. Float metrics use relative and absolute tolerances of 1e-12. The production aggregate must also reproduce byte for byte under canonical serialization. A mismatch stops verification.
+
+Both paths share the source decoder, lead selector and resampler. Matching summaries cannot establish clinical accuracy, reveal every compensating error or validate the analog front end. Processing all ten seconds includes the approved filter boundaries. No diagnostic grouping, new exclusion or patient reassignment is permitted. The additional range comparisons do not expand the 27-design final benchmark.
+
+**2026-12-30 · [Independent synthetic review](project_log.md#cl-008b-independent-evidence-review).** Both V4 paths matched the accepted synthetic population digest. The lead measured 3.376585 s for production and 4.326853 s for replay using 32 invented sources. Scaling gives 68.5446 minutes combined before real-data overhead. The synthetic replay compares aggregate quantities. It shares the upstream processing and NumPy floating-point operations, so agreement does not rule out common errors or cancellation. No real clipping measurements exist. Keep ±10 mV provisional pending separately authorized training-only evidence and a recorded decision.
+
+**2026-12-30 · [Software acceptance](project_log.md#cl-008b-software-acceptance).** The lead accepted the synthetic evidence and approved publishing the software before any observations from the training cohort. Record the verified publication revision for both future passes. Keep protocol v1.2, the candidate policy, upstream inputs and the environment fixed. This decision leaves the [range review rubric](#cl-008-clipping-review-rubric) and 27-design benchmark unchanged. Training access, range approval and overall CL-008 acceptance remain separate decisions.
+
 ## Append a research session
 - Date / session ID:
 - Research question or engineering objective:
