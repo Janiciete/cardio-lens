@@ -182,6 +182,42 @@ Both runs used the same software and fixtures. The separate NumPy calculation ch
 
 **2026-12-28 · [Feature acceptance](project_log.md#cl-007-formal-acceptance).** The lead accepted the offline resampling implementation and its limitations after independent execution of V1–V6. Protocol v1.2, filter specifications, numerical thresholds, eligibility and partitions remain unchanged. Integrated real-data verification remains pending for M2.
 
+## CL-008A fixed-range comparison
+
+**2026-12-29 · [D-061 through D-074](decisions.md#cl-008a-quantization).** The [version 1 policy](../configs/quantizer.json) authorizes synthetic comparison only. The historical [MVP](../configs/mvp.json) supplies the provisional baseline. The additional symmetric ranges are comparison candidates. Final range approval is absent. A later decision must freeze one common range across the original 27 designs before any benchmark.
+
+For limit R in mV and B bits, let L = 2^B and Δ = 2R/L. The code is the number of internal thresholds −R + jΔ (j = 1 through L−1) less than or equal to the input x. Reconstruct q = −R + (code + 0.5)Δ. This gives code zero at −R and code L−1 at +R. Both signed zeros reconstruct to +Δ/2. A concentration of exact zeros could contribute bias. Bin widths here are exactly representable in binary.
+
+| Candidate | 8-bit step (µV) | 12-bit step (µV) | 16-bit step (µV) |
+|---|---:|---:|---:|
+| ±5 mV | 39.0625 | 2.44140625 | 0.152587890625 |
+| ±10 mV provisional | 78.125 | 4.8828125 | 0.30517578125 |
+| ±20 mV | 156.25 | 9.765625 | 0.6103515625 |
+
+Let c be x limited to [−R, R]. Total signed error q−x equals granular error q−c plus overrange contribution c−x. The granular bound is Δ/2. Overrange samples may exceed that bound for total error. The in-range subset includes both endpoints. Within that subset granular and total errors coincide and overrange is zero. Bias, MAE, RMSE and maximum absolute error use the sample count, signed sum, absolute sum, sum of squares and maximum magnitude. Divide the sum of squares by the sample count before taking the square root. Empty in-range subsets retain count zero and null metrics.
+
+The [synthetic checks](project_log.md#cl-008a-synthetic-verification) use invented WFDB calibration and mathematical fixtures. Re-quantizing previously digitized ECGs cannot recover original analog detail. This ideal model does not measure front-end noise, gain, cost, power, clinical benefit or diagnostic performance.
+
+### Phase A evidence and limits
+
+On 2026-12-29 the [independent execution and review](project_log.md#cl-008a-evidence-review) confirmed the two synthetic digests, including the effect of deliberate overrange pulses. Independent boundary calculations tested all nine specifications. Repeating the same implementation checks reproducibility in the recorded environment. The exact arithmetic reference separately checks bin assignment. Neither establishes the frequency of clipping in PTB-XL.
+
+The [reviewed results](tasks/CL-008-quantization.json) support planning a local training-only audit. The two extrapolations give about 50–54 minutes of synthetic-equivalent computation per pass. Real decoding, sustained execution and an independent numerical verifier can change elapsed time. No training data were processed for this review. Range selection and the 27-design benchmark remain pending.
+
+The [R1 review](project_log.md#r1-independent-evidence-review) confirmed that both executions detected the 38 selected faults, including 13 previously missed. The revised fixtures isolate protected folds from patient conflicts and check the exact sources passed to the decoder. These tests use invented records. The fault set was chosen deliberately and guided the revisions, so its detection rate cannot estimate coverage of unseen faults. Replaying the same synthetic calculations in the recorded environment cannot establish behavior on a training cohort or across platforms.
+
+On 2026-12-29 the lead [accepted the R1 test hardening](project_log.md#cl-008a-r1-formal-acceptance) and approved publication with the Phase A implementation. This checkpoint establishes synthetic software behavior. The original 27-design benchmark and provisional ±10 mV baseline remain unchanged. The three-range sensitivity comparison has yielded no training-cohort findings.
+
+## CL-008 clipping review rubric
+
+**Predetermined before training access.** Apply only after explicit Phase B authorization. Use the accepted index, authenticated source files and folds 1–8. Validate the full training roster before the first decode. No label stratification, held-out waveform inspection, adaptive gain, rescaling or recording exclusion. Retain all ten seconds, including reflected-filter boundary regions.
+
+1. **Validate coverage first.** Require all expected records, patients, populations, designs and sample counts in the [workload plan](project_log.md#cl-008-workload). Investigate missing data, non-finite results or discrepancies before interpreting a range. Replay independently from the same inputs. Preserve both reports.
+2. **Count strict overrange.** For each population report lower, upper and combined counts divided by all scalar samples. Separately report exact endpoint hits. Compare matched lead/rate populations across ranges. Counts and affected recordings cannot increase as the range widens. Review every nonzero result, even if small.
+3. **Assess concentration.** Compare affected-recording fractions, per-lead counts and rates, maximum fraction within a single recording and maximum lower and upper exceedance in mV. Use the full per-lead denominator. Document concentrated or asymmetric effects and consider post-filter peaks. Do not pool overlapping lead sets as independent observations.
+4. **Compare resolution with saturation.** Within each grid and depth compare granular and total bias, MAE, RMSE and maximum error, plus in-range metrics and their changing denominators. Check error decomposition and the half-step bound. A wider range doubles the step for each doubling of R. Discuss how the change trades granular precision for lower overrange severity. Keep all clipped samples.
+5. **Escalate the scientific decision.** Show trade-offs and unresolved concerns for all three candidates. No automatic ranking rule, clinical cutoff or implied approval from zero observed clipping. The lead must document the rationale, limitations, policy version and evidence for one shared range. Any new candidate or substantive method change requires prior approval and re-verification. Preserve the original reference and all historical fingerprints.
+
 ## Append a research session
 - Date / session ID:
 - Research question or engineering objective:

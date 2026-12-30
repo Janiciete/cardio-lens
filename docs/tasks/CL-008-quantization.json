@@ -1,0 +1,211 @@
+{
+  "phase": "CL-008A",
+  "date_local": "2026-12-29",
+  "status": "phase_a_synthetic_evidence_review_passed",
+  "protocol": "1.2",
+  "scope": "Invented inputs only. No training, validation or test waveform access.",
+  "baseline": {
+    "head": "5e53bde46c833df228825816ac4a1e341f7b2561",
+    "implementation_at_test": "uncommitted",
+    "cl007_archive_sha256": "69118212b844907ea67d3075711f259dd2b00f617a1d7132d7d5e6ede92af88a",
+    "protocol_sha256": "6aa6b11adc265cc71938ff69fa9112a7766253549a2b20cf0db3f153ff2c2eb4",
+    "configuration_sha256": "afe589569ecfd3841b250d23aa12114c13a7cbac0911cafceacb5f658d127909"
+  },
+  "preservation": {
+    "files": 57,
+    "before_sha256": "77462abfd06673d865206cc9c65e79f5566e0915100e6f50aee7f8ea3d4c66b1",
+    "after_sha256": "77462abfd06673d865206cc9c65e79f5566e0915100e6f50aee7f8ea3d4c66b1",
+    "method": "UTF-8 SHA-256 of json.dumps(path_to_sha256, sort_keys=True) for 41 protected tracked files, local manifest JSON and processed CSV and SHA-256 files."
+  },
+  "implementation_sha256": {
+    "configs/quantizer.json": "e0a88a9581995130a9d2302f3db04815effc4c438b17b598ef732c8fd195bf6e",
+    "scripts/audit_clipping.py": "cdf5b34cf4c92de4de0d25e4df01a774b3616521da63ee4ef15b7b28d6acdc34",
+    "src/cardiolens/quantization.py": "8261fd5d9d80ff78cc818a29380dd302828e589c8fa5a7b2ba2f978ad11d3c14",
+    "src/cardiolens/clipping_audit.py": "687d8d448a567d896d6a4b400e2ec8a94edb5259ff53045f118736d3c42a57a9",
+    "tests/test_quantization.py": "728496c39e410a152e6a4e785e730dd4be1ced9a3659c82a74fdeb601648da22",
+    "tests/test_clipping_audit.py": "fd619ca0bd984c356dc24df840fbc4f08a54c2a69f3cfb21a076c60535ba4533",
+    "tests/test_audit_clipping.py": "a1e5cd1dd6b23e1a47fe82a5abcbbccdf1104ffa4ba208688625b253fb29ec7b"
+  },
+  "policy": {
+    "version": 1,
+    "method": "Uniform midrise, right-sided internal thresholds, endpoint hits counted separately from strictly outside inputs.",
+    "limits_mv": {
+      "narrow": 5,
+      "baseline": 10,
+      "wide": 20
+    },
+    "provisional_baseline": "baseline",
+    "final_range_approval": null,
+    "benchmark_approved": false,
+    "benchmark_designs": 27,
+    "lead_rate_grids": 9,
+    "clipping_populations": 27,
+    "sensitivity_comparisons": 81
+  },
+  "software_checks": {
+    "command": "PYTHONPATH=tests .venv/bin/python -B -m unittest -v test_quantization test_clipping_audit test_audit_clipping test_resampling test_acquisition test_leads test_config test_waveforms",
+    "python": "3.11.15",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "wfdb": "4.3.1",
+    "platform": "macOS arm64",
+    "passed_by_module": {
+      "test_quantization": 13,
+      "test_clipping_audit": 14,
+      "test_audit_clipping": 6,
+      "test_resampling": 28,
+      "test_acquisition": 14,
+      "test_leads": 15,
+      "test_config": 4,
+      "test_waveforms": 13
+    },
+    "passed": 107,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "unittest_seconds": 2.372,
+    "started_utc": "2026-12-30T01:21:35.892247+00:00",
+    "wall_seconds": 4.926524,
+    "peak_child_rss_bytes": 191938560,
+    "exit_code": 0
+  },
+  "independent_math": {
+    "method": "Exact integer ratios and rational midpoint reconstruction over all nine quantizers.",
+    "thresholds_including_endpoints": 209673,
+    "threshold_and_neighbor_inputs": 629019,
+    "all_midpoints": 209664,
+    "random_inputs_across_specs": 45000,
+    "code_mismatches": 0,
+    "midpoint_mismatches": 0,
+    "wfdb_design_candidate_pairs": 81,
+    "rtol": 1e-12,
+    "atol_mv": 1e-12
+  },
+  "synthetic": {
+    "records": 3,
+    "populations": 27,
+    "comparisons": 81,
+    "scalar_evaluations": 3672000,
+    "aggregate_sha256": "06f3fb08196e58bbb26427e3e2a9e2a6cae5da31d04bb17edae60846f1fd3f69",
+    "invented_12_lead_500_hz": {
+      "narrow": {
+        "samples": 180000,
+        "low": 252,
+        "high": 198,
+        "total_rmse_mv": {
+          "L12-F500-B08": 0.9557803684848273,
+          "L12-F500-B12": 0.9548028730378392,
+          "L12-F500-B16": 0.9547456394011686
+        }
+      },
+      "baseline": {
+        "samples": 180000,
+        "low": 252,
+        "high": 198,
+        "total_rmse_mv": {
+          "L12-F500-B08": 0.708481026818824,
+          "L12-F500-B12": 0.7063088009375089,
+          "L12-F500-B16": 0.7061938587415668
+        }
+      },
+      "wide": {
+        "samples": 180000,
+        "low": 251,
+        "high": 198,
+        "total_rmse_mv": {
+          "L12-F500-B08": 0.2272641743486886,
+          "L12-F500-B12": 0.21940621209431777,
+          "L12-F500-B16": 0.21917867520218612
+        }
+      }
+    }
+  },
+  "throughput": {
+    "command": ".venv/bin/python -B scripts/audit_clipping.py --throughput",
+    "workload": "Seeded multichannel sinusoids, broadband noise and stress pulses. Timed from fixture creation through selection, resampling, threshold preparation, encoding, reconstruction, pooled errors and reporting. Excludes process startup and real file I/O.",
+    "records": 32,
+    "scalar_evaluations": 39168000,
+    "measured_seconds": 6.013142791984137,
+    "peak_rss_bytes": 176128000,
+    "evaluations_per_second": 6513731.896108168,
+    "aggregate_sha256": "5e2cba12d2779d4a40987b21ee775adae7de73aed9a72653e145cd2275b6a82e"
+  },
+  "projection": {
+    "basis": "Linear extrapolation of synthetic processing rate. Excludes actual file hashing, WFDB decode and machine-load differences.",
+    "training_recordings": 17084,
+    "training_patients": 14823,
+    "record_population_pairs": 461268,
+    "record_comparison_pairs": 1383804,
+    "range_sample_checks": 6970272000,
+    "scalar_quantizer_evaluations": 20910816000,
+    "estimated_compute_seconds_per_pass": 3210.266608070531,
+    "estimated_compute_seconds_two_passes": 6420.533216141062
+  },
+  "resources": {
+    "reserve_gib": 10,
+    "feature_budget_mib": 10,
+    "free_gib_start": 16.05052947998047,
+    "free_gib_after_checks": 24.077518463134766,
+    "persistent_waveform_copies": 0,
+    "additional_cost_usd": 0
+  },
+  "lead_verification": {
+    "source": "Project lead's V1–V6 execution report. All six stages passed with exit code 0.",
+    "v1_baseline_environment_storage_preflight": "passed",
+    "v2_regression": {
+      "passed": 107,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "unittest_seconds": 2.165,
+      "wall_seconds": 4.06,
+      "peak_rss_bytes": 194805760
+    },
+    "v3_mathematics": {
+      "specifications": 9,
+      "threshold_and_neighbor_inputs": 629019,
+      "benchmark_rejected": true
+    },
+    "v4_synthetic": {
+      "records": 3,
+      "populations": 27,
+      "comparisons": 81,
+      "scalar_evaluations": 3672000,
+      "aggregate_sha256": "06f3fb08196e58bbb26427e3e2a9e2a6cae5da31d04bb17edae60846f1fd3f69",
+      "verify_only": "passed"
+    },
+    "v5_throughput": {
+      "records": 32,
+      "scalar_evaluations": 39168000,
+      "aggregate_sha256": "5e2cba12d2779d4a40987b21ee775adae7de73aed9a72653e145cd2275b6a82e",
+      "measured_seconds": 5.629408125,
+      "wall_seconds": 7.34,
+      "peak_rss_bytes": 179355648,
+      "evaluations_per_second": 6957747.445,
+      "estimated_compute_seconds_per_pass": 3005.400263
+    },
+    "v6_preservation": {
+      "implementation_matches": 7,
+      "protected_matches": 57,
+      "protected_inventory_sha256": "77462abfd06673d865206cc9c65e79f5566e0915100e6f50aee7f8ea3d4c66b1",
+      "public_files": 13,
+      "public_allocated_bytes": 233472,
+      "free_gib": 22.480770,
+      "privacy": "passed",
+      "initial_archive_sha256": "f768d75822f7c16c246694f16940278b893772a5d91f1fe1ecb378a36c5f7c88",
+      "initial_public_inventory_sha256": "e8c9e5f68fdb20c2db61680d1a23bffdbd73ab7a5ecf7cd6afe389aad0170a3b"
+    }
+  },
+  "phase_a_review": {
+    "date_local": "2026-12-29",
+    "initial_execution": "Codex measurements in software_checks, independent_math, synthetic, throughput, projection and resources.",
+    "basis": "Compared original outputs, source, fixtures, archive and pre-review file digests with the lead report. No new test run or waveform scan.",
+    "technical_criteria_passed": "AC-01 through AC-19",
+    "pending": "AC-20 through AC-28",
+    "differences": "Identical synthetic digests and workload counts. Runtime, RSS, free space and extrapolated duration varied between executions.",
+    "limits": "Synthetic inputs cannot establish training clipping rates, hardware or clinical performance, or a final range. No range or experiment approval."
+  },
+  "training_audit": "not_authorized",
+  "feature_acceptance": "pending",
+  "m2_verification": "pending"
+}

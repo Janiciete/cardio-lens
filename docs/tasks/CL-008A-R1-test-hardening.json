@@ -1,0 +1,1013 @@
+{
+  "task": "CL-008A-R1",
+  "date_local": "2026-12-29",
+  "status": "codex_checks_passed_pending_project_lead_verification_and_review",
+  "scope": "Synthetic test hardening only. No training audit, range decision, feature acceptance or M2 verification.",
+  "head": "5e53bde46c833df228825816ac4a1e341f7b2561",
+  "working_tree": "Uncommitted",
+  "protocol": "1.2",
+  "phase_a_archive_sha256": "8e22fa9bbdcd2e670b83d5662daf0dde2a0cd3dd28d72947cc60af5332dd81c6",
+  "protected_files": 57,
+  "protected_inventory_sha256": "77462abfd06673d865206cc9c65e79f5566e0915100e6f50aee7f8ea3d4c66b1",
+  "unchanged_implementation_sha256": {
+    "configs/quantizer.json": "e0a88a9581995130a9d2302f3db04815effc4c438b17b598ef732c8fd195bf6e",
+    "scripts/audit_clipping.py": "cdf5b34cf4c92de4de0d25e4df01a774b3616521da63ee4ef15b7b28d6acdc34",
+    "src/cardiolens/quantization.py": "8261fd5d9d80ff78cc818a29380dd302828e589c8fa5a7b2ba2f978ad11d3c14",
+    "src/cardiolens/clipping_audit.py": "687d8d448a567d896d6a4b400e2ec8a94edb5259ff53045f118736d3c42a57a9"
+  },
+  "original_test_sha256": {
+    "tests/test_quantization.py": "728496c39e410a152e6a4e785e730dd4be1ced9a3659c82a74fdeb601648da22",
+    "tests/test_clipping_audit.py": "fd619ca0bd984c356dc24df840fbc4f08a54c2a69f3cfb21a076c60535ba4533",
+    "tests/test_audit_clipping.py": "a1e5cd1dd6b23e1a47fe82a5abcbbccdf1104ffa4ba208688625b253fb29ec7b"
+  },
+  "revised_test_sha256": {
+    "tests/test_audit_clipping.py": "102a1d151df9eb87117e82ba7ec4bce7b9d290ba72f28cf2f1c8f273106b3d30",
+    "tests/test_clipping_audit.py": "0aaaa77d52d98a4fc3d3b024dd2f055d27cc359ea2c2814dce410818335a5e39",
+    "tests/test_quantization.py": "a6dc0aa09a41608dbf3c8c0e1dc0eed3262d55e6758b1a4fcf898087fef04131"
+  },
+  "inventory": {
+    "modules": {
+      "test_acquire_ptbxl": {
+        "feature": false,
+        "original": 35,
+        "revised": 35
+      },
+      "test_acquisition": {
+        "feature": true,
+        "original": 14,
+        "revised": 14
+      },
+      "test_audit_clipping": {
+        "feature": true,
+        "original": 6,
+        "revised": 9
+      },
+      "test_clipping_audit": {
+        "feature": true,
+        "original": 14,
+        "revised": 23
+      },
+      "test_config": {
+        "feature": true,
+        "original": 4,
+        "revised": 4
+      },
+      "test_dataset": {
+        "feature": false,
+        "original": 19,
+        "revised": 19
+      },
+      "test_label_audit": {
+        "feature": false,
+        "original": 25,
+        "revised": 25
+      },
+      "test_labels": {
+        "feature": false,
+        "original": 14,
+        "revised": 14
+      },
+      "test_leads": {
+        "feature": true,
+        "original": 15,
+        "revised": 15
+      },
+      "test_quantization": {
+        "feature": true,
+        "original": 13,
+        "revised": 14
+      },
+      "test_resampling": {
+        "feature": true,
+        "original": 28,
+        "revised": 28
+      },
+      "test_verify_dataset": {
+        "feature": false,
+        "original": 17,
+        "revised": 17
+      },
+      "test_waveforms": {
+        "feature": true,
+        "original": 13,
+        "revised": 13
+      }
+    },
+    "feature_modules": [
+      "test_quantization",
+      "test_clipping_audit",
+      "test_audit_clipping",
+      "test_resampling",
+      "test_acquisition",
+      "test_leads",
+      "test_config",
+      "test_waveforms"
+    ],
+    "original_feature": 107,
+    "revised_feature": 120,
+    "original_discovered_in_source": 217,
+    "revised_discovered": 230,
+    "removed_tests": [],
+    "added_tests": [
+      "test_audit_clipping.CliTests.test_real_synthetic_replay_with_current_test_inventory",
+      "test_audit_clipping.CliTests.test_synthetic_cli_workload_and_aggregate_digest",
+      "test_audit_clipping.CliTests.test_throughput_dispatch_and_projection",
+      "test_clipping_audit.AccountingTests.test_asymmetric_endpoints_and_tails_by_lead",
+      "test_clipping_audit.AccountingTests.test_maximum_survives_reordering_and_clean_records",
+      "test_clipping_audit.PartitionTests.test_decoder_order_and_individual_contributions",
+      "test_clipping_audit.PartitionTests.test_each_training_fold_is_accepted",
+      "test_clipping_audit.PartitionTests.test_patient_count_and_fold_consistency_are_separate",
+      "test_clipping_audit.PartitionTests.test_patient_identifiers_must_be_positive_integers",
+      "test_clipping_audit.PartitionTests.test_per_lead_denominators_on_every_grid",
+      "test_clipping_audit.PartitionTests.test_protected_folds_alone_and_with_distinct_patients",
+      "test_clipping_audit.PartitionTests.test_training_partition_cannot_override_protected_fold",
+      "test_quantization.QuantizationTests.test_duration_checked_independently_of_sample_count"
+    ]
+  },
+  "verification": {
+    "environment": {
+      "python": "3.11.15",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "wfdb": "4.3.1"
+    },
+    "feature": {
+      "command": "GIT_OPTIONAL_LOCKS=0 PYTHONPATH=tests .venv/bin/python -B -m unittest -v test_quantization test_clipping_audit test_audit_clipping test_resampling test_acquisition test_leads test_config test_waveforms",
+      "passed": 120,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "unittest_seconds": 4.424,
+      "exit_code": 0
+    },
+    "regression": {
+      "command": "GIT_OPTIONAL_LOCKS=0 .venv/bin/python -B -m unittest discover -s tests -v",
+      "passed": 230,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "unittest_seconds": 14.066,
+      "exit_code": 0
+    },
+    "numerical": {
+      "method": "Fraction arithmetic for each edge and both adjacent binary64 values. Exact code and midpoint comparisons.",
+      "passed": 629019,
+      "rtol_unchanged": 1e-12,
+      "atol_mv_unchanged": 1e-12,
+      "exit_code": 0
+    },
+    "synthetic": [
+      {
+        "records": 3,
+        "scalar_evaluations": 3672000,
+        "aggregate_sha256": "06f3fb08196e58bbb26427e3e2a9e2a6cae5da31d04bb17edae60846f1fd3f69",
+        "compared_to_original": "matched"
+      },
+      {
+        "records": 32,
+        "scalar_evaluations": 39168000,
+        "aggregate_sha256": "5e2cba12d2779d4a40987b21ee775adae7de73aed9a72653e145cd2275b6a82e",
+        "compared_to_original": "matched"
+      }
+    ],
+    "replay": "Original CLI pins all seven historical digests, so an in-place --verify-only rejects the revised test files. The replay test uses a disposable report with the original reviewed aggregate and current independently calculated hashes. Direct comparison of the four unchanged files to the historical archive is separate."
+  },
+  "campaign": {
+    "method": "One exact UTF-8 substring replacement in a fresh synthetic-only directory per case. Separate .venv/bin/python -I -B processes with local imports checked, no skips and a 120-test control. Failure and error lists contain distinct test method names, collapsing subtests. Only the reviewed detector counts. No import, infrastructure or unrelated failures scored.",
+    "control": {
+      "tests": 120,
+      "unittest_seconds": 4.286,
+      "exit_code": 0
+    },
+    "categories": {
+      "Q": {
+        "attempted": 8,
+        "original_detected": 7,
+        "revised_detected": 8
+      },
+      "C": {
+        "attempted": 7,
+        "original_detected": 4,
+        "revised_detected": 7
+      },
+      "A": {
+        "attempted": 7,
+        "original_detected": 7,
+        "revised_detected": 7
+      },
+      "P": {
+        "attempted": 11,
+        "original_detected": 6,
+        "revised_detected": 11
+      },
+      "V": {
+        "attempted": 5,
+        "original_detected": 1,
+        "revised_detected": 5
+      }
+    },
+    "original_detected": 25,
+    "original_survived": 13,
+    "accounting": "V3 alone detected the original CLI mutation. V1, V2, V4 and V5 survived. The earlier two-of-five CLI subtotal was incorrect. The individual records total 25/38.",
+    "revised_detected": 38,
+    "revised_survived": 0,
+    "prior_survivors_detected": 13,
+    "scope_limit": "Detection covers only these 38 targeted mutations. Synthetic checks cannot establish training cohort results or general program correctness."
+  },
+  "mutations": [
+    {
+      "id": "Q1",
+      "file": "src/cardiolens/quantization.py",
+      "from": "side=\"right\"",
+      "to": "side=\"left\"",
+      "expected": "An exact internal tie moves to the lower code.",
+      "original": "detected",
+      "detector": "test_signed_zero_and_saturation",
+      "detector_kind": "failure",
+      "observed": "Ties moved down, including the zero code 128 to 127 at 8 bits.",
+      "exit_code": 1,
+      "outcome": "detected",
+      "intended_reason": true,
+      "failures": [
+        "test_exhaustive_internal_thresholds_and_endpoints",
+        "test_full_stream_compared_with_pooled_errors",
+        "test_invented_wfdb_all_81_comparisons",
+        "test_signed_zero_and_saturation"
+      ],
+      "errors": []
+    },
+    {
+      "id": "Q2",
+      "file": "src/cardiolens/quantization.py",
+      "from": "(codes.astype(np.float64) + 0.5)",
+      "to": "(codes.astype(np.float64) + 0.0)",
+      "expected": "Reconstruction uses the lower edge, moving midpoints by half a step.",
+      "original": "detected",
+      "detector": "test_every_midpoint_and_idempotence",
+      "detector_kind": "failure",
+      "observed": "Lower-edge values failed midpoint equality and the granular bound.",
+      "exit_code": 1,
+      "outcome": "detected",
+      "intended_reason": true,
+      "failures": [
+        "test_every_midpoint_and_idempotence",
+        "test_exhaustive_internal_thresholds_and_endpoints",
+        "test_random_rational_and_half_step",
+        "test_signed_zero_and_saturation"
+      ],
+      "errors": [
+        "test_all_clipped_and_distinct_components",
+        "test_asymmetric_endpoints_and_tails_by_lead",
+        "test_concentration_and_denominators",
+        "test_decoder_order_and_individual_contributions",
+        "test_full_stream_compared_with_pooled_errors",
+        "test_maximum_survives_reordering_and_clean_records",
+        "test_real_synthetic_replay_with_current_test_inventory",
+        "test_repeatable_aggregate_only",
+        "test_single_tail_events_and_failed_update",
+        "test_strict_endpoints_and_neighbors",
+        "test_synthetic_cli_workload_and_aggregate_digest"
+      ]
+    },
+    {
+      "id": "Q3",
+      "file": "src/cardiolens/quantization.py",
+      "from": "np.searchsorted(_thresholds(policy), waveform.signal_mv, side=\"right\")",
+      "to": "np.clip(np.floor((waveform.signal_mv + policy.limit_mv) / policy.step_mv), 0, policy.levels - 1)",
+      "expected": "A rounded offset before floor loses adjacent input distinctions.",
+      "original": "detected",
+      "detector": "test_exhaustive_internal_thresholds_and_endpoints",
+      "detector_kind": "failure",
+      "observed": "Neighbor codes differed from the exact integer-ratio oracle.",
+      "exit_code": 1,
+      "outcome": "detected",
+      "intended_reason": true,
+      "failures": [
+        "test_exhaustive_internal_thresholds_and_endpoints",
+        "test_invented_wfdb_all_81_comparisons"
+      ],
+      "errors": []
+    },
+    {
+      "id": "Q4",
+      "file": "src/cardiolens/quantization.py",
+      "from": "or not np.isfinite(x).all()",
+      "to": "",
+      "expected": "Non-finite samples reach the encoder.",
+      "original": "detected",
+      "detector": "test_invalid_waveforms",
+      "detector_kind": "failure",
+      "observed": "Invalid input no longer raised ValueError.",
+      "exit_code": 1,
+      "outcome": "detected",
+      "intended_reason": true,
+      "failures": [
+        "test_invalid_waveforms"
+      ],
+      "errors": []
+    },
+    {
+      "id": "Q5",
+      "file": "src/cardiolens/quantization.py",
+      "from": "waveform.duration_seconds != SECONDS",
+      "to": "False",
+      "expected": "A wrong integer duration passes with a valid array shape.",
+      "original": "survived",
+      "detector": "test_duration_checked_independently_of_sample_count",
+      "detector_kind": "failure",
+      "observed": "Wrong integer duration was accepted with an unchanged sample count.",
+      "exit_code": 1,
+      "outcome": "detected",
+      "intended_reason": true,
+      "failures": [
+        "test_duration_checked_independently_of_sample_count"
+      ],
+      "errors": []
+    },
+    {
+      "id": "Q6",
+      "file": "src/cardiolens/quantization.py",
+      "from": "_immutable(mv))",
+      "to": "mv.copy())",
+      "expected": "Reconstruction storage becomes writable.",
+      "original": "detected",
+      "detector": "test_immutable_independent_outputs",
+      "detector_kind": "failure",
+      "observed": "The array was writable.",
+      "exit_code": 1,
+      "outcome": "detected",
+      "intended_reason": true,
+      "failures": [
+        "test_immutable_independent_outputs"
+      ],
+      "errors": []
+    },
+    {
+      "id": "Q7",
+      "file": "src/cardiolens/quantization.py",
+      "from": "if purpose != \"comparison\":\n        raise ValueError(\"Policy v1",
+      "to": "if False:\n        raise ValueError(\"Policy v1",
+      "expected": "The encoder accepts unapproved benchmark use.",
+      "original": "detected",
+      "detector": "test_benchmark_rejected",
+      "detector_kind": "failure",
+      "observed": "Benchmark use failed to raise ValueError.",
+      "exit_code": 1,
+      "outcome": "detected",
+      "intended_reason": true,
+      "failures": [
+        "test_benchmark_rejected"
+      ],
+      "errors": []
+    },
+    {
+      "id": "Q8",
+      "file": "src/cardiolens/quantization.py",
+      "from": "if not np.isfinite(mv).all():",
+      "to": "mv = np.nextafter(mv, np.inf)\n        if not np.isfinite(mv).all():",
+      "expected": "Each reconstructed midpoint moves one float toward positive infinity.",
+      "original": "detected",
+      "detector": "test_every_midpoint_and_idempotence",
+      "detector_kind": "failure",
+      "observed": "Even one float of midpoint drift failed exact equality.",
+      "exit_code": 1,
+      "outcome": "detected",
+      "intended_reason": true,
+      "failures": [
+        "test_all_clipped_and_distinct_components",
+        "test_every_midpoint_and_idempotence",
+        "test_exhaustive_internal_thresholds_and_endpoints",
+        "test_random_rational_and_half_step",
+        "test_signed_zero_and_saturation"
+      ],
+      "errors": [
+        "test_real_synthetic_replay_with_current_test_inventory"
+      ]
+    },
+    {
+      "id": "C1",
+      "file": "src/cardiolens/clipping_audit.py",
+      "from": "x < -limit, x > limit",
+      "to": "x <= -limit, x > limit",
+      "expected": "The lower endpoint counts as clipped.",
+      "original": "detected",
+      "detector": "test_strict_endpoints_and_neighbors",
+      "detector_kind": "failure",
+      "observed": "The lower endpoint increased the low count by one.",
+      "exit_code": 1,
+      "outcome": "detected",
+      "intended_reason": true,
+      "failures": [
+        "test_asymmetric_endpoints_and_tails_by_lead",
+        "test_full_stream_compared_with_pooled_errors",
+        "test_strict_endpoints_and_neighbors"
+      ],
+      "errors": []
+    },
+    {
+      "id": "C2",
+      "file": "src/cardiolens/clipping_audit.py",
+      "from": "x < -limit, x > limit",
+      "to": "x < -limit, x >= limit",
+      "expected": "The upper endpoint counts as clipped.",
+      "original": "detected",
+      "detector": "test_strict_endpoints_and_neighbors",
+      "detector_kind": "failure",
+      "observed": "The upper endpoint increased the high count by one.",
+      "exit_code": 1,
+      "outcome": "detected",
+      "intended_reason": true,
+      "failures": [
+        "test_asymmetric_endpoints_and_tails_by_lead",
+        "test_full_stream_compared_with_pooled_errors",
+        "test_strict_endpoints_and_neighbors"
+      ],
+      "errors": []
+    },
+    {
+      "id": "C3",
+      "file": "src/cardiolens/clipping_audit.py",
+      "from": "(\"at_low\", x == -limit),\n                           (\"at_high\", x == limit)",
+      "to": "(\"at_low\", x == limit),\n                           (\"at_high\", x == -limit)",
+      "expected": "Three low and one high endpoint hits are exchanged.",
+      "original": "survived",
+      "detector": "test_asymmetric_endpoints_and_tails_by_lead",
+      "detector_kind": "failure",
+      "observed": "Endpoint totals became (1, 3) instead of (3, 1).",
+      "exit_code": 1,
+      "outcome": "detected",
+      "intended_reason": true,
+      "failures": [
+        "test_asymmetric_endpoints_and_tails_by_lead"
+      ],
+      "errors": []
+    },
+    {
+      "id": "C4",
+      "file": "src/cardiolens/clipping_audit.py",
+      "from": "max(self.max_fraction, float(outside.mean()))",
+      "to": "float(outside.mean())",
+      "expected": "A later cleaner record erases the historical maximum.",
+      "original": "survived",
+      "detector": "test_maximum_survives_reordering_and_clean_records",
+      "detector_kind": "failure",
+      "observed": "The running maximum fell from 9/3000 to 2/3000.",
+      "exit_code": 1,
+      "outcome": "detected",
+      "intended_reason": true,
+      "failures": [
+        "test_decoder_order_and_individual_contributions",
+        "test_maximum_survives_reordering_and_clean_records"
+      ],
+      "errors": [
+        "test_real_synthetic_replay_with_current_test_inventory"
+      ]
+    },
+    {
+      "id": "C5",
+      "file": "src/cardiolens/clipping_audit.py",
+      "from": "int(outside.any())",
+      "to": "int(outside.all())",
+      "expected": "Partly clipped recordings disappear from the affected count.",
+      "original": "detected",
+      "detector": "test_concentration_and_denominators",
+      "detector_kind": "failure",
+      "observed": "Zero affected recordings were reported instead of two.",
+      "exit_code": 1,
+      "outcome": "detected",
+      "intended_reason": true,
+      "failures": [
+        "test_concentration_and_denominators",
+        "test_decoder_order_and_individual_contributions",
+        "test_maximum_survives_reordering_and_clean_records"
+      ],
+      "errors": [
+        "test_real_synthetic_replay_with_current_test_inventory"
+      ]
+    },
+    {
+      "id": "C6",
+      "file": "src/cardiolens/clipping_audit.py",
+      "from": "\"samples\": n,\n                              \"clipped_fraction\"",
+      "to": "\"samples\": samples,\n                              \"clipped_fraction\"",
+      "expected": "Every lead reports the full population count.",
+      "original": "survived",
+      "detector": "test_per_lead_denominators_on_every_grid",
+      "detector_kind": "failure",
+      "observed": "The per-lead sum reached 18000 instead of 6000.",
+      "exit_code": 1,
+      "outcome": "detected",
+      "intended_reason": true,
+      "failures": [
+        "test_per_lead_denominators_on_every_grid"
+      ],
+      "errors": [
+        "test_real_synthetic_replay_with_current_test_inventory"
+      ]
+    },
+    {
+      "id": "C7",
+      "file": "src/cardiolens/clipping_audit.py",
+      "from": "self.overrange.add(clipped - x)",
+      "to": "self.overrange.add(x - clipped)",
+      "expected": "Overrange bias has the opposite sign.",
+      "original": "detected",
+      "detector": "test_concentration_and_denominators",
+      "detector_kind": "failure",
+      "observed": "The sign of the overrange bias reversed.",
+      "exit_code": 1,
+      "outcome": "detected",
+      "intended_reason": true,
+      "failures": [
+        "test_all_clipped_and_distinct_components",
+        "test_concentration_and_denominators",
+        "test_decoder_order_and_individual_contributions"
+      ],
+      "errors": [
+        "test_real_synthetic_replay_with_current_test_inventory"
+      ]
+    },
+    {
+      "id": "A1",
+      "file": "src/cardiolens/clipping_audit.py",
+      "from": "math.sqrt(self.squared / n)",
+      "to": "math.sqrt(self.squared) / n",
+      "expected": "Dividing after the square root understates pooled RMSE.",
+      "original": "detected",
+      "detector": "test_unequal_batches_pool_squares",
+      "detector_kind": "failure",
+      "observed": "Pooled RMSE fell from 2 to 1.",
+      "exit_code": 1,
+      "outcome": "detected",
+      "intended_reason": true,
+      "failures": [
+        "test_all_clipped_and_distinct_components",
+        "test_concentration_and_denominators",
+        "test_full_stream_compared_with_pooled_errors",
+        "test_unequal_batches_pool_squares"
+      ],
+      "errors": [
+        "test_real_synthetic_replay_with_current_test_inventory"
+      ]
+    },
+    {
+      "id": "A2",
+      "file": "src/cardiolens/clipping_audit.py",
+      "from": "self.signed + float(error.sum(dtype=np.float64))",
+      "to": "self.signed + float(magnitude.sum(dtype=np.float64))",
+      "expected": "Taking absolute values loses negative bias.",
+      "original": "detected",
+      "detector": "test_all_clipped_and_distinct_components",
+      "detector_kind": "failure",
+      "observed": "Overrange bias became positive.",
+      "exit_code": 1,
+      "outcome": "detected",
+      "intended_reason": true,
+      "failures": [
+        "test_all_clipped_and_distinct_components",
+        "test_concentration_and_denominators",
+        "test_decoder_order_and_individual_contributions",
+        "test_full_stream_compared_with_pooled_errors"
+      ],
+      "errors": [
+        "test_real_synthetic_replay_with_current_test_inventory"
+      ]
+    },
+    {
+      "id": "A3",
+      "file": "src/cardiolens/clipping_audit.py",
+      "from": "\"in_range\"].add(total[inside])",
+      "to": "\"in_range\"].add(total)",
+      "expected": "Overrange samples enter in-range totals, violating the denominator invariant.",
+      "original": "detected",
+      "detector": "test_all_clipped_and_distinct_components",
+      "detector_kind": "error",
+      "observed": "ValueError: Inconsistent error denominators.",
+      "exit_code": 1,
+      "outcome": "detected",
+      "intended_reason": true,
+      "failures": [],
+      "errors": [
+        "test_all_clipped_and_distinct_components",
+        "test_asymmetric_endpoints_and_tails_by_lead",
+        "test_concentration_and_denominators",
+        "test_decoder_order_and_individual_contributions",
+        "test_full_stream_compared_with_pooled_errors",
+        "test_maximum_survives_reordering_and_clean_records",
+        "test_per_lead_denominators_on_every_grid",
+        "test_real_synthetic_replay_with_current_test_inventory",
+        "test_repeatable_aggregate_only",
+        "test_single_tail_events_and_failed_update",
+        "test_strict_endpoints_and_neighbors",
+        "test_synthetic_cli_workload_and_aggregate_digest"
+      ]
+    },
+    {
+      "id": "A4",
+      "file": "src/cardiolens/clipping_audit.py",
+      "from": "\"granular\"].add(granular)",
+      "to": "\"granular\"].add(total)",
+      "expected": "Granular error includes saturation.",
+      "original": "detected",
+      "detector": "test_all_clipped_and_distinct_components",
+      "detector_kind": "failure",
+      "observed": "Granular magnitude rose from 0.0390625 to 2.0390625 mV.",
+      "exit_code": 1,
+      "outcome": "detected",
+      "intended_reason": true,
+      "failures": [
+        "test_all_clipped_and_distinct_components",
+        "test_full_stream_compared_with_pooled_errors"
+      ],
+      "errors": [
+        "test_real_synthetic_replay_with_current_test_inventory"
+      ]
+    },
+    {
+      "id": "A5",
+      "file": "src/cardiolens/clipping_audit.py",
+      "from": "\"max_abs_mv\": self.maximum if n else None",
+      "to": "\"max_abs_mv\": self.maximum if n else 0.0",
+      "expected": "Empty in-range maximum becomes zero instead of null.",
+      "original": "detected",
+      "detector": "test_all_clipped_and_distinct_components",
+      "detector_kind": "failure",
+      "observed": "A maximum of zero replaced the required null.",
+      "exit_code": 1,
+      "outcome": "detected",
+      "intended_reason": true,
+      "failures": [
+        "test_all_clipped_and_distinct_components"
+      ],
+      "errors": []
+    },
+    {
+      "id": "A6",
+      "file": "src/cardiolens/clipping_audit.py",
+      "from": "self.maximum = max(self.maximum, float(magnitude.max()))",
+      "to": "self.maximum = float(magnitude.max())",
+      "expected": "The last batch replaces the historical error maximum.",
+      "original": "detected",
+      "detector": "test_unequal_batches_pool_squares",
+      "detector_kind": "failure",
+      "observed": "The maximum fell from 4 to 0.",
+      "exit_code": 1,
+      "outcome": "detected",
+      "intended_reason": true,
+      "failures": [
+        "test_full_stream_compared_with_pooled_errors",
+        "test_unequal_batches_pool_squares"
+      ],
+      "errors": [
+        "test_real_synthetic_replay_with_current_test_inventory"
+      ]
+    },
+    {
+      "id": "A7",
+      "file": "src/cardiolens/clipping_audit.py",
+      "from": "self.count += error.size",
+      "to": "k = getattr(self, \"_batches\", 0)\n        self._batches = k + 1\n        self._avg = (k * getattr(self, \"_avg\", 0.0) + math.sqrt(float(np.mean(error**2)))) / (k+1)\n        squared = self._avg**2 * (self.count + error.size)\n        self.count += error.size",
+      "expected": "Equally weighted batch RMSEs change the pooled result.",
+      "original": "detected",
+      "detector": "test_unequal_batches_pool_squares",
+      "detector_kind": "failure",
+      "observed": "An unequal batch split gave RMSE about 1.414 instead of 2.",
+      "exit_code": 1,
+      "outcome": "detected",
+      "intended_reason": true,
+      "failures": [
+        "test_concentration_and_denominators",
+        "test_full_stream_compared_with_pooled_errors",
+        "test_unequal_batches_pool_squares"
+      ],
+      "errors": [
+        "test_real_synthetic_replay_with_current_test_inventory"
+      ]
+    },
+    {
+      "id": "P1",
+      "file": "src/cardiolens/clipping_audit.py",
+      "from": "not 1 <= row.fold <= 8\n                or row.partition != \"train\"",
+      "to": "not 1 <= row.fold <= 10",
+      "expected": "Both the protected fold and inconsistent partition can pass.",
+      "original": "detected",
+      "detector": "test_protected_folds_alone_and_with_distinct_patients",
+      "detector_kind": "failure",
+      "observed": "Decoder sentinel raised before a valid roster was established.",
+      "exit_code": 1,
+      "outcome": "detected",
+      "intended_reason": true,
+      "failures": [
+        "test_mismatched_partition_even_for_training_fold",
+        "test_protected_folds_alone_and_with_distinct_patients",
+        "test_training_partition_cannot_override_protected_fold"
+      ],
+      "errors": []
+    },
+    {
+      "id": "P2",
+      "file": "src/cardiolens/clipping_audit.py",
+      "from": "not 1 <= row.fold <= 8",
+      "to": "not 1 <= row.fold <= 10",
+      "expected": "A training partition claim bypasses a protected numeric fold.",
+      "original": "survived",
+      "detector": "test_training_partition_cannot_override_protected_fold",
+      "detector_kind": "failure",
+      "observed": "Decoder sentinel raised before a valid roster was established.",
+      "exit_code": 1,
+      "outcome": "detected",
+      "intended_reason": true,
+      "failures": [
+        "test_training_partition_cannot_override_protected_fold"
+      ],
+      "errors": []
+    },
+    {
+      "id": "P3",
+      "file": "src/cardiolens/clipping_audit.py",
+      "from": "or row.partition != \"train\"",
+      "to": "",
+      "expected": "An invalid partition claim passes for an allowed fold.",
+      "original": "detected",
+      "detector": "test_mismatched_partition_even_for_training_fold",
+      "detector_kind": "failure",
+      "observed": "Decoder sentinel raised before a valid roster was established.",
+      "exit_code": 1,
+      "outcome": "detected",
+      "intended_reason": true,
+      "failures": [
+        "test_mismatched_partition_even_for_training_fold"
+      ],
+      "errors": []
+    },
+    {
+      "id": "P4",
+      "file": "src/cardiolens/clipping_audit.py",
+      "from": "or patients.setdefault(row.patient_id, row.fold) != row.fold",
+      "to": "",
+      "expected": "Removing the setdefault check also loses patient bookkeeping and rejects valid rosters.",
+      "original": "detected",
+      "detector": "test_each_training_fold_is_accepted",
+      "detector_kind": "error",
+      "observed": "ValueError: Unexpected training patient count.",
+      "exit_code": 1,
+      "outcome": "detected",
+      "intended_reason": true,
+      "qualification": "The deleted expression also populates the patient map. This directly detects lost bookkeeping on a valid roster. P10 isolates the conflict rule.",
+      "failures": [
+        "test_decode_failure_aborts"
+      ],
+      "errors": [
+        "test_decoder_order_and_individual_contributions",
+        "test_each_training_fold_is_accepted",
+        "test_no_partial_success_on_interruption",
+        "test_per_lead_denominators_on_every_grid",
+        "test_real_synthetic_replay_with_current_test_inventory",
+        "test_repeatable_aggregate_only",
+        "test_streaming_grid_reuse_and_counts",
+        "test_synthetic_cli_workload_and_aggregate_digest"
+      ]
+    },
+    {
+      "id": "P5",
+      "file": "src/cardiolens/clipping_audit.py",
+      "from": "or row.ecg_id in seen",
+      "to": "",
+      "expected": "Duplicate synthetic records reach decoding.",
+      "original": "detected",
+      "detector": "test_missing_duplicate_conflicting_or_invalid_roster",
+      "detector_kind": "failure",
+      "observed": "Decoder sentinel raised before a valid roster was established.",
+      "exit_code": 1,
+      "outcome": "detected",
+      "intended_reason": true,
+      "failures": [
+        "test_missing_duplicate_conflicting_or_invalid_roster"
+      ],
+      "errors": []
+    },
+    {
+      "id": "P6",
+      "file": "src/cardiolens/clipping_audit.py",
+      "from": "rows = _training_roster(records, expected_records, expected_patients)",
+      "to": "records = tuple(records)\n    if records:\n        decode(records[0])\n    rows = _training_roster(records, expected_records, expected_patients)",
+      "expected": "Decoding begins before full roster validation.",
+      "original": "detected",
+      "detector": "test_protected_folds_alone_and_with_distinct_patients",
+      "detector_kind": "failure",
+      "observed": "Decoder sentinel raised before a valid roster was established.",
+      "exit_code": 1,
+      "outcome": "detected",
+      "intended_reason": true,
+      "failures": [
+        "test_decoder_order_and_individual_contributions",
+        "test_each_training_fold_is_accepted",
+        "test_mismatched_partition_even_for_training_fold",
+        "test_missing_duplicate_conflicting_or_invalid_roster",
+        "test_nontraining_never_decoded",
+        "test_patient_count_and_fold_consistency_are_separate",
+        "test_patient_identifiers_must_be_positive_integers",
+        "test_protected_folds_alone_and_with_distinct_patients",
+        "test_streaming_grid_reuse_and_counts",
+        "test_training_partition_cannot_override_protected_fold"
+      ],
+      "errors": []
+    },
+    {
+      "id": "P7",
+      "file": "src/cardiolens/clipping_audit.py",
+      "from": "original = decode(row)",
+      "to": "original = decode(rows[0])",
+      "expected": "The first source is decoded repeatedly.",
+      "original": "survived",
+      "detector": "test_decoder_order_and_individual_contributions",
+      "detector_kind": "failure",
+      "observed": "The decoder call sequence differed and the lower count doubled on a two-record grid.",
+      "exit_code": 1,
+      "outcome": "detected",
+      "intended_reason": true,
+      "failures": [
+        "test_decoder_order_and_individual_contributions",
+        "test_each_training_fold_is_accepted",
+        "test_per_lead_denominators_on_every_grid"
+      ],
+      "errors": [
+        "test_real_synthetic_replay_with_current_test_inventory"
+      ]
+    },
+    {
+      "id": "P8",
+      "file": "src/cardiolens/clipping_audit.py",
+      "from": "or type(row.patient_id) is not int",
+      "to": "",
+      "expected": "A boolean or floating-point patient key can pass.",
+      "original": "survived",
+      "detector": "test_patient_identifiers_must_be_positive_integers",
+      "detector_kind": "failure",
+      "observed": "Decoder sentinel raised before a valid roster was established.",
+      "exit_code": 1,
+      "outcome": "detected",
+      "intended_reason": true,
+      "qualification": "Decoder sentinel on invalid numeric types is decisive. Separate TypeErrors on incomparable types are not counted.",
+      "failures": [
+        "test_patient_identifiers_must_be_positive_integers"
+      ],
+      "errors": [
+        "test_patient_identifiers_must_be_positive_integers"
+      ]
+    },
+    {
+      "id": "P9",
+      "file": "src/cardiolens/clipping_audit.py",
+      "from": "not 1 <= row.fold <= 8",
+      "to": "not 1 <= row.fold <= 7",
+      "expected": "Allowed training fold 8 is rejected.",
+      "original": "survived",
+      "detector": "test_each_training_fold_is_accepted",
+      "detector_kind": "error",
+      "observed": "ValueError: Invalid training roster or partition.",
+      "exit_code": 1,
+      "outcome": "detected",
+      "intended_reason": true,
+      "failures": [],
+      "errors": [
+        "test_each_training_fold_is_accepted"
+      ]
+    },
+    {
+      "id": "P10",
+      "file": "src/cardiolens/clipping_audit.py",
+      "from": "patients.setdefault(row.patient_id, row.fold) != row.fold",
+      "to": "patients.setdefault(row.patient_id, row.fold) < 0",
+      "expected": "A conflicting fold passes with patient bookkeeping intact.",
+      "original": "detected",
+      "detector": "test_patient_count_and_fold_consistency_are_separate",
+      "detector_kind": "failure",
+      "observed": "Decoder sentinel raised before a valid roster was established.",
+      "exit_code": 1,
+      "outcome": "detected",
+      "intended_reason": true,
+      "failures": [
+        "test_missing_duplicate_conflicting_or_invalid_roster",
+        "test_patient_count_and_fold_consistency_are_separate"
+      ],
+      "errors": []
+    },
+    {
+      "id": "P11",
+      "file": "src/cardiolens/clipping_audit.py",
+      "from": "not 1 <= row.fold <= 8\n                or row.partition != \"train\"",
+      "to": "not 1 <= row.fold <= 10\n                or (row.fold <= 8 and row.partition != \"train\")",
+      "expected": "Distinct protected patients reach decoding while training partition checks remain.",
+      "original": "survived",
+      "detector": "test_protected_folds_alone_and_with_distinct_patients",
+      "detector_kind": "failure",
+      "observed": "Decoder sentinel raised before a valid roster was established.",
+      "exit_code": 1,
+      "outcome": "detected",
+      "intended_reason": true,
+      "failures": [
+        "test_protected_folds_alone_and_with_distinct_patients",
+        "test_training_partition_cannot_override_protected_fold"
+      ],
+      "errors": []
+    },
+    {
+      "id": "V1",
+      "file": "scripts/audit_clipping.py",
+      "from": "\"aggregate_sha256\": digest.hexdigest()",
+      "to": "\"aggregate_sha256\": \"0\" * 64",
+      "expected": "The reported aggregate digest becomes constant.",
+      "original": "survived",
+      "detector": "test_synthetic_cli_workload_and_aggregate_digest",
+      "detector_kind": "failure",
+      "observed": "Zero digest differed from the independently encoded aggregate.",
+      "exit_code": 1,
+      "outcome": "detected",
+      "intended_reason": true,
+      "failures": [
+        "test_synthetic_cli_workload_and_aggregate_digest"
+      ],
+      "errors": [
+        "test_real_synthetic_replay_with_current_test_inventory"
+      ]
+    },
+    {
+      "id": "V2",
+      "file": "scripts/audit_clipping.py",
+      "from": "stats = synthetic(3)",
+      "to": "stats = synthetic(2)",
+      "expected": "The three-record CLI workload shrinks to two.",
+      "original": "survived",
+      "detector": "test_synthetic_cli_workload_and_aggregate_digest",
+      "detector_kind": "failure",
+      "observed": "Two recordings ran instead of three.",
+      "exit_code": 1,
+      "outcome": "detected",
+      "intended_reason": true,
+      "failures": [
+        "test_synthetic_cli_workload_and_aggregate_digest"
+      ],
+      "errors": [
+        "test_real_synthetic_replay_with_current_test_inventory"
+      ]
+    },
+    {
+      "id": "V3",
+      "file": "scripts/audit_clipping.py",
+      "from": "archive[\"implementation_sha256\"] != result[\"implementation_sha256\"]",
+      "to": "False",
+      "expected": "Replay accepts a stale implementation map.",
+      "original": "detected",
+      "detector": "test_replay_requires_matching_evidence_and_never_overwrites",
+      "detector_kind": "failure",
+      "observed": "A stale fingerprint map failed to raise ValueError.",
+      "exit_code": 1,
+      "outcome": "detected",
+      "intended_reason": true,
+      "failures": [
+        "test_replay_requires_matching_evidence_and_never_overwrites"
+      ],
+      "errors": []
+    },
+    {
+      "id": "V4",
+      "file": "scripts/audit_clipping.py",
+      "from": "free < 10 * 2**30 + 10 * 2**20",
+      "to": "free <= 10 * 2**30",
+      "expected": "Insufficient headroom above the reserve passes.",
+      "original": "survived",
+      "detector": "test_insufficient_storage",
+      "detector_kind": "failure",
+      "observed": "The headroom check failed to raise ValueError.",
+      "exit_code": 1,
+      "outcome": "detected",
+      "intended_reason": true,
+      "failures": [
+        "test_insufficient_storage"
+      ],
+      "errors": []
+    },
+    {
+      "id": "V5",
+      "file": "scripts/audit_clipping.py",
+      "from": "hashlib.sha256((ROOT / p).read_bytes()).hexdigest()",
+      "to": "\"0\" * 64",
+      "expected": "All seven reported file digests become constant.",
+      "original": "survived",
+      "detector": "test_preflight_no_waveform_access",
+      "detector_kind": "failure",
+      "observed": "The seven reported digests differed from independently hashed file bytes.",
+      "exit_code": 1,
+      "outcome": "detected",
+      "intended_reason": true,
+      "failures": [
+        "test_preflight_no_waveform_access"
+      ],
+      "errors": [
+        "test_real_synthetic_replay_with_current_test_inventory",
+        "test_replay_requires_matching_evidence_and_never_overwrites"
+      ]
+    }
+  ]
+}

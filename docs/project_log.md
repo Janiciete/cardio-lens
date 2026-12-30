@@ -25,6 +25,16 @@ Phase 1 — Research MVP. [M0 Foundation passed](#m0-foundation-verification) on
 - [x] CL-007 implementation and initial synthetic checks.
 - [x] CL-007 independent verification and evidence review.
 - [x] CL-007 formal feature acceptance.
+- [x] CL-007 publication confirmed.
+- [x] CL-008A implementation and initial synthetic verification.
+- [x] CL-008A lead verification and evidence review.
+- [x] CL-008A-R1 synthetic hardening and targeted mutation checks.
+- [x] CL-008A-R1 independent execution and review.
+- [x] CL-008A-R1 formal acceptance.
+- [ ] Combined CL-008A/R1 publication confirmed by the lead.
+- [ ] CL-008B software and synthetic verification after publication confirmation.
+- [ ] Separately authorized training-only audit and replay.
+- [ ] Common range decision and formal CL-008 acceptance.
 - [ ] Acquisition simulation.
 - [ ] Baseline training and benchmarking.
 - [ ] Design-space exploration and optimization.
@@ -80,10 +90,16 @@ The original target was 48 active hours. The lead reported 6 hours through the c
 | 2026-12-28 | Lead approved CL-007. Codex implemented resampling and ran synthetic and regression checks. | Not reported | [CL-007 checks](#cl-007-anti-aliased-resampling) |
 | 2026-12-28 | Lead completed V1–V6. Codex compared the reported results with the original execution, code, tests and protected files. | Not reported | [CL-007 evidence review](#cl-007-evidence-review) |
 | 2026-12-28 | Lead formally accepted CL-007 based on both executions and the documented scientific limitations. | Not reported | [AC-24 and final archive](#cl-007-formal-acceptance) |
+| 2026-12-29 | Lead reported independent verification of the CL-007 publication. Codex checked the local revision and fingerprints. | Not reported | [Publication](#cl-007-publication) |
+| 2026-12-29 | Lead approved CL-008A, including three comparison ranges. Codex implemented and measured the synthetic path. | Not reported | [Synthetic checks](#cl-008a-synthetic-verification) |
+| 2026-12-29 | Lead completed V1–V6. Codex reconciled both executions and reviewed AC-01 through AC-19. | Not reported | [Phase A review](#cl-008a-evidence-review) |
+| 2026-12-29 | The lead authorized test hardening. Codex revised three test modules and repeated the mutation campaign. | Not reported | [R1 evidence](#cl-008a-r1-synthetic-test-hardening) |
+| 2026-12-29 | The lead completed R1 V1–V6. Codex reviewed the results and documented replay with the revised inventory. | Not reported | [R1 review](#r1-independent-evidence-review) |
+| 2026-12-29 | The lead formally accepted R1 and approved the combined synthetic checkpoint for publication. | Not reported | [R1 acceptance](#cl-008a-r1-formal-acceptance) |
 
 ## Current status
 
-The lead published [CL-004](#cl-004-evidence-review) at [46e6273](https://github.com/Janiciete/cardio-lens/commit/46e62736588d9395c71b50790c6438fd674e0a67) and [CL-005](#cl-005-evidence-review) at [78e1e9d](https://github.com/Janiciete/cardio-lens/commit/78e1e9d4051e63ec5a5c11c23ebb734ffc0ac515). All 26 M1 criteria passed. The lead confirmed publication of the [M1 acceptance record](https://github.com/Janiciete/cardio-lens/commit/d27bd909e4cd4a25275b92f2d954fa2f84b90650) with annotated tag `v0.2.0-m1`. M2 is open. The lead [accepted CL-006](#cl-006-formal-acceptance) and confirmed [publication](#cl-006-publication) on 2026-12-28. The lead also [accepted CL-007](#cl-007-formal-acceptance) that day. The software license remains open (D-024).
+The lead published [CL-004](#cl-004-evidence-review) at [46e6273](https://github.com/Janiciete/cardio-lens/commit/46e62736588d9395c71b50790c6438fd674e0a67) and [CL-005](#cl-005-evidence-review) at [78e1e9d](https://github.com/Janiciete/cardio-lens/commit/78e1e9d4051e63ec5a5c11c23ebb734ffc0ac515). All 26 M1 criteria passed. The lead confirmed publication of the [M1 acceptance record](https://github.com/Janiciete/cardio-lens/commit/d27bd909e4cd4a25275b92f2d954fa2f84b90650) with annotated tag `v0.2.0-m1`. M2 is open. The lead [accepted CL-006](#cl-006-formal-acceptance) and confirmed [publication](#cl-006-publication) on 2026-12-28. The lead also [accepted CL-007](#cl-007-formal-acceptance) that day. The lead confirmed [CL-007 publication](#cl-007-publication) on 2026-12-29. [CL-008A synthetic verification](#cl-008a-evidence-review) passed. [R1 independent verification](#r1-independent-evidence-review) passed. The lead [accepted R1](#cl-008a-r1-formal-acceptance) and approved combined publication. Phase B software work awaits confirmation of publication. The software license remains open (D-024).
 
 ## Starter v2 verification (2026-12-26, preparation environment)
 - `python -m unittest discover -s tests -v`: 4 passed, 0 failures. Tests cover configured fold sets, factorial grid/lead sets, reference raw rate, and ADC bounds. They do not test actual patients, signals, RF performance, or application behavior.
@@ -666,3 +682,424 @@ V5 matched the initial archive digest recorded above. Adding the second executio
 The [final archive](tasks/CL-007-resampling.json) has SHA-256 `69118212b844907ea67d3075711f259dd2b00f617a1d7132d7d5e6ede92af88a`. Its V5 entry identifies the initial archive and its acceptance entry identifies the technical-review archive. The two execution records, both coefficient hashes, numerical limits, implementation and test fingerprints and protected inventory remain unchanged.
 
 Additional active time was unreported. M2 remains open.
+
+## CL-007 publication
+
+**2026-12-29.** The lead reported independent GitHub review of [5e53bde](https://github.com/Janiciete/cardio-lens/commit/5e53bde46c833df228825816ac4a1e341f7b2561). Codex confirmed the clean checkout and local origin/main at this revision, the expected eight changed files, the ten individual fingerprints, the annotated M1 target and the combined publication SHA-256 `551b4091875007bedd3a78726fdb3639b3c9f9faf67755ed853bac6d21538dff`. The historical CL-007 archive remains unchanged.
+
+## CL-008A synthetic verification
+
+**2026-12-29 · Initial software checks passed.** The [approved decisions](decisions.md#cl-008a-quantization) preserve protocol v1.2. Changes were uncommitted at execution. The initial archive had SHA-256 `f768d75822f7c16c246694f16940278b893772a5d91f1fe1ecb378a36c5f7c88`. All 57 protected files matched, including the 54-file CL-007 inventory and the accepted CL-007 implementation, tests and archive.
+
+Run from the repository root using local Python 3.11.15, NumPy 2.4.6, SciPy 1.17.1 and WFDB 4.3.1 on macOS arm64.
+
+```bash
+.venv/bin/python -B scripts/audit_clipping.py --preflight
+PYTHONPATH=tests .venv/bin/python -B -m unittest -v test_quantization test_clipping_audit test_audit_clipping test_resampling test_acquisition test_leads test_config test_waveforms
+.venv/bin/python -B scripts/audit_clipping.py --synthetic
+.venv/bin/python -B scripts/audit_clipping.py --verify-only
+.venv/bin/python -B scripts/audit_clipping.py --throughput
+```
+
+An early preflight and synthetic invocation stopped before execution because two test modules in the fingerprint inventory had yet to be created. After those files were added, 106 tests passed. Following validation refinements, a single-tail accounting test and a synthetic example summary, the final suite passed 107/107 (33 new and 74 existing), zero failures, errors or skips, exit 0. Runner time 2.372 s, elapsed 4.926524 s and peak child RSS 191,938,560 bytes. All four CLI modes passed. The CLI emits aggregate JSON to stdout and takes no input files. The three-record verification replays the complete synthetic aggregate digest and checks all seven implementation fingerprints. The digest covers float64 calculations and is specific to the verified environment.
+
+Across nine quantizers an exact integer-ratio oracle checked 629,019 boundary and adjacent inputs, including endpoints. Rational reconstruction covered all 209,664 midpoints. Random checks added 45,000 values. Code and midpoint mismatches were zero. An invented WFDB pair exercised all 81 candidate/design comparisons. The representative stress fixture intentionally adds large impulses. Its synthetic clipping rates have no role in choosing a range.
+
+## CL-008A evidence review
+
+**2026-12-29 · AC-01 through AC-19 passed.** The lead reported successful V1–V6 execution with all exit codes zero. Codex compared the original test output and CLI reports with the lead's results, reviewed the source and fixtures, and recalculated fingerprints and workload arithmetic. No repeated execution or waveform scan was needed.
+
+| Measurement | Initial Codex execution | Independent lead execution |
+|---|---:|---:|
+| Tests passed, zero failures, errors or skips | 107/107 | 107/107 |
+| Test runner / elapsed seconds | 2.372 / 4.926524 | 2.165 / 4.06 |
+| Regression peak RSS, bytes | 191,938,560 | 194,805,760 |
+| Boundary and adjacent inputs | 629,019 | 629,019 |
+| Three-record evaluations | 3,672,000 | 3,672,000 |
+| 32-record evaluations | 39,168,000 | 39,168,000 |
+| Processing seconds | 6.013143 | 5.629408 |
+| Evaluations per second | 6,513,731.896 | 6,957,747.445 |
+| Throughput peak RSS, bytes | 176,128,000 | 179,355,648 |
+| Projected compute minutes per training pass | 53.50 | 50.09 |
+
+V1 passed baseline, environment, storage and preflight checks. V3 rejected benchmark use. V4 reproduced the complete three-record aggregate across 27 populations and 81 comparisons. V5 took 7.34 seconds including startup in the lead's execution. Both workload digests matched their initial values despite timing and memory differences. V6 reported 22.480770 GiB free, 233,472 public bytes allocated and passing privacy checks.
+
+Before editing the records, Codex matched the seven implementation files, the 57-file protected inventory, the initial archive and the 13-file digest `e8c9e5f68fdb20c2db61680d1a23bffdbd73ab7a5ecf7cd6afe389aad0170a3b`. The inventory digest covers sorted relative paths with one SHA-256, two spaces, path and newline per entry. These initial file measurements precede the review edits. The [reviewed archive](tasks/CL-008-quantization.json) has SHA-256 `8e22fa9bbdcd2e670b83d5662daf0dde2a0cd3dd28d72947cc60af5332dd81c6`. Original execution fields and synthetic replay inputs are intact.
+
+The [predetermined rubric](research_record.md#cl-008-clipping-review-rubric) still applies. Real-data execution requires separate permission. Technical verification of the synthetic implementation leaves the scientific range decision, feature acceptance and M2 gate open.
+
+## CL-008 workload
+
+Each ten-second source contributes (1+3+12) × (1,000+2,500+5,000) = 136,000 scalar observations per candidate. Share the nine grids and count strict clipping once per candidate and grid. The following are structural projections for a future authorized training pass using M1 counts, with no waveform access during Phase A.
+
+| Quantity | Per recording | Per 17,084 training recordings |
+|---|---:|---:|
+| Lead/rate computations | 9 | 153,756 |
+| Candidate/grid populations evaluated | 27 | 461,268 |
+| Candidate/design comparisons | 81 | 1,383,804 |
+| Scalar clipping observations | 408,000 | 6,970,272,000 |
+| Scalar quantizer evaluations | 1,224,000 | 20,910,816,000 |
+
+The 32-record throughput run measured 39,168,000 evaluations in 6.013143 s, about 6.514 million/s, peak process RSS 176,128,000 bytes. Linear projection gives 53.50 minutes per pass or 107.01 minutes including one replay. The timer covers invented source generation through aggregate reporting. Real I/O, publisher checks, WFDB decoding, sustained-load effects and independent verification overhead remain unmeasured. Local sequential execution appears feasible. No external compute was needed. Keep 10 GiB free and the feature within 10 MiB persistent storage. Additional cost $0.
+
+## CL-008 acceptance framework
+
+The original 28 criteria remain in force. AC-03, 05–09, 13, 15–16 and 19 now explicitly cover candidate policy, three ranges, exhaustive checks and throughput. AC-22–26 require all 27 populations and 81 comparisons, separate review and a single final range. These are preliminary sensitivity comparisons. The 27 benchmark designs remain frozen. Phase A results reflect both executions and evidence review.
+
+| ID | Criterion and current evidence |
+|---|---|
+| AC-01 | Passed. CL-007 revision, eight-file publication and M1 target verified. |
+| AC-02 | Passed. Protocol, configuration, cohort, partitions and prior evidence hashes preserved. |
+| AC-03 | Passed. Version 1 policy, midpoint mathematics, endpoint convention and three candidate statuses recorded. |
+| AC-04 | Passed. Accepted CL-007 input and upstream implementations preserved. |
+| AC-05 | Passed. Exactly 8, 12 and 16 bits for each candidate. |
+| AC-06 | Passed. All nine step sizes and all code midpoints verified. |
+| AC-07 | Passed. Exact internal ties and both nearest floating-point neighbors verified. |
+| AC-08 | Passed. Strict clipping, endpoints, signed zero and saturation verified across candidates. |
+| AC-09 | Passed. Valid uint8/uint16 codes and logical bounds verified, including 65,535. |
+| AC-10 | Passed. Canonical leads, actual sampling grid, ten-second shape and mV preserved. |
+| AC-11 | Passed. Immutable independent output arrays and unchanged inputs verified. |
+| AC-12 | Passed. Monotonicity, full coverage, midpoint idempotence and granular half-step bound verified. |
+| AC-13 | Passed. Independent exact code and midpoint checks passed. Bounded numerical comparisons use rtol and atol of 1e-12. |
+| AC-14 | Passed. Total, granular, overrange and in-range sample-level errors verified with pooled sums and null empty metrics. |
+| AC-15 | Passed. Synthetic clipping counts, endpoint hits, recording fractions, lead denominators and exceedances verified. |
+| AC-16 | Passed. 27 unchanged configuration IDs crossed with three ranges. Clipping shared across depths in each of 27 populations. |
+| AC-17 | Passed. Invalid parameters, inputs, policy drift, unauthorized benchmark use and numerical failures rejected. |
+| AC-18 | Passed. Invented WFDB integration, synthetic tests and targeted regressions passed. |
+| AC-19 | Passed. Synthetic roster gates, interruption, read-only replay, privacy, reserve, storage and throughput checked. |
+| AC-20 | Pending publication confirmation, fresh predecessor checks and separate permission for real-data execution. Only Phase B software and synthetic verification have conditional approval. |
+| AC-21 | Pending exactly 17,084 eligible training recordings and 14,823 patients, zero protected-fold decodes. |
+| AC-22 | Pending reconciliation of all 27 populations, 81 comparisons and projected scalar denominators. |
+| AC-23 | Pending actual lower, upper, endpoint, recording, concentration and per-lead results for every candidate. |
+| AC-24 | Pending finite pooled error statistics and independently reconciled calculations across all candidates. |
+| AC-25 | Pending non-overwriting real-data evidence, independent replay and discrepancy resolution. |
+| AC-26 | Pending lead review of any nonzero clipping and explicit approval of one common range. Reverify any authorized change. |
+| AC-27 | Pending final sanitized evidence, limitations, resources and learning report after the audit. |
+| AC-28 | Pending explicit formal feature acceptance. |
+
+Real-data execution, a final ADC range, feature acceptance and M2 verification remain unauthorized or pending. Additional active time unreported.
+
+## CL-008A-R1 synthetic test hardening
+
+**2026-12-29 · Initial Codex verification.** The lead authorized changes to three test modules after inspecting the initial mutation results. Only synthetic inputs were used. No changes to production code, configurations, tolerances, accepted archives or scientific decisions. Phase B and range selection remain separate decisions.
+
+The [R1 evidence](tasks/CL-008A-R1-test-hardening.json) has SHA-256 `51cb061f4b9013d357622b40262d9fdc3501f67e571ef369b3201bd697730526`. It records the original and revised inventories, exact substitutions, named detector for each mutation, observed effects, affected test methods, exit codes and limitations. The [historical Phase A evidence](tasks/CL-008-quantization.json) remains at `8e22fa9bbdcd2e670b83d5662daf0dde2a0cd3dd28d72947cc60af5332dd81c6`.
+
+| Module | Before | R1 | Coverage |
+|---|---:|---:|---|
+| [Quantization](../tests/test_quantization.py) | 13 | 14 | TQ-08. Corrupt duration alone while leaving the sample count valid. |
+| [Clipping audit](../tests/test_clipping_audit.py) | 14 | 23 | TQ-01–05, TQ-08–09. Separate fold and patient errors, observe exact decoder calls and contributions, vary event order, verify unequal endpoint counts, every lead denominator and both tails. |
+| [CLI](../tests/test_audit_clipping.py) | 6 | 9 | TQ-06–07. Independent file and aggregate digests, three-record execution and replay, throughput dispatch and exact storage boundaries. |
+| Earlier targeted regressions | 74 | 74 | CL-005 through CL-007 and configuration checks. |
+
+The 120 targeted tests passed in 4.424 s. All 230 discovered tests passed in 14.066 s. Both processes exited 0 with no failures, errors or skips. All 217 original test names were retained. TQ-10 required no tolerance change. An independent Fraction calculation matched all 629,019 boundary cases. The actual three- and 32-record workloads reproduced both historical digests. The throughput dispatch unit test isolates timing arithmetic with a stub. V4 separately executes both workloads in full.
+
+### Mutation review
+
+| Category | Original detections | R1 detections |
+|---|---:|---:|
+| Quantization | 7/8 | 8/8 |
+| Clipping | 4/7 | 7/7 |
+| Aggregation | 7/7 | 7/7 |
+| Partition and roster | 6/11 | 11/11 |
+| CLI and evidence | 1/5 | 5/5 |
+| Total | 25/38 | 38/38 |
+
+The earlier two-of-five CLI subtotal was an arithmetic error. Only V3 failed the original tests. All 13 original survivors were detected in R1, including Q5, C3, C4, C6, P2, P7, P8, P9, P11, V1, V2, V4 and V5. This result covers the 38 selected faults only.
+
+The control passed 120/120. Each single-change copy ran all 120 tests and exited 1. Codex inspected the individual results. A3 breached the denominator invariant. P4 also removed patient bookkeeping and rejected valid inputs. P10 separately isolated conflicting folds. P9 rejected authorized fold 8. These three primary detections used specific validation errors. The other 35 used assertions. No unrelated exceptions, import failures or fingerprint mismatches alone were credited. Each worker imported the copied implementation and used a separate temporary directory. Two workers ran concurrently during the Codex campaign. The manual replay below is sequential.
+
+**Replay compatibility.** The original standalone `--verify-only` command compares all seven file fingerprints and rejects the three revised tests. The [R1 replay procedure](#r1-replay-on-a-checkout) preserves the historical check and independently authenticates the revised inventory.
+
+## R1 independent evidence review
+
+**2026-12-29 · Technical review passed.** This dated entry records the project lead's independent execution after the [original R1 campaign](#cl-008a-r1-synthetic-test-hardening). The historical JSON files preserve their status at capture. The lead reported V1–V6 from the pre-publication working tree. Codex reconciled the supplied results with the saved output, individual mutation records and local file hashes. No additional campaign or dataset scan was performed.
+
+| Check | Initial Codex execution | Independent lead execution |
+|---|---|---|
+| V1 baseline | CL-007 at `5e53bde`, four unchanged files, three revised tests | Both archives and both file groups matched |
+| V2 feature suite | 120/120 in 4.424 s, exit 0 | 120/120 in 4.692 s, exit 0 |
+| V3 isolated control | 120/120 | 120/120 |
+| V3 targeted faults | 38/38, including 13 prior survivors | 38/38, including 13 prior survivors |
+| V4 rational cases | 629,019 passed | 629,019 passed |
+| V4 scalar evaluations | 3,672,000 and 39,168,000 | Same counts and matching digests |
+| V5 regression | 230/230 in 14.066 s, exit 0 | 230/230 in 10.584 s, exit 0 |
+| V6 protected files | 57/57 | 57/57 |
+
+For V4 both runs reproduced `06f3fb08196e58bbb26427e3e2a9e2a6cae5da31d04bb17edae60846f1fd3f69` for three records and `5e2cba12d2779d4a40987b21ee775adae7de73aed9a72653e145cd2275b6a82e` for 32. The timing differences have no observed effect on numerical results. The lead independently ran the same revised suite and substitutions. The per-fault explanations are from inspection of the original campaign.
+
+**Fingerprint history.** Before these documentation updates, Codex reproduced the lead's V6 combined SHA-256 `9ff5b74b8f65f5d1cca678f1c1cb7ce0fa50f64e5c57803c52b04efb18259d09` and allocation of 307,200 bytes over five modified and nine new files. Staging was empty and private documents were untracked. V6 hashes every public file in this scope including this log. Record the resulting post-edit digest outside its own input set. The two archive digests above and the protected inventory `77462abfd06673d865206cc9c65e79f5566e0915100e6f50aee7f8ea3d4c66b1` remain unchanged.
+
+### R1 criteria review
+
+| Criterion | Evidence | Result |
+|---|---|---|
+| R1-01 Preserve original tests | All original 107 feature methods retained within 120. All 217 original methods retained within 230. | Pass |
+| R1-02 Address each previous survivor | Each of the 13 has a recorded detector and observed effect. | Pass |
+| R1-03 Detect prior survivors | 13/13 in both campaigns with revised tests. | Pass |
+| R1-04 Detect the original mutation inventory | 38/38 in both executions. The unchanged control passed. | Pass |
+| R1-05 Protect folds 9 and 10 | Separate invented patients, single and mixed rosters, zero decoder calls required. | Pass |
+| R1-06 Admit folds 1–8 | Individual and combined positive controls, including fold 8. | Pass |
+| R1-07 Verify decoder identity | Exact order and distinguishable contributions, including repeated-source mutation P7. | Pass |
+| R1-08 Check endpoints and running maxima | Asymmetric counts and reordered recording sequences expose C3 and C4. | Pass |
+| R1-09 Verify per-lead denominators | Time, rate, record count and population sums checked on all 27 grids across candidates. | Pass |
+| R1-10 Recalculate fingerprints | Independent byte hashing and aggregate serialization expose V1 and V5. | Pass |
+| R1-11 Check CLI workloads and storage | Both real synthetic workloads reproduced. Exact reserve plus budget boundaries checked. | Pass |
+| R1-12 Preserve policies and tolerances | Protocol v1.2, reviewed policy, production hashes and original absolute and relative tolerances unchanged. | Pass |
+| R1-13 Preserve prior evidence | Historical hashes retained. R1 independently records revised test hashes. | Pass |
+| R1-14 Reconcile inventory and obtain independent execution | Lead completed V1–V6. Counts, workload digests and pre-edit public inventory agree. | Pass |
+
+The campaign measures sensitivity to a fixed, known set of changes. It cannot rule out a shared error in the specification and test oracle, untested fault combinations, platform differences or leakage in a future data adapter. It provides no clinical or predictive-performance evidence. R1 acceptance, publication, Phase B access, range approval, full CL-008 acceptance and the M2 gate remain separate. Additional active time unreported.
+
+## CL-008A-R1 formal acceptance
+
+**2026-12-29 · Accepted by the project lead.** The lead accepted CL-008A-R1 based on [14/14 technical criteria](#r1-criteria-review) and successful independent V1–V6 execution. The lead approved publishing the CL-008A synthetic implementation and R1 tests as one checkpoint. Both runs passed 120/120 targeted tests and 230/230 regressions. The revised tests detected all 38 selected faults, including all 13 prior survivors. The result is specific to this mutation set.
+
+The public inventory after evidence review and before acceptance edits had SHA-256 `8e2f9a477c19b871e1ce7058b286286f1fd7d9b72f118151ff7ca3eff95848ab`. Acceptance updates the documentation only. The [Phase A](tasks/CL-008-quantization.json) and [R1](tasks/CL-008A-R1-test-hardening.json) archives remain unchanged. Their earlier status fields describe the original executions. Codex reconciled the reviewed files and prepared the manual handoff. Additional active time was unreported.
+
+Publication awaits confirmation by the lead. The [approved B1–B5 decisions](decisions.md#cl-008a-quantization) allow software implementation and synthetic verification after confirmation. Real ECG processing and range selection remain unauthorized. Full CL-008 acceptance and M2 verification remain pending. No milestone tag is planned for this checkpoint.
+
+### R1 replay on a checkout
+
+Use the recorded environment from the repository root. This focused replay works independently of branch, staging state and the original pre-publication HEAD. It checks the R1 archive, verifies its link to the unchanged Phase A archive and authenticates all four implementation or policy files and three revised tests **before** loading the replay test. The test supplies a temporary report to the existing CLI with the unchanged historical synthetic result and independently calculated current fingerprints. It checks the complete three-record result and verifies that the reports stay unchanged.
+
+```bash
+.venv/bin/python -I -B - <<'PY'
+import hashlib, json, shutil, sys, unittest
+from pathlib import Path
+
+def digest(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+r1 = Path("docs/tasks/CL-008A-R1-test-hardening.json")
+original = Path("docs/tasks/CL-008-quantization.json")
+assert digest(r1) == "51cb061f4b9013d357622b40262d9fdc3501f67e571ef369b3201bd697730526"
+record = json.loads(r1.read_bytes())
+assert digest(original) == record["phase_a_archive_sha256"]
+old = json.loads(original.read_bytes())
+assert old["implementation_sha256"] == {
+    **record["unchanged_implementation_sha256"], **record["original_test_sha256"]}
+current = {**record["unchanged_implementation_sha256"], **record["revised_test_sha256"]}
+for name, expected in current.items():
+    assert digest(name) == expected, name
+assert shutil.disk_usage(".").free >= 10 * 2**30 + 10 * 2**20
+sys.path.insert(0, str(Path("tests").resolve()))
+case = "test_audit_clipping.CliTests.test_real_synthetic_replay_with_current_test_inventory"
+suite = unittest.defaultTestLoader.loadTestsFromName(case)
+result = unittest.TextTestRunner(verbosity=2).run(suite)
+if result.testsRun != 1 or result.skipped or not result.wasSuccessful():
+    raise SystemExit(1)
+PY
+```
+
+Require one passing test, no skips and exit 0. Stop on any mismatch. Do not refresh expected fingerprints to make a run pass. The standalone historical CLI checks the original tests and therefore rejects R1. Use [V2](#v2-revised-feature-tests) for all 120 feature tests and [V4](#v4-independent-numerical-verification) for the exact rational comparisons and the two aggregate digests. The original V1 and V6 instructions below describe the pre-publication workspace only.
+
+### R1 independent verification commands
+
+Use the repository root and verified local environment. Run each block separately before staging. Stop at any failure. These commands assume the reviewed working tree and baseline. The detailed mutation results and digests apply to the recorded environment. Review the substitutions in the R1 archive before running V3. The [lead's results](#r1-independent-evidence-review) are recorded above.
+
+#### V1 baseline and fingerprints
+
+```bash
+.venv/bin/python -I -B - <<'PY'
+import hashlib, json, shutil, subprocess, sys
+from pathlib import Path
+def sha(p):
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+head = subprocess.check_output(["git","--no-optional-locks","rev-parse","HEAD","origin/main"], text=True)
+assert head.splitlines() == ["5e53bde46c833df228825816ac4a1e341f7b2561"] * 2
+assert Path(sys.prefix).resolve() == Path(".venv").resolve()
+assert sys.version_info[:3] == (3,11,15)
+assert shutil.disk_usage(".").free >= 10 * 2**30 + 10 * 2**20
+p = Path("docs/tasks/CL-008A-R1-test-hardening.json")
+assert sha(p) == "51cb061f4b9013d357622b40262d9fdc3501f67e571ef369b3201bd697730526"
+r = json.loads(p.read_bytes())
+prior = Path("docs/tasks/CL-008-quantization.json")
+assert sha(prior) == r["phase_a_archive_sha256"]
+assert json.loads(prior.read_bytes())["implementation_sha256"] == {
+    **r["unchanged_implementation_sha256"], **r["original_test_sha256"]}
+for name, digest in {**r["unchanged_implementation_sha256"], **r["revised_test_sha256"]}.items():
+    assert sha(name) == digest, name
+print("PASS baseline, two archives, four unchanged files and three R1 tests")
+PY
+```
+
+#### V2 revised feature tests
+
+```bash
+GIT_OPTIONAL_LOCKS=0 PYTHONPATH=tests .venv/bin/python -B -m unittest -v test_quantization test_clipping_audit test_audit_clipping test_resampling test_acquisition test_leads test_config test_waveforms
+```
+
+Expect 120 tests and OK.
+
+#### V3 isolated mutations
+
+This checks the pinned mutation inventory, test imports, process status and the failure and error method sets for each case. It intentionally runs only in temporary copies and prints a detector for each fault. Compare any discrepancy with the recorded cause before attributing it to a defect.
+
+```bash
+.venv/bin/python -I -B - <<'PY'
+import hashlib, json, os, shutil, subprocess, sys, tempfile
+from pathlib import Path
+
+raw = Path("docs/tasks/CL-008A-R1-test-hardening.json").read_bytes()
+assert hashlib.sha256(raw).hexdigest() == "51cb061f4b9013d357622b40262d9fdc3501f67e571ef369b3201bd697730526"
+evidence = json.loads(raw)
+cases = evidence["mutations"]
+assert len({m["id"] for m in cases}) == len(cases) == 38
+modules = evidence["inventory"]["feature_modules"]
+paths = [*Path("src/cardiolens").glob("*.py"),
+         *(Path("tests", name + ".py") for name in modules),
+         Path("scripts/audit_clipping.py"), Path("configs/mvp.json"),
+         Path("configs/quantizer.json"), Path("docs/tasks/CL-008-quantization.json")]
+baseline = {p: p.read_bytes() for p in paths}
+for name, digest in {**evidence["unchanged_implementation_sha256"],
+                     **evidence["revised_test_sha256"]}.items():
+    assert hashlib.sha256(baseline[Path(name)]).hexdigest() == digest
+driver = """
+import io, json, sys, unittest
+from pathlib import Path
+sys.path.insert(0, str(Path.cwd() / 'tests'))
+names = sys.argv[1:]
+suite = unittest.defaultTestLoader.loadTestsFromNames(names)
+r = unittest.TextTestRunner(stream=io.StringIO()).run(suite)
+assert r.testsRun == 120 and not (r.skipped or r.expectedFailures or r.unexpectedSuccesses)
+for name in ['cardiolens.quantization', 'cardiolens.clipping_audit', 'audit_clipping', *names]:
+    assert Path(sys.modules[name].__file__).resolve().is_relative_to(Path.cwd())
+def group(items):
+    return sorted({getattr(t, 'test_case', t)._testMethodName for t, _ in items})
+print(json.dumps([group(r.failures), group(r.errors)]))
+sys.exit(0 if r.wasSuccessful() else 1)
+"""
+for m in [None, *cases]:
+    assert shutil.disk_usage(".").free >= 10 * 2**30 + 10 * 2**20
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp).resolve()
+        assert not root.is_relative_to(Path.cwd())
+        for p, body in baseline.items():
+            (root / p).parent.mkdir(parents=True, exist_ok=True)
+            (root / p).write_bytes(body)
+        if m:
+            p = Path(m["file"])
+            old = m["from"].encode()
+            assert baseline[p].count(old) == 1
+            (root / p).write_bytes(baseline[p].replace(old, m["to"].encode()))
+            assert [f for f in paths if (root / f).read_bytes() != baseline[f]] == [p]
+        run = subprocess.run([sys.executable, "-I", "-B", "-c", driver, *modules],
+                             cwd=root, text=True, capture_output=True, timeout=150,
+                             env=dict(os.environ, TMPDIR=str(root), OPENBLAS_NUM_THREADS="1",
+                                      OMP_NUM_THREADS="1"))
+        assert run.stdout and not run.stderr, run.stderr
+        failures, errors = json.loads(run.stdout)
+        if m is None:
+            assert run.returncode == 0 and not failures and not errors
+            print("Control passed 120/120", flush=True)
+            continue
+        assert run.returncode == m["exit_code"] == 1, m["id"]
+        assert failures == m["failures"] and errors == m["errors"], (m["id"], failures, errors)
+        assert m["detector"] in (errors if m["detector_kind"] == "error" else failures)
+        print(m["id"], "detected", m["detector"], flush=True)
+assert all(p.read_bytes() == b for p, b in baseline.items())
+print("PASS 38/38 targeted, including 13/13 previous survivors")
+PY
+```
+
+#### V4 independent numerical verification
+
+Expect 629,019 exact comparisons and both historical aggregate digests. The synthetic workloads cover 3,672,000 and 39,168,000 evaluations.
+
+```bash
+.venv/bin/python -I -B - <<'PY'
+import sys, json
+from pathlib import Path
+from fractions import Fraction
+import numpy as np
+sys.path.insert(0,'scripts')
+import audit_clipping as cli
+from cardiolens.acquisition import AcquisitionConfig
+from cardiolens.quantization import QuantizerSpec, quantize_waveform
+from cardiolens.resampling import ResampledWaveform
+archive=json.loads(Path('docs/tasks/CL-008-quantization.json').read_bytes())
+checked=0
+for name,R in [('narrow',5),('baseline',10),('wide',20)]:
+    for b in (8,12,16):
+        L=1<<b
+        edges=np.linspace(-R,R,L+1)
+        values=np.stack([np.nextafter(edges,-np.inf),edges,np.nextafter(edges,np.inf)]).ravel()
+        spec=QuantizerSpec(name,b)
+        cfg=AcquisitionConfig(('II',),500,b)
+        for i in range(0,len(values),5000):
+            x=values[i:i+5000]
+            wave=ResampledWaveform(np.pad(x,(0,5000-len(x)))[:,None],('II',),500)
+            out=quantize_waveform(wave,cfg,spec,purpose='comparison')
+            for v,k,y in zip(x,out.codes[:,0],out.signal_mv[:,0]):
+                ref=min(L-1,max(0,(Fraction(float(v))+R)*L//(2*R)))
+                assert int(k)==ref and y==float(Fraction((2*ref+1-L)*R,L))
+            checked+=len(x)
+assert checked==629019
+print('PASS exact rational cases',checked)
+for mode,n in [('synthetic',3),('throughput',32)]:
+    r=cli.execute(mode)
+    assert (r['records'],r['populations'],r['comparisons'],r['scalar_evaluations'])==(n,27,81,n*1224000)
+    assert r['aggregate_sha256']==archive[mode]['aggregate_sha256']
+    print('PASS',mode,r['scalar_evaluations'],r['aggregate_sha256'])
+
+PY
+```
+
+#### V5 complete regression
+
+```bash
+GIT_OPTIONAL_LOCKS=0 .venv/bin/python -B -m unittest discover -s tests -v
+```
+
+Expect 230 tests and OK. This is a software regression run. Integrated M2 verification remains pending.
+
+#### V6 preservation and Git safeguards
+
+Only file digests are used for the local predecessor inventory. No waveform or label analysis occurs.
+
+```bash
+.venv/bin/python -I -B - <<'PY'
+import hashlib, json, shutil, subprocess
+from pathlib import Path
+def git(*args):
+    return subprocess.check_output(["git", "--no-optional-locks", *args], text=True).splitlines()
+def sha(path):
+    with Path(path).open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+p = "docs/tasks/CL-008A-R1-test-hardening.json"
+assert sha(p) == "51cb061f4b9013d357622b40262d9fdc3501f67e571ef369b3201bd697730526"
+r = json.loads(Path(p).read_bytes())
+old = "docs/tasks/CL-008-quantization.json"
+assert sha(old) == r["phase_a_archive_sha256"]
+docs = {"README.md", "docs/decisions.md", "docs/project_log.md", "docs/roadmap.md",
+        "docs/research_record.md"}
+files = {**r["unchanged_implementation_sha256"], **r["revised_test_sha256"]}
+assert all(sha(n) == h for n,h in files.items())
+assert set(git("diff","--name-only")) == docs
+assert set(git("ls-files","--others","--exclude-standard")) == set(files) | {old,p}
+assert not git("diff","--cached","--name-only") and not git("diff","--check")
+assert not git("diff","--cached","--check") and not git("ls-files","-ci","--exclude-standard")
+assert git("ls-files","--","artifacts","data","results") == [
+    "artifacts/README.md","data/README.md","results/README.md"]
+protected = {n:sha(n) for n in git("ls-files") if n not in docs}
+proc = Path("data/processed/ptb-xl/1.0.3")
+for f in [*Path("data/manifests").glob("*.json"),*proc.rglob("*.csv"),*proc.rglob("*.sha256")]:
+    protected[str(f)] = sha(f)
+digest = hashlib.sha256(json.dumps(protected, sort_keys=True).encode()).hexdigest()
+assert len(protected) == 57 and digest == r["protected_inventory_sha256"]
+scope = docs | set(files) | {old,p}
+size = sum(Path(n).stat().st_blocks*512 for n in scope)
+assert len(scope) == 14 and size <= 10*2**20 and shutil.disk_usage(".").free >= 10*2**30
+print("PASS 57 protected, 14 public, allocated bytes", size)
+print("Public SHA-256",hashlib.sha256("".join(sha(n)+"  "+n+"\n" for n in sorted(scope)).encode()).hexdigest())
+PY
+```
+
+```bash
+git --no-optional-locks status --short --branch
+git --no-optional-locks diff --cached --name-only
+git --no-optional-locks check-ignore -v -- .venv/bin/python data/manifests/ data/processed/ data/raw/
+```
+
+Expect the original baseline, five modified and nine new public files, no staged files and all listed local paths ignored. No publication or training audit is authorized by these checks. Active project-lead time remains unreported.

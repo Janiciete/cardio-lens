@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "purpose": "candidate_comparison",
+  "method": "uniform_midrise",
+  "internal_threshold": "higher_code",
+  "clip": "strictly_outside_closed_range",
+  "baseline": {
+    "source": "mvp.json",
+    "field": "acquisition.input_range_mv",
+    "status": "provisional",
+    "sha256": "afe589569ecfd3841b250d23aa12114c13a7cbac0911cafceacb5f658d127909"
+  },
+  "comparison_limits_mv": {
+    "narrow": 5.0,
+    "wide": 20.0
+  },
+  "final_range_approval": null
+}

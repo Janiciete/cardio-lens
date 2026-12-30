@@ -55,11 +55,27 @@ print(sampled.signal_mv.shape, sampled.sampling_hz)
 PY
 ```
 
-Selection copies I, II and V2 at **500 Hz** into a read-only `(5000, 3)` array. [CL-007](src/cardiolens/resampling.py) returns a separate read-only `(2500, 3)` array at **250 Hz**. Both contain ten seconds of float64 mV. The 12-bit setting remains a design parameter. Quantization and waveform fidelity analysis remain planned.
+Selection copies I, II and V2 at **500 Hz** into a read-only `(5000, 3)` array. [CL-007](src/cardiolens/resampling.py) returns a separate read-only `(2500, 3)` array at **250 Hz**. Both contain ten seconds of float64 mV. Resampling alone leaves the ADC depth unapplied.
 
 Always start from the original 500 Hz selection. The 100 and 250 Hz paths apply [centered anti-alias filters](docs/research_record.md#cl-007-resampling). At 500 Hz the result is a byte-identical copy. Preserve the original [CL-005 waveform](src/cardiolens/waveforms.py) separately from the planned simulated reference `L12-F500-B16`.
 
 These experiments use previously digitized ECG recordings to approximate acquisition-related effects rather than simulate or validate an entire physical ECG device.
+
+### Synthetic ADC comparison
+
+[CL-008A](src/cardiolens/quantization.py) maps resampled mV to unsigned codes and immutable float64 midpoint voltages. The [candidate policy](configs/quantizer.json) compares ±5, ±10 and ±20 mV. The MVP's ±10 mV is provisional. The three ranges produce 27 clipping populations and 81 preliminary comparisons. The eventual benchmark retains 27 configurations with one common range.
+
+Run these synthetic checks from the repository root. They use invented inputs and print aggregate JSON. The last command measures local throughput.
+
+```bash
+.venv/bin/python -B scripts/audit_clipping.py --preflight
+.venv/bin/python -B scripts/audit_clipping.py --synthetic
+.venv/bin/python -B scripts/audit_clipping.py --throughput
+```
+
+**Replay with the revised tests.** Follow the [R1 replay procedure](docs/project_log.md#r1-replay-on-a-checkout) to authenticate the [Phase A archive](docs/tasks/CL-008-quantization.json), the [R1 inventory](docs/tasks/CL-008A-R1-test-hardening.json) and the current files before replaying the three-record result. The standalone `--verify-only` mode requires the original seven file hashes. R1 changed three test files, so that historical command will reject this checkout. Keep both archives intact. For the independent mathematical checks and both workload digests, use [V4](docs/project_log.md#v4-independent-numerical-verification).
+
+There is no dataset input or benchmark mode in this CLI. [Training-only range review](docs/research_record.md#cl-008-clipping-review-rubric) requires separate approval. Artificial overrange pulses stress the implementation and cannot establish an appropriate ECG range.
 
 ### Machine Learning
 
@@ -265,6 +281,13 @@ CardioLens maintains a structured record of research methodology, engineering de
 - [x] CL-007 implementation and synthetic checks
 - [x] CL-007 independent verification and evidence review
 - [x] CL-007 formal feature acceptance
+- [x] CL-008A implementation and initial synthetic checks
+- [x] CL-008A independent verification and evidence review
+- [x] CL-008A-R1 independent verification and evidence review
+- [x] CL-008A-R1 formal acceptance and approval of the combined synthetic checkpoint
+- [ ] CL-008A/R1 publication confirmed
+- [ ] CL-008B training-only audit and independent replay, subject to authorization
+- [ ] Approval of one common ADC range and formal CL-008 acceptance
 - [ ] ECG acquisition simulation
 - [ ] Machine learning pipeline
 - [ ] Experimental benchmarking
@@ -277,7 +300,7 @@ CardioLens maintains a structured record of research methodology, engineering de
 
 The [aggregate evidence](docs/tasks/M1-data-verification.json) links the verified inputs, labels and waveform checks. The [research record](docs/research_record.md#m1-data-review) explains what these checks establish. Acquisition simulations and model evaluation have yet to begin. Experimental reproducibility and clinical validity remain untested.
 
-**M2 Acquisition is open.** The lead [accepted and published CL-006](docs/project_log.md#cl-006-publication) and [formally accepted CL-007](docs/project_log.md#cl-007-formal-acceptance) on 2026-12-28. All 24 CL-007 criteria passed. Both executions passed all 74 targeted tests. Integrated real-data verification remains pending for M2.
+**M2 Acquisition is open.** The lead published [CL-006](docs/project_log.md#cl-006-publication) and [CL-007](docs/project_log.md#cl-007-publication). After [Phase A](docs/project_log.md#cl-008a-evidence-review), both [R1 executions](docs/project_log.md#r1-independent-evidence-review) passed 120 targeted tests and 230 regression tests and detected all 38 selected mutations. On 2026-12-29 the lead [accepted R1 and approved the combined CL-008A/R1 checkpoint for publication](docs/project_log.md#cl-008a-r1-formal-acceptance). The training-only audit, common range decision and integrated M2 verification remain pending.
 
 ## Limitations
 

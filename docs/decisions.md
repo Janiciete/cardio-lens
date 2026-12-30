@@ -12,7 +12,7 @@ This is the canonical record of decisions, not a transcript of conversations. ID
 | D-004 | Folds 1–8 training, 9 validation, 10 test; verify patient separation | Avoid leakage and select designs without tuning to held-out data | [Zero pairwise patient-ID overlaps](research_record.md#cl-005-structural-results) in both cohorts. [M1 accepted](#m1-data-acceptance). |
 | D-005 | 1/3/12 lead sets (II; I, II, V2; conventional 12), 100/250/500 Hz, 8/12/16 bits | Factorial grid enables controlled comparisons; not electrode count or physical circuit validation | Planned protocol approved; 27 configurations; verify in M2 |
 | D-006 | Fixed input-referred ADC range, training-only clipping check; initial ±10 mV | Fair bit-depth comparisons, preserves physical amplitude; reject record-by-record scaling before quantization | Fixed-range approach approved; numeric range provisional; audit before benchmark |
-| D-007 | Anti-alias before resampling; proposed polyphase resampling and uniform midrise quantizer | Avoid aliasing; explicit quantization error and clip handling | [CL-007 resampling details approved](#cl-007-anti-aliased-resampling). Quantizer details remain open. |
+| D-007 | Anti-alias before resampling and use uniform midrise quantization | Avoid aliasing and make reconstruction and saturation explicit | [CL-007 resampling](#cl-007-anti-aliased-resampling) and [CL-008A candidate comparison](#cl-008a-quantization) approved. Final range open. |
 | D-008 | Preserve unmodified source and use simulated 12-lead/500 Hz/16-bit reference separately | Requantizing source is not identical to original digitization; separates simulation effects | Planned protocol; validate implementation |
 | D-009 | Feature-based multi-label RF required; prevalence baseline; CNN 1D optional | Practical, interpretable baseline; richer learned features if time/resources permit | Approved; exact features/hyperparameters and CNN subset open |
 | D-010 | Unweighted and balanced per-label RF baselines; defer SMOTE/ADASYN and synthetic training data | Class imbalance requires comparison, while synthetic examples in multi-label ECG may distort labels/morphology | Explicitly approved after Lesson 1.5; actual performance pending |
@@ -102,12 +102,37 @@ The project lead approved D-053 through D-060 on 2026-12-28 under protocol v1.2.
 | D-059 | Reject malformed inputs, numerical failures and unexpected shapes. | Implicit repairs or skips could change the experimental inputs. |
 | D-060 | Compare synthetic outputs with direct convolution, analytic tones and an invented WFDB fixture. | A second polyphase call could reproduce the same errors. Defer integrated real-data checks to M2. |
 
+### CL-008A quantization
+
+On 2026-12-29 the project lead approved the following decisions in D1–D14 order. D5 uses option B. The other decisions use option A. Approval covers synthetic comparison under protocol v1.2. The [range review](research_record.md#cl-008-clipping-review-rubric) and [technical evidence](tasks/CL-008-quantization.json) do not authorize training access or select a range.
+
+| ID | Decision | Rationale and alternative |
+|---|---|---|
+| D-061 | Uniform midrise with 2^B equal bins and midpoint reconstruction. | Uses every code. Unlike midtread, exact zero reconstructs one positive half-step above zero. |
+| D-062 | Internal ties enter the higher bin. Include the upper endpoint in the last bin. | Explicit half-open bins avoid implicit rounding and inconsistent tie handling. |
+| D-063 | Count only inputs strictly outside the closed interval as clipped. Count exact endpoints separately. | An extreme code can also represent a valid outer-bin value. |
+| D-064 | Version and pin the [candidate policy](../configs/quantizer.json), referencing the existing baseline. Reject benchmark use of v1. | Editing the MVP in place would invalidate historical checks. Any final approval requires a reviewed successor version. |
+| D-065 | Compare ±5, ±10 and ±20 mV, with ±10 mV provisional. Choose one common range later. | A predetermined sensitivity comparison tests the resolution and clipping trade-off. The benchmark stays at 27 designs. |
+| D-066 | Review every nonzero aggregate clipping result. Require explicit range approval even if none clip. | No automatic threshold, gain adjustment or exclusion. |
+| D-067 | Count scalar samples, affected recordings, lead concentrations, extrema and worst within-record fraction. | A pooled percentage alone can hide concentration. |
+| D-068 | Measure clipping on all nine resampled grids per candidate, once across bit depths. | Filtered peaks can differ from source peaks. Repeating the same clipping count three times inflates denominators. |
+| D-069 | Use float64 pooled bias, MAE, RMSE and maximum absolute error. Separate granular, overrange, total and in-range errors. | Equal weighting of record RMSEs loses sample weights and the order of operations. Empty in-range metrics are null. |
+| D-070 | Store 8-bit codes in uint8 and 12/16-bit codes in uint16. | Preserve logical depth separately from memory width. Packing is outside scope. |
+| D-071 | Binary-search ordered internal thresholds on the right. Cache only nine threshold arrays. | Adding an offset before flooring can erase small differences around zero. |
+| D-072 | Copy codes and reconstructed values into immutable storage. Reject invalid inputs. | Shared mutable views and silent fixes threaten provenance. Valid overrange samples remain in the comparison. |
+| D-073 | Stream locally, one source per record. Reuse selection and resampling. | Avoid persistent waveform caches, external data transfer and unnecessary resampling. |
+| D-074 | Use an independent integer-ratio and rational oracle, then a separately authorized training-only audit and verification. | Comparing production output only with itself would miss shared numerical errors. |
+
+**2026-12-29 evidence review.** [Both Phase A executions](project_log.md#cl-008a-evidence-review) support the synthetic implementation of D-061 through D-074. The training audit, common range decision and benchmark authorization remain separate. No scientific policy changed.
+
+**2026-12-29 checkpoint decision.** The lead [formally accepted R1](project_log.md#cl-008a-r1-formal-acceptance) and approved publishing the synthetic implementation and hardened tests together. This preserves a reviewable baseline before real-data integration. Both evidence archives retain their original fingerprints. The lead approved B1–B5 option A for subsequent software work only, conditional on publication confirmation. These choices cover a separate CLI, complete replay with independent calculations, atomic reports with full restart, a separate audit archive and local sequential execution. No training access or voltage range was approved.
+
 ## How to add a decision
 Record date/phase, ID, question, alternatives and trade-offs, chosen approach, approval by project lead, verification plan, actual evidence/status and any superseded decision. Minor code refactors without a meaningful trade-off need not get separate decision IDs; material assumptions, exclusions, metric changes, experimental outcomes and deviations do.
 
 ## Open research choices
 - Clinical annotation uncertainty remains a limitation. Any adjudication or change to D-032 through D-037 requires separate approval.
-- Quantizer implementation/boundary rules and final training-validated range.
+- Final common input range following separately authorized training-only clipping review.
 - Feature set, model parameters, class threshold policy, undefined metrics, validation selection and pilot resource budget.
 - Finalists, uncertainty strategy, optional CNN/noise experiment scope and deployment artifact policy.
 - Software license (D-024).
