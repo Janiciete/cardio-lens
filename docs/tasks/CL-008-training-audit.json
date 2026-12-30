@@ -1,0 +1,3977 @@
+{
+  "schema": "CL-008-training-audit-v1",
+  "phase": "Completed training audit and range decision only",
+  "protocol": "1.2",
+  "dataset": "PTB-XL 1.0.3",
+  "training_folds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "inputs": "17,084 eligible training recordings, including all clipped samples and ten seconds per lead. No label stratification or held-out waveform analysis.",
+  "production": {
+    "run_id": "2b4195fc7c024a98b970930c8ad724f1",
+    "status": "generated",
+    "mode": "audit",
+    "independent_replay": false,
+    "started_utc": "2026-12-30T09:01:03.313915+00:00",
+    "finished_utc": "2026-12-30T09:20:52.615689+00:00",
+    "elapsed_seconds": 1189.3628420000314,
+    "peak_rss_bytes": 224706560,
+    "free_start_bytes": 28896968704,
+    "free_before_write_bytes": 28894232576,
+    "report_sha256": "23b05da8898c31f6d00f0717409f9ebb8c400f20e1a0b3a9dcaabd1ae2c9d9a4",
+    "logical_bytes": 73948
+  },
+  "replay": {
+    "run_id": "2e783a15cb054dd3bcb88c502c882ebe",
+    "status": "verified",
+    "mode": "verify-only",
+    "independent_replay": true,
+    "started_utc": "2026-12-30T20:10:44.308067+00:00",
+    "finished_utc": "2026-12-30T20:46:52.703362+00:00",
+    "elapsed_seconds": 2168.532119333977,
+    "peak_rss_bytes": 223395840,
+    "free_start_bytes": 28779474944,
+    "free_before_write_bytes": 28783058944,
+    "report_sha256": "4235d35c7ac759a323edf81f8106ee885925150600f7095c2bf968af494ad2ea",
+    "logical_bytes": 74083,
+    "audit_run_id": "2b4195fc7c024a98b970930c8ad724f1",
+    "audit_sha256": "23b05da8898c31f6d00f0717409f9ebb8c400f20e1a0b3a9dcaabd1ae2c9d9a4"
+  },
+  "provenance_sha256": "bc402f88d65d2417914e726eaf7d00a86ac46dd3f22cf5542f20b2a15dd6e6e6",
+  "aggregate_sha256": "8298258ce05209bee9bbfafd59d63e1fdc2d2fc715438fa25df87e361d34ab85",
+  "canonical_encoding": "UTF-8 sorted JSON keys, compact separators, finite numbers, one trailing LF. Hash the aggregate object alone. Full provenance retained locally.",
+  "experiment": {
+    "software": {
+      "architecture": "arm64",
+      "base_git_head": "19d6e97472bef81651ff4dcbadc8e603c4c86ab3",
+      "code_sha256": {
+        "scripts/audit_training_clipping.py": "c16faf050fc36be3ccdf7f771cfeebf90f6cce630971965a9b5675a18ab4364f",
+        "src/cardiolens/clipping_verification.py": "9717f3fa443271ccc2f7b180ab0cdc601c033deeca2c3b22ba24271fb5b7889d",
+        "src/cardiolens/training_audit.py": "c389ef0329245a0a1e6c323f554f8004b6479c86cf8813a422cd7ad230c26d78"
+      },
+      "numpy": "2.4.6",
+      "os": "Darwin",
+      "python": "3.11.15",
+      "scipy": "1.17.1",
+      "wfdb": "4.3.1",
+      "working_tree": "clean"
+    },
+    "predecessor_sha256": {
+      "configs/mvp.json": "afe589569ecfd3841b250d23aa12114c13a7cbac0911cafceacb5f658d127909",
+      "configs/quantizer.json": "e0a88a9581995130a9d2302f3db04815effc4c438b17b598ef732c8fd195bf6e",
+      "docs/research_protocol.md": "6aa6b11adc265cc71938ff69fa9112a7766253549a2b20cf0db3f153ff2c2eb4",
+      "docs/tasks/CL-003-ptb-xl-provenance.json": "46193efd3f4d95a8be74f87746331a4d88c4deb1b42627659ad74eb0da9646f4",
+      "docs/tasks/CL-004-label-audit.json": "5fd9d97d57d38356bdb11029e2201d486ec763bda9b412a19c627321f5d85519",
+      "docs/tasks/CL-005-dataset-verification.json": "4c27947be69051870ae55bb6353b4f750716399ae294c69661f6d488d78c0ede",
+      "docs/tasks/CL-006-acquisition-design.json": "7d3d786a455843eafe2175cf5fa11bd66f96ac021f2e5dbb02dd1253f937bd9c",
+      "docs/tasks/CL-007-resampling.json": "69118212b844907ea67d3075711f259dd2b00f617a1d7132d7d5e6ede92af88a",
+      "docs/tasks/CL-008-quantization.json": "8e22fa9bbdcd2e670b83d5662daf0dde2a0cd3dd28d72947cc60af5332dd81c6",
+      "docs/tasks/CL-008A-R1-test-hardening.json": "51cb061f4b9013d357622b40262d9fdc3501f67e571ef369b3201bd697730526",
+      "docs/tasks/M1-data-verification.json": "3bc93e8e48f808764492d170d99982b8be29909d544ac1b75d2bee9c3059d3c4",
+      "scripts/acquire_ptbxl.py": "e90ade12c1912f3c2905af0cca6a03c2af76081b2a196f8bd91eda24d8f83b2d",
+      "scripts/audit_clipping.py": "cdf5b34cf4c92de4de0d25e4df01a774b3616521da63ee4ef15b7b28d6acdc34",
+      "scripts/audit_labels.py": "7fcffbb8227f7271ec91daa6a0fe937afe13c5d31836152b351eb2ada5d0b08c",
+      "scripts/verify_dataset.py": "8d25e4ceeff1c43ca25bc697e4dcf865ecb8cc1951eee5c378fd91d39fe621d2",
+      "src/cardiolens/acquisition.py": "87abdd0d2a8663b7233ab87ab076ecd107301604633f320b200822408b7b9a11",
+      "src/cardiolens/clipping_audit.py": "687d8d448a567d896d6a4b400e2ec8a94edb5259ff53045f118736d3c42a57a9",
+      "src/cardiolens/dataset.py": "9fa7c7a27ead80bd13e7463944915d63feeb1c3292cb65be89c8f6076a0130fe",
+      "src/cardiolens/label_audit.py": "96dc118b201a6b31961781f6014b98963cac3235376c580d86f9814bc8a44fdb",
+      "src/cardiolens/labels.py": "4479d5712b129236e77b1d6ca338a09d67cdabf787e12d0da7d801f2d3b92fe7",
+      "src/cardiolens/leads.py": "b1fbb2075e8a9a0098bf0cc23dd08521a76c47f0819bbec8b1eab3c7b12e8ecd",
+      "src/cardiolens/quantization.py": "8261fd5d9d80ff78cc818a29380dd302828e589c8fa5a7b2ba2f978ad11d3c14",
+      "src/cardiolens/resampling.py": "082d496d88e53dc5a93de75f1094c35312dead579890b3f6b91df06d8b90dc64",
+      "src/cardiolens/waveforms.py": "c219fdf3c64d14115002519f19a902fc4b26524b40e061b9613f4d155ea0ba19",
+      "tests/test_acquisition.py": "5f20ea2ea8ab0c5b0578f196c4405c20d1cb855c9f38b24a09facab1eb7e06c0",
+      "tests/test_audit_clipping.py": "102a1d151df9eb87117e82ba7ec4bce7b9d290ba72f28cf2f1c8f273106b3d30",
+      "tests/test_clipping_audit.py": "0aaaa77d52d98a4fc3d3b024dd2f055d27cc359ea2c2814dce410818335a5e39",
+      "tests/test_leads.py": "261a7195a47e070916bdf6fa8778c3ccf80038d99ded4a4a66cb3c3457e39ca6",
+      "tests/test_quantization.py": "a6dc0aa09a41608dbf3c8c0e1dc0eed3262d55e6758b1a4fcf898087fef04131",
+      "tests/test_resampling.py": "21979afbbb79b39f2da8e553775c0b13afbe401856e175bc778af8349a3b1d62"
+    },
+    "synthetic_archive_sha256": "31eabcd430f59359561e0e4953690a4519789da51f075a77ae862f6481bad17a",
+    "training_roster_sha256": "9bb43c1b19a0106737f0b0453be32721fd2ee1933910eded0f93225ce359bbcf",
+    "input_count": 15,
+    "input_inventory_sha256": "7e20cbb2b0cbb11502584d2596f1415b17959687a587fd98708a88bbea0de51a",
+    "index_sha256": "3e4842fad72ea6e9b6f6b6235195c14eccf82cd19ebac582990f3ade392a6e4a"
+  },
+  "checks": {
+    "canonical_aggregate_equal": true,
+    "canonical_provenance_equal": true,
+    "oracle": "Separate signed-bin midpoint and pooled statistics. Exact structure and counts. Verified status records agreement. No separate oracle residuals saved.",
+    "rtol": 1e-12,
+    "atol": 1e-12,
+    "shared": [
+      "WFDB decoding and calibration",
+      "lead selection",
+      "resampling",
+      "NumPy"
+    ]
+  },
+  "resources": {
+    "report_allocation_bytes": 155648,
+    "experiment_checkpoint_plus_reports_bytes": 454656,
+    "minimum_reserve_gib": 10,
+    "feature_budget_mib": 10,
+    "rss_target_mib": 512
+  },
+  "comparison": {
+    "limits_mv": [
+      5,
+      10,
+      20
+    ],
+    "bits": [
+      8,
+      12,
+      16
+    ],
+    "sampling_hz": [
+      100,
+      250,
+      500
+    ],
+    "clipping": "Strictly below or above the closed range. Exact endpoints are in range. Counts are shared across bit depths.",
+    "errors": "For input x, bounded value c and midpoint q, granular = q-c, overrange = c-x, total = q-x. Full pooled denominators except in_range, which includes endpoints. Voltages in mV.",
+    "interpretation": "Repeated grids and ranges share recordings. Compare matched populations. Do not pool as independent samples."
+  },
+  "decision": {
+    "id": "D-075",
+    "approved_on": "2026-12-30",
+    "authority": "project lead",
+    "input_range_mv": [
+      -10.0,
+      10.0
+    ],
+    "span_mv": 20,
+    "policy_version": 2,
+    "policy_sha256": "ac0eacb45ef1356434976297dfe83b8d39186757cf6cf8b65b0504ae72fa36a7",
+    "benchmark_designs": 27,
+    "rationale": "Balance lower-depth precision against saturation. At 12 leads and 500 Hz, widening from ±5 to ±10 mV reduced clipping by approximately 85.6% and affected recordings from 238 to 34. Lowest 8-bit total RMSE on five grids. Half the step of ±20 mV.",
+    "limitations": [
+      "Clipping remains on eight of nine grids. Worst recording fraction 0.095 at three leads and 500 Hz.",
+      "±20 mV had lower total RMSE on all six multilead grids at 12 and 16 bits. No automatic optimum or severity cutoff.",
+      "Extreme amplitudes and changes after filtering have unresolved causes. Retrospective simulations do not establish hardware suitability, clinical safety or diagnostic performance."
+    ]
+  },
+  "aggregate": {
+    "patients": 14823,
+    "populations": [
+      {
+        "affected": 2,
+        "affected_fraction": 0.00011706860220088972,
+        "at_high": 0,
+        "at_low": 0,
+        "candidate": "narrow",
+        "clipped": 32,
+        "clipped_fraction": 1.8730976352142355e-06,
+        "errors": {
+          "L01-F100-B08": {
+            "granular": {
+              "bias_mv": -2.9402827315267885e-05,
+              "mae_mv": 0.009766148220198237,
+              "max_abs_mv": 0.01953125,
+              "rmse_mv": 0.011277315488147593,
+              "samples": 17084000
+            },
+            "in_range": {
+              "bias_mv": -2.9434893395611403e-05,
+              "mae_mv": 0.009766129929174925,
+              "max_abs_mv": 0.019531246772546078,
+              "rmse_mv": 0.011277294369874305,
+              "samples": 17083968
+            },
+            "total": {
+              "bias_mv": -2.8307538184851273e-05,
+              "mae_mv": 0.009767367183220618,
+              "max_abs_mv": 4.406102280144847,
+              "rmse_mv": 0.01135691353215116,
+              "samples": 17084000
+            }
+          },
+          "L01-F100-B12": {
+            "granular": {
+              "bias_mv": -2.0922029280488095e-06,
+              "mae_mv": 0.000608906393907018,
+              "max_abs_mv": 0.001220703125,
+              "rmse_mv": 0.000703527102943439,
+              "samples": 17084000
+            },
+            "in_range": {
+              "bias_mv": -2.0942075348236347e-06,
+              "mae_mv": 0.0006089052479498612,
+              "max_abs_mv": 0.001220702840544638,
+              "rmse_mv": 0.0007035257781559339,
+              "samples": 17083968
+            },
+            "total": {
+              "bias_mv": -9.969137976321978e-07,
+              "mae_mv": 0.0006101253569294006,
+              "max_abs_mv": 4.387791733269847,
+              "rmse_mv": 0.001500650186752461,
+              "samples": 17084000
+            }
+          },
+          "L01-F100-B16": {
+            "granular": {
+              "bias_mv": -4.596228706589729e-09,
+              "mae_mv": 3.8141954617993154e-05,
+              "max_abs_mv": 7.62939453125e-05,
+              "rmse_mv": 4.404163198739566e-05,
+              "samples": 17084000
+            },
+            "in_range": {
+              "bias_mv": -4.721280307486465e-09,
+              "mae_mv": 3.814188315545575e-05,
+              "max_abs_mv": 7.62939360499787e-05,
+              "rmse_mv": 4.404154945524682e-05,
+              "samples": 17083968
+            },
+            "total": {
+              "bias_mv": 1.090692901710017e-06,
+              "mae_mv": 3.936091764037587e-05,
+              "max_abs_mv": 4.386647324090159,
+              "rmse_mv": 0.0013251982036009903,
+              "samples": 17084000
+            }
+          }
+        },
+        "high": 2,
+        "leads": {
+          "II": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 1.8730976352142355e-06,
+            "high": 2,
+            "low": 30,
+            "samples": 17084000
+          }
+        },
+        "limit_mv": 5.0,
+        "low": 30,
+        "max_above_mv": 0.7114050227053719,
+        "max_below_mv": 4.386571030144847,
+        "max_record_fraction": 0.029,
+        "overrange": {
+          "bias_mv": 1.0952891304166058e-06,
+          "mae_mv": 1.2189630223827261e-06,
+          "max_abs_mv": 4.386571030144847,
+          "rmse_mv": 0.0013243959432446338,
+          "samples": 17084000
+        },
+        "recordings": 17084,
+        "samples": 17084000,
+        "sampling_hz": 100
+      },
+      {
+        "affected": 0,
+        "affected_fraction": 0.0,
+        "at_high": 0,
+        "at_low": 0,
+        "candidate": "baseline",
+        "clipped": 0,
+        "clipped_fraction": 0.0,
+        "errors": {
+          "L01-F100-B08": {
+            "granular": {
+              "bias_mv": 5.94436105508075e-05,
+              "mae_mv": 0.01923891805553749,
+              "max_abs_mv": 0.03906249677254608,
+              "rmse_mv": 0.022298608045151394,
+              "samples": 17084000
+            },
+            "in_range": {
+              "bias_mv": 5.94436105508075e-05,
+              "mae_mv": 0.01923891805553749,
+              "max_abs_mv": 0.03906249677254608,
+              "rmse_mv": 0.022298608045151394,
+              "samples": 17084000
+            },
+            "total": {
+              "bias_mv": 5.94436105508075e-05,
+              "mae_mv": 0.01923891805553749,
+              "max_abs_mv": 0.03906249677254608,
+              "rmse_mv": 0.022298608045151394,
+              "samples": 17084000
+            }
+          },
+          "L01-F100-B12": {
+            "granular": {
+              "bias_mv": -3.9444775054875935e-05,
+              "mae_mv": 0.001231890714314361,
+              "max_abs_mv": 0.002441405921994544,
+              "rmse_mv": 0.0014185830724956162,
+              "samples": 17084000
+            },
+            "in_range": {
+              "bias_mv": -3.9444775054875935e-05,
+              "mae_mv": 0.001231890714314361,
+              "max_abs_mv": 0.002441405921994544,
+              "rmse_mv": 0.0014185830724956162,
+              "samples": 17084000
+            },
+            "total": {
+              "bias_mv": -3.9444775054875935e-05,
+              "mae_mv": 0.001231890714314361,
+              "max_abs_mv": 0.002441405921994544,
+              "rmse_mv": 0.0014185830724956162,
+              "samples": 17084000
+            }
+          },
+          "L01-F100-B16": {
+            "granular": {
+              "bias_mv": 4.660826513560367e-09,
+              "mae_mv": 7.629834571999501e-05,
+              "max_abs_mv": 0.0001525878813624787,
+              "rmse_mv": 8.809708159571419e-05,
+              "samples": 17084000
+            },
+            "in_range": {
+              "bias_mv": 4.660826513560367e-09,
+              "mae_mv": 7.629834571999501e-05,
+              "max_abs_mv": 0.0001525878813624787,
+              "rmse_mv": 8.809708159571419e-05,
+              "samples": 17084000
+            },
+            "total": {
+              "bias_mv": 4.660826513560367e-09,
+              "mae_mv": 7.629834571999501e-05,
+              "max_abs_mv": 0.0001525878813624787,
+              "rmse_mv": 8.809708159571419e-05,
+              "samples": 17084000
+            }
+          }
+        },
+        "high": 0,
+        "leads": {
+          "II": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 0.0,
+            "high": 0,
+            "low": 0,
+            "samples": 17084000
+          }
+        },
+        "limit_mv": 10.0,
+        "low": 0,
+        "max_above_mv": 0.0,
+        "max_below_mv": 0.0,
+        "max_record_fraction": 0.0,
+        "overrange": {
+          "bias_mv": 0.0,
+          "mae_mv": 0.0,
+          "max_abs_mv": 0.0,
+          "rmse_mv": 0.0,
+          "samples": 17084000
+        },
+        "recordings": 17084,
+        "samples": 17084000,
+        "sampling_hz": 100
+      },
+      {
+        "affected": 0,
+        "affected_fraction": 0.0,
+        "at_high": 0,
+        "at_low": 0,
+        "candidate": "wide",
+        "clipped": 0,
+        "clipped_fraction": 0.0,
+        "errors": {
+          "L01-F100-B08": {
+            "granular": {
+              "bias_mv": -0.004394038082846511,
+              "mae_mv": 0.03890128837355421,
+              "max_abs_mv": 0.07812499677254607,
+              "rmse_mv": 0.04483873513699056,
+              "samples": 17084000
+            },
+            "in_range": {
+              "bias_mv": -0.004394038082846511,
+              "mae_mv": 0.03890128837355421,
+              "max_abs_mv": 0.07812499677254607,
+              "rmse_mv": 0.04483873513699056,
+              "samples": 17084000
+            },
+            "total": {
+              "bias_mv": -0.004394038082846511,
+              "mae_mv": 0.03890128837355421,
+              "max_abs_mv": 0.07812499677254607,
+              "rmse_mv": 0.04483873513699056,
+              "samples": 17084000
+            }
+          },
+          "L01-F100-B12": {
+            "granular": {
+              "bias_mv": -3.9314158963064876e-05,
+              "mae_mv": 0.0024410801328152505,
+              "max_abs_mv": 0.004882812171994544,
+              "rmse_mv": 0.0028233402278230635,
+              "samples": 17084000
+            },
+            "in_range": {
+              "bias_mv": -3.9314158963064876e-05,
+              "mae_mv": 0.0024410801328152505,
+              "max_abs_mv": 0.004882812171994544,
+              "rmse_mv": 0.0028233402278230635,
+              "samples": 17084000
+            },
+            "total": {
+              "bias_mv": -3.9314158963064876e-05,
+              "mae_mv": 0.0024410801328152505,
+              "max_abs_mv": 0.004882812171994544,
+              "rmse_mv": 0.0028233402278230635,
+              "samples": 17084000
+            }
+          },
+          "L01-F100-B16": {
+            "granular": {
+              "bias_mv": -6.467978901959954e-09,
+              "mae_mv": 0.00015260620140864802,
+              "max_abs_mv": 0.0003051757627867274,
+              "rmse_mv": 0.00017620938726065083,
+              "samples": 17084000
+            },
+            "in_range": {
+              "bias_mv": -6.467978901959954e-09,
+              "mae_mv": 0.00015260620140864802,
+              "max_abs_mv": 0.0003051757627867274,
+              "rmse_mv": 0.00017620938726065083,
+              "samples": 17084000
+            },
+            "total": {
+              "bias_mv": -6.467978901959954e-09,
+              "mae_mv": 0.00015260620140864802,
+              "max_abs_mv": 0.0003051757627867274,
+              "rmse_mv": 0.00017620938726065083,
+              "samples": 17084000
+            }
+          }
+        },
+        "high": 0,
+        "leads": {
+          "II": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 0.0,
+            "high": 0,
+            "low": 0,
+            "samples": 17084000
+          }
+        },
+        "limit_mv": 20.0,
+        "low": 0,
+        "max_above_mv": 0.0,
+        "max_below_mv": 0.0,
+        "max_record_fraction": 0.0,
+        "overrange": {
+          "bias_mv": 0.0,
+          "mae_mv": 0.0,
+          "max_abs_mv": 0.0,
+          "rmse_mv": 0.0,
+          "samples": 17084000
+        },
+        "recordings": 17084,
+        "samples": 17084000,
+        "sampling_hz": 100
+      },
+      {
+        "affected": 2,
+        "affected_fraction": 0.00011706860220088972,
+        "at_high": 0,
+        "at_low": 0,
+        "candidate": "narrow",
+        "clipped": 78,
+        "clipped_fraction": 1.8262701943338797e-06,
+        "errors": {
+          "L01-F250-B08": {
+            "granular": {
+              "bias_mv": -9.917604596595659e-05,
+              "mae_mv": 0.00976149416090916,
+              "max_abs_mv": 0.01953125,
+              "rmse_mv": 0.01127507861150954,
+              "samples": 42710000
+            },
+            "in_range": {
+              "bias_mv": -9.920823809291915e-05,
+              "mae_mv": 0.009761476318662681,
+              "max_abs_mv": 0.01953125,
+              "rmse_mv": 0.011275058013024024,
+              "samples": 42709922
+            },
+            "total": {
+              "bias_mv": -9.79824153764089e-05,
+              "mae_mv": 0.009762800717861871,
+              "max_abs_mv": 8.129211760369403,
+              "rmse_mv": 0.011394791912707708,
+              "samples": 42710000
+            }
+          },
+          "L01-F250-B12": {
+            "granular": {
+              "bias_mv": -5.488638797699605e-06,
+              "mae_mv": 0.0006045019922216239,
+              "max_abs_mv": 0.001220703125,
+              "rmse_mv": 0.0006995497200398171,
+              "samples": 42710000
+            },
+            "in_range": {
+              "bias_mv": -5.490649509228795e-06,
+              "mae_mv": 0.0006045008668698062,
+              "max_abs_mv": 0.001220703125,
+              "rmse_mv": 0.0006995484137436761,
+              "samples": 42709922
+            },
+            "total": {
+              "bias_mv": -4.295008208151925e-06,
+              "mae_mv": 0.0006058085491743337,
+              "max_abs_mv": 8.110901213494403,
+              "rmse_mv": 0.001776346617172993,
+              "samples": 42710000
+            }
+          },
+          "L01-F250-B16": {
+            "granular": {
+              "bias_mv": -4.188429070676816e-09,
+              "mae_mv": 3.81505325987975e-05,
+              "max_abs_mv": 7.62939453125e-05,
+              "rmse_mv": 4.405254289985387e-05,
+              "samples": 42710000
+            },
+            "in_range": {
+              "bias_mv": -4.313479705734e-09,
+              "mae_mv": 3.815046293849253e-05,
+              "max_abs_mv": 7.62939453125e-05,
+              "rmse_mv": 4.40524624708688e-05,
+              "samples": 42709922
+            },
+            "total": {
+              "bias_mv": 1.1894421604770033e-06,
+              "mae_mv": 3.9457089551507315e-05,
+              "max_abs_mv": 8.109756804314715,
+              "rmse_mv": 0.0016324789886945478,
+              "samples": 42710000
+            }
+          }
+        },
+        "high": 4,
+        "leads": {
+          "II": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 1.8262701943338797e-06,
+            "high": 4,
+            "low": 74,
+            "samples": 42710000
+          }
+        },
+        "limit_mv": 5.0,
+        "low": 74,
+        "max_above_mv": 1.123798865560337,
+        "max_below_mv": 8.109680510369403,
+        "max_record_fraction": 0.028,
+        "overrange": {
+          "bias_mv": 1.1936305895476792e-06,
+          "mae_mv": 1.3065569527098128e-06,
+          "max_abs_mv": 8.109680510369403,
+          "rmse_mv": 0.0016318234148411492,
+          "samples": 42710000
+        },
+        "recordings": 17084,
+        "samples": 42710000,
+        "sampling_hz": 250
+      },
+      {
+        "affected": 1,
+        "affected_fraction": 5.853430110044486e-05,
+        "at_high": 0,
+        "at_low": 0,
+        "candidate": "baseline",
+        "clipped": 1,
+        "clipped_fraction": 2.3413720440177943e-08,
+        "errors": {
+          "L01-F250-B08": {
+            "granular": {
+              "bias_mv": 2.225562915624447e-05,
+              "mae_mv": 0.019259095914924803,
+              "max_abs_mv": 0.0390625,
+              "rmse_mv": 0.022315145173942036,
+              "samples": 42710000
+            },
+            "in_range": {
+              "bias_mv": 2.225471507885545e-05,
+              "mae_mv": 0.019259095451253427,
+              "max_abs_mv": 0.0390625,
+              "rmse_mv": 0.022315144634683315,
+              "samples": 42709999
+            },
+            "total": {
+              "bias_mv": 2.2328438346372533e-05,
+              "mae_mv": 0.01925916872411493,
+              "max_abs_mv": 3.1487430103694027,
+              "rmse_mv": 0.022320345106462944,
+              "samples": 42710000
+            }
+          },
+          "L01-F250-B12": {
+            "granular": {
+              "bias_mv": -0.00011036354759539463,
+              "mae_mv": 0.0012475809902220704,
+              "max_abs_mv": 0.00244140625,
+              "rmse_mv": 0.0014300713056965904,
+              "samples": 42710000
+            },
+            "in_range": {
+              "bias_mv": -0.0001103636073418207,
+              "mae_mv": 0.001247580962270179,
+              "max_abs_mv": 0.00244140625,
+              "rmse_mv": 0.001430071273644636,
+              "samples": 42709999
+            },
+            "total": {
+              "bias_mv": -0.0001102907384052666,
+              "mae_mv": 0.0012476537994121986,
+              "max_abs_mv": 3.1121219166194027,
+              "rmse_mv": 0.0015072732905871548,
+              "samples": 42710000
+            }
+          },
+          "L01-F250-B16": {
+            "granular": {
+              "bias_mv": 9.929541016307551e-09,
+              "mae_mv": 7.628777123764678e-05,
+              "max_abs_mv": 0.000152587890625,
+              "rmse_mv": 8.809337951510418e-05,
+              "samples": 42710000
+            },
+            "in_range": {
+              "bias_mv": 9.925968598497755e-09,
+              "mae_mv": 7.628776945117707e-05,
+              "max_abs_mv": 0.000152587890625,
+              "rmse_mv": 8.809337745227995e-05,
+              "samples": 42709999
+            },
+            "total": {
+              "bias_mv": 8.273873114436647e-08,
+              "mae_mv": 7.636058042777483e-05,
+              "max_abs_mv": 3.1098330982600277,
+              "rmse_mv": 0.0004839379946159193,
+              "samples": 42710000
+            }
+          }
+        },
+        "high": 0,
+        "leads": {
+          "II": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 2.3413720440177943e-08,
+            "high": 0,
+            "low": 1,
+            "samples": 42710000
+          }
+        },
+        "limit_mv": 10.0,
+        "low": 1,
+        "max_above_mv": 0.0,
+        "max_below_mv": 3.1096805103694027,
+        "max_record_fraction": 0.0004,
+        "overrange": {
+          "bias_mv": 7.280919012805906e-08,
+          "mae_mv": 7.280919012805906e-08,
+          "max_abs_mv": 3.1096805103694027,
+          "rmse_mv": 0.00047582908645542636,
+          "samples": 42710000
+        },
+        "recordings": 17084,
+        "samples": 42710000,
+        "sampling_hz": 250
+      },
+      {
+        "affected": 0,
+        "affected_fraction": 0.0,
+        "at_high": 0,
+        "at_low": 0,
+        "candidate": "wide",
+        "clipped": 0,
+        "clipped_fraction": 0.0,
+        "errors": {
+          "L01-F250-B08": {
+            "granular": {
+              "bias_mv": -0.004311973759616612,
+              "mae_mv": 0.03890133131792811,
+              "max_abs_mv": 0.078125,
+              "rmse_mv": 0.04484699861272523,
+              "samples": 42710000
+            },
+            "in_range": {
+              "bias_mv": -0.004311973759616612,
+              "mae_mv": 0.03890133131792811,
+              "max_abs_mv": 0.078125,
+              "rmse_mv": 0.04484699861272523,
+              "samples": 42710000
+            },
+            "total": {
+              "bias_mv": -0.004311973759616612,
+              "mae_mv": 0.03890133131792811,
+              "max_abs_mv": 0.078125,
+              "rmse_mv": 0.04484699861272523,
+              "samples": 42710000
+            }
+          },
+          "L01-F250-B12": {
+            "granular": {
+              "bias_mv": -0.00011006426096292286,
+              "mae_mv": 0.0024413916480566416,
+              "max_abs_mv": 0.0048828125,
+              "rmse_mv": 0.0028293987085933666,
+              "samples": 42710000
+            },
+            "in_range": {
+              "bias_mv": -0.00011006426096292286,
+              "mae_mv": 0.0024413916480566416,
+              "max_abs_mv": 0.0048828125,
+              "rmse_mv": 0.0028293987085933666,
+              "samples": 42710000
+            },
+            "total": {
+              "bias_mv": -0.00011006426096292286,
+              "mae_mv": 0.0024413916480566416,
+              "max_abs_mv": 0.0048828125,
+              "rmse_mv": 0.0028293987085933666,
+              "samples": 42710000
+            }
+          },
+          "L01-F250-B16": {
+            "granular": {
+              "bias_mv": 5.486491417746768e-08,
+              "mae_mv": 0.00015256968747700693,
+              "max_abs_mv": 0.00030517578125,
+              "rmse_mv": 0.00017617591314482973,
+              "samples": 42710000
+            },
+            "in_range": {
+              "bias_mv": 5.486491417746768e-08,
+              "mae_mv": 0.00015256968747700693,
+              "max_abs_mv": 0.00030517578125,
+              "rmse_mv": 0.00017617591314482973,
+              "samples": 42710000
+            },
+            "total": {
+              "bias_mv": 5.486491417746768e-08,
+              "mae_mv": 0.00015256968747700693,
+              "max_abs_mv": 0.00030517578125,
+              "rmse_mv": 0.00017617591314482973,
+              "samples": 42710000
+            }
+          }
+        },
+        "high": 0,
+        "leads": {
+          "II": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 0.0,
+            "high": 0,
+            "low": 0,
+            "samples": 42710000
+          }
+        },
+        "limit_mv": 20.0,
+        "low": 0,
+        "max_above_mv": 0.0,
+        "max_below_mv": 0.0,
+        "max_record_fraction": 0.0,
+        "overrange": {
+          "bias_mv": 0.0,
+          "mae_mv": 0.0,
+          "max_abs_mv": 0.0,
+          "rmse_mv": 0.0,
+          "samples": 42710000
+        },
+        "recordings": 17084,
+        "samples": 42710000,
+        "sampling_hz": 250
+      },
+      {
+        "affected": 2,
+        "affected_fraction": 0.00011706860220088972,
+        "at_high": 0,
+        "at_low": 0,
+        "candidate": "narrow",
+        "clipped": 155,
+        "clipped_fraction": 1.8145633341137908e-06,
+        "errors": {
+          "L01-F500-B08": {
+            "granular": {
+              "bias_mv": 0.0001112340135506902,
+              "mae_mv": 0.009763316677154075,
+              "max_abs_mv": 0.01953125,
+              "rmse_mv": 0.011277871657346105,
+              "samples": 85420000
+            },
+            "in_range": {
+              "bias_mv": 0.00011120243303824723,
+              "mae_mv": 0.009763298952588255,
+              "max_abs_mv": 0.01953125,
+              "rmse_mv": 0.011277851201038741,
+              "samples": 85419845
+            },
+            "total": {
+              "bias_mv": 0.00011242876887731162,
+              "mae_mv": 0.009764628220118251,
+              "max_abs_mv": 9.28453125,
+              "rmse_mv": 0.011406631290554723,
+              "samples": 85420000
+            }
+          },
+          "L01-F500-B12": {
+            "granular": {
+              "bias_mv": 5.0413874550018995e-06,
+              "mae_mv": 0.0005973437130502205,
+              "max_abs_mv": 0.001220703125,
+              "rmse_mv": 0.0006931707948718859,
+              "samples": 85420000
+            },
+            "in_range": {
+              "bias_mv": 5.039410205812095e-06,
+              "mae_mv": 0.0005973425819230351,
+              "max_abs_mv": 0.001220703125,
+              "rmse_mv": 0.0006931694733770019,
+              "samples": 85419845
+            },
+            "total": {
+              "bias_mv": 6.236142781623307e-06,
+              "mae_mv": 0.0005986552560143975,
+              "max_abs_mv": 9.266220703125,
+              "rmse_mv": 0.0018312028538931978,
+              "samples": 85420000
+            }
+          },
+          "L01-F500-B16": {
+            "granular": {
+              "bias_mv": 1.2673701710346574e-06,
+              "mae_mv": 3.8183386496274e-05,
+              "max_abs_mv": 7.62939453125e-05,
+              "rmse_mv": 4.4066988334176016e-05,
+              "samples": 85420000
+            },
+            "in_range": {
+              "bias_mv": 1.2672483209420714e-06,
+              "mae_mv": 3.818331734212584e-05,
+              "max_abs_mv": 7.62939453125e-05,
+              "rmse_mv": 4.406690847316689e-05,
+              "samples": 85419845
+            },
+            "total": {
+              "bias_mv": 2.462125497656062e-06,
+              "mae_mv": 3.9494929460451006e-05,
+              "max_abs_mv": 9.265076293945313,
+              "rmse_mv": 0.0016946262588218657,
+              "samples": 85420000
+            }
+          }
+        },
+        "high": 8,
+        "leads": {
+          "II": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 1.8145633341137908e-06,
+            "high": 8,
+            "low": 147,
+            "samples": 85420000
+          }
+        },
+        "limit_mv": 5.0,
+        "low": 147,
+        "max_above_mv": 1.2400000000000002,
+        "max_below_mv": 9.265,
+        "max_record_fraction": 0.028,
+        "overrange": {
+          "bias_mv": 1.1947553266214002e-06,
+          "mae_mv": 1.311542964177008e-06,
+          "max_abs_mv": 9.265,
+          "rmse_mv": 0.001693994135778924,
+          "samples": 85420000
+        },
+        "recordings": 17084,
+        "samples": 85420000,
+        "sampling_hz": 500
+      },
+      {
+        "affected": 1,
+        "affected_fraction": 5.853430110044486e-05,
+        "at_high": 0,
+        "at_low": 0,
+        "candidate": "baseline",
+        "clipped": 2,
+        "clipped_fraction": 2.3413720440177943e-08,
+        "errors": {
+          "L01-F500-B08": {
+            "granular": {
+              "bias_mv": 0.00046016853634980203,
+              "mae_mv": 0.019266424203933593,
+              "max_abs_mv": 0.0390625,
+              "rmse_mv": 0.022322968564989644,
+              "samples": 85420000
+            },
+            "in_range": {
+              "bias_mv": 0.0004601676325255836,
+              "mae_mv": 0.019266423740433795,
+              "max_abs_mv": 0.0390625,
+              "rmse_mv": 0.022322968026103056,
+              "samples": 85419998
+            },
+            "total": {
+              "bias_mv": 0.0004602464455045667,
+              "mae_mv": 0.019266502113088356,
+              "max_abs_mv": 4.304062500000001,
+              "rmse_mv": 0.02232937154028169,
+              "samples": 85420000
+            }
+          },
+          "L01-F500-B12": {
+            "granular": {
+              "bias_mv": -0.00013919263949455608,
+              "mae_mv": 0.0012544640443909454,
+              "max_abs_mv": 0.00244140625,
+              "rmse_mv": 0.0014328378247929665,
+              "samples": 85420000
+            },
+            "in_range": {
+              "bias_mv": -0.00013919269991597848,
+              "mae_mv": 0.0012544640166002117,
+              "max_abs_mv": 0.00244140625,
+              "rmse_mv": 0.00143283779286761,
+              "samples": 85419998
+            },
+            "total": {
+              "bias_mv": -0.0001391147303397914,
+              "mae_mv": 0.0012545419535457101,
+              "max_abs_mv": 4.267441406250001,
+              "rmse_mv": 0.0015274900411008667,
+              "samples": 85420000
+            }
+          },
+          "L01-F500-B16": {
+            "granular": {
+              "bias_mv": 2.983233672588571e-06,
+              "mae_mv": 7.640132182341692e-05,
+              "max_abs_mv": 0.000152587890625,
+              "rmse_mv": 8.819888224178314e-05,
+              "samples": 85420000
+            },
+            "in_range": {
+              "bias_mv": 2.9832301697868743e-06,
+              "mae_mv": 7.640132003960586e-05,
+              "max_abs_mv": 0.000152587890625,
+              "rmse_mv": 8.819888018389515e-05,
+              "samples": 85419998
+            },
+            "total": {
+              "bias_mv": 3.0611428273532617e-06,
+              "mae_mv": 7.647923097818162e-05,
+              "max_abs_mv": 4.265152587890626,
+              "rmse_mv": 0.0005363058796302813,
+              "samples": 85420000
+            }
+          }
+        },
+        "high": 0,
+        "leads": {
+          "II": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 2.3413720440177943e-08,
+            "high": 0,
+            "low": 2,
+            "samples": 85420000
+          }
+        },
+        "limit_mv": 10.0,
+        "low": 2,
+        "max_above_mv": 0.0,
+        "max_below_mv": 4.265000000000001,
+        "max_record_fraction": 0.0004,
+        "overrange": {
+          "bias_mv": 7.790915476469212e-08,
+          "mae_mv": 7.790915476469212e-08,
+          "max_abs_mv": 4.265000000000001,
+          "rmse_mv": 0.0005289812640445201,
+          "samples": 85420000
+        },
+        "recordings": 17084,
+        "samples": 85420000,
+        "sampling_hz": 500
+      },
+      {
+        "affected": 0,
+        "affected_fraction": 0.0,
+        "at_high": 0,
+        "at_low": 0,
+        "candidate": "wide",
+        "clipped": 0,
+        "clipped_fraction": 0.0,
+        "errors": {
+          "L01-F500-B08": {
+            "granular": {
+              "bias_mv": -0.0034042823167876306,
+              "mae_mv": 0.03893107887204393,
+              "max_abs_mv": 0.078125,
+              "rmse_mv": 0.04487679268469393,
+              "samples": 85420000
+            },
+            "in_range": {
+              "bias_mv": -0.0034042823167876306,
+              "mae_mv": 0.03893107887204393,
+              "max_abs_mv": 0.078125,
+              "rmse_mv": 0.04487679268469393,
+              "samples": 85420000
+            },
+            "total": {
+              "bias_mv": -0.0034042823167876306,
+              "mae_mv": 0.03893107887204393,
+              "max_abs_mv": 0.078125,
+              "rmse_mv": 0.04487679268469393,
+              "samples": 85420000
+            }
+          },
+          "L01-F500-B12": {
+            "granular": {
+              "bias_mv": -0.00010822999809763552,
+              "mae_mv": 0.002441999480508091,
+              "max_abs_mv": 0.0048828125,
+              "rmse_mv": 0.0028313221653350875,
+              "samples": 85420000
+            },
+            "in_range": {
+              "bias_mv": -0.00010822999809763552,
+              "mae_mv": 0.002441999480508091,
+              "max_abs_mv": 0.0048828125,
+              "rmse_mv": 0.0028313221653350875,
+              "samples": 85420000
+            },
+            "total": {
+              "bias_mv": -0.00010822999809763552,
+              "mae_mv": 0.002441999480508091,
+              "max_abs_mv": 0.0048828125,
+              "rmse_mv": 0.0028313221653350875,
+              "samples": 85420000
+            }
+          },
+          "L01-F500-B16": {
+            "granular": {
+              "bias_mv": 4.652615591525879e-06,
+              "mae_mv": 0.0001524951224235756,
+              "max_abs_mv": 0.00030517578125,
+              "rmse_mv": 0.00017616411679594507,
+              "samples": 85420000
+            },
+            "in_range": {
+              "bias_mv": 4.652615591525879e-06,
+              "mae_mv": 0.0001524951224235756,
+              "max_abs_mv": 0.00030517578125,
+              "rmse_mv": 0.00017616411679594507,
+              "samples": 85420000
+            },
+            "total": {
+              "bias_mv": 4.652615591525879e-06,
+              "mae_mv": 0.0001524951224235756,
+              "max_abs_mv": 0.00030517578125,
+              "rmse_mv": 0.00017616411679594507,
+              "samples": 85420000
+            }
+          }
+        },
+        "high": 0,
+        "leads": {
+          "II": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 0.0,
+            "high": 0,
+            "low": 0,
+            "samples": 85420000
+          }
+        },
+        "limit_mv": 20.0,
+        "low": 0,
+        "max_above_mv": 0.0,
+        "max_below_mv": 0.0,
+        "max_record_fraction": 0.0,
+        "overrange": {
+          "bias_mv": 0.0,
+          "mae_mv": 0.0,
+          "max_abs_mv": 0.0,
+          "rmse_mv": 0.0,
+          "samples": 85420000
+        },
+        "recordings": 17084,
+        "samples": 85420000,
+        "sampling_hz": 500
+      },
+      {
+        "affected": 61,
+        "affected_fraction": 0.0035705923671271365,
+        "at_high": 0,
+        "at_low": 0,
+        "candidate": "narrow",
+        "clipped": 2392,
+        "clipped_fraction": 4.6671349410754705e-05,
+        "errors": {
+          "L03-F100-B08": {
+            "granular": {
+              "bias_mv": -2.331460502197918e-05,
+              "mae_mv": 0.009768473071113256,
+              "max_abs_mv": 0.01953125,
+              "rmse_mv": 0.011280044080728673,
+              "samples": 51252000
+            },
+            "in_range": {
+              "bias_mv": -2.3889630513592967e-05,
+              "mae_mv": 0.00976801740787357,
+              "max_abs_mv": 0.019531248528752466,
+              "rmse_mv": 0.011279518103036477,
+              "samples": 51249608
+            },
+            "total": {
+              "bias_mv": -1.3727194488880032e-05,
+              "mae_mv": 0.009840469029053627,
+              "max_abs_mv": 26.168707988083675,
+              "rmse_mv": 0.027463863648866656,
+              "samples": 51252000
+            }
+          },
+          "L03-F100-B12": {
+            "granular": {
+              "bias_mv": -1.3722448457910173e-06,
+              "mae_mv": 0.0006094345848226161,
+              "max_abs_mv": 0.001220703125,
+              "rmse_mv": 0.0007039679595726245,
+              "samples": 51252000
+            },
+            "in_range": {
+              "bias_mv": -1.4081799755957384e-06,
+              "mae_mv": 0.0006094060547634574,
+              "max_abs_mv": 0.0012207031074019034,
+              "rmse_mv": 0.0007039349893068366,
+              "samples": 51249608
+            },
+            "total": {
+              "bias_mv": 8.215165687308195e-06,
+              "mae_mv": 0.0006814305427629859,
+              "max_abs_mv": 26.150397441208675,
+              "rmse_mv": 0.024997668135710333,
+              "samples": 51252000
+            }
+          },
+          "L03-F100-B16": {
+            "granular": {
+              "bias_mv": 2.234076030021842e-09,
+              "mae_mv": 3.8149831965930064e-05,
+              "max_abs_mv": 7.62939453125e-05,
+              "rmse_mv": 4.405039148903078e-05,
+              "samples": 51252000
+            },
+            "in_range": {
+              "bias_mv": -7.762341322618542e-12,
+              "mae_mv": 3.814805164559815e-05,
+              "max_abs_mv": 7.62939437153054e-05,
+              "rmse_mv": 4.404833574255659e-05,
+              "samples": 51249608
+            },
+            "total": {
+              "bias_mv": 9.589644609129211e-06,
+              "mae_mv": 0.0001101457899063014,
+              "max_abs_mv": 26.149253032028987,
+              "rmse_mv": 0.024984495114003344,
+              "samples": 51252000
+            }
+          }
+        },
+        "high": 443,
+        "leads": {
+          "I": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 7.474830250526809e-05,
+            "high": 157,
+            "low": 1120,
+            "samples": 17084000
+          },
+          "II": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 1.8730976352142355e-06,
+            "high": 2,
+            "low": 30,
+            "samples": 17084000
+          },
+          "V2": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 6.339264809178178e-05,
+            "high": 284,
+            "low": 799,
+            "samples": 17084000
+          }
+        },
+        "limit_mv": 5.0,
+        "low": 1949,
+        "max_above_mv": 23.634057425403416,
+        "max_below_mv": 26.149176738083675,
+        "max_record_fraction": 0.33266666666666667,
+        "overrange": {
+          "bias_mv": 9.58741053309921e-06,
+          "mae_mv": 7.199595794037189e-05,
+          "max_abs_mv": 26.149176738083675,
+          "rmse_mv": 0.02498423642926295,
+          "samples": 51252000
+        },
+        "recordings": 17084,
+        "samples": 51252000,
+        "sampling_hz": 100
+      },
+      {
+        "affected": 8,
+        "affected_fraction": 0.0004682744088035589,
+        "at_high": 0,
+        "at_low": 0,
+        "candidate": "baseline",
+        "clipped": 150,
+        "clipped_fraction": 2.926715055022243e-06,
+        "errors": {
+          "L03-F100-B08": {
+            "granular": {
+              "bias_mv": -3.731344210410031e-05,
+              "mae_mv": 0.019314871623955773,
+              "max_abs_mv": 0.0390625,
+              "rmse_mv": 0.022366170625759706,
+              "samples": 51252000
+            },
+            "in_range": {
+              "bias_mv": -3.72906862819459e-05,
+              "mae_mv": 0.019314813828105352,
+              "max_abs_mv": 0.03906249677254608,
+              "rmse_mv": 0.022366103521072662,
+              "samples": 51251850
+            },
+            "total": {
+              "bias_mv": -4.434947508280806e-05,
+              "mae_mv": 0.019335666083434115,
+              "max_abs_mv": 21.188239238083675,
+              "rmse_mv": 0.02799415096385135,
+              "samples": 51252000
+            }
+          },
+          "L03-F100-B12": {
+            "granular": {
+              "bias_mv": -2.9073767463354502e-05,
+              "mae_mv": 0.0012302663859389477,
+              "max_abs_mv": 0.00244140625,
+              "rmse_mv": 0.0014173886865748826,
+              "samples": 51252000
+            },
+            "in_range": {
+              "bias_mv": -2.9072423489968556e-05,
+              "mae_mv": 0.0012302628412672997,
+              "max_abs_mv": 0.0024414062324019034,
+              "rmse_mv": 0.001417384606928831,
+              "samples": 51251850
+            },
+            "total": {
+              "bias_mv": -3.6109800442062325e-05,
+              "mae_mv": 0.0012510608454172865,
+              "max_abs_mv": 21.151618144333675,
+              "rmse_mv": 0.016849713906029948,
+              "samples": 51252000
+            }
+          },
+          "L03-F100-B16": {
+            "granular": {
+              "bias_mv": -2.44578017631816e-09,
+              "mae_mv": 7.629395707174794e-05,
+              "max_abs_mv": 0.000152587890625,
+              "rmse_mv": 8.809674662436167e-05,
+              "samples": 51252000
+            },
+            "in_range": {
+              "bias_mv": -2.356470817695535e-09,
+              "mae_mv": 7.62937337804905e-05,
+              "max_abs_mv": 0.00015258788730929118,
+              "rmse_mv": 8.809648878991808e-05,
+              "samples": 51251850
+            },
+            "total": {
+              "bias_mv": -7.038478758884167e-06,
+              "mae_mv": 9.708841655008683e-05,
+              "max_abs_mv": 21.1493293259743,
+              "rmse_mv": 0.01678738930214402,
+              "samples": 51252000
+            }
+          }
+        },
+        "high": 90,
+        "leads": {
+          "I": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 7.1997190353547175e-06,
+            "high": 75,
+            "low": 48,
+            "samples": 17084000
+          },
+          "II": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 0.0,
+            "high": 0,
+            "low": 0,
+            "samples": 17084000
+          },
+          "V2": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 1.5804261297120112e-06,
+            "high": 15,
+            "low": 12,
+            "samples": 17084000
+          }
+        },
+        "limit_mv": 10.0,
+        "low": 60,
+        "max_above_mv": 18.634057425403416,
+        "max_below_mv": 21.149176738083675,
+        "max_record_fraction": 0.025333333333333333,
+        "overrange": {
+          "bias_mv": -7.036032978707838e-06,
+          "mae_mv": 2.0794459478338692e-05,
+          "max_abs_mv": 21.149176738083675,
+          "rmse_mv": 0.016786969130237778,
+          "samples": 51252000
+        },
+        "recordings": 17084,
+        "samples": 51252000,
+        "sampling_hz": 100
+      },
+      {
+        "affected": 4,
+        "affected_fraction": 0.00023413720440177945,
+        "at_high": 0,
+        "at_low": 0,
+        "candidate": "wide",
+        "clipped": 49,
+        "clipped_fraction": 9.56060251307266e-07,
+        "errors": {
+          "L03-F100-B08": {
+            "granular": {
+              "bias_mv": -0.004596275236155091,
+              "mae_mv": 0.03950552799019486,
+              "max_abs_mv": 0.078125,
+              "rmse_mv": 0.0453953093248242,
+              "samples": 51252000
+            },
+            "in_range": {
+              "bias_mv": -0.00459624152216997,
+              "mae_mv": 0.03950549106761744,
+              "max_abs_mv": 0.07812499677254607,
+              "rmse_mv": 0.04539526675271402,
+              "samples": 51251951
+            },
+            "total": {
+              "bias_mv": -0.004598397365896824,
+              "mae_mv": 0.03951144466986484,
+              "max_abs_mv": 11.227301738083675,
+              "rmse_mv": 0.045842097403659327,
+              "samples": 51252000
+            }
+          },
+          "L03-F100-B12": {
+            "granular": {
+              "bias_mv": -2.9306165131033796e-05,
+              "mae_mv": 0.0024413782388985486,
+              "max_abs_mv": 0.0048828125,
+              "rmse_mv": 0.0028229968134839962,
+              "samples": 51252000
+            },
+            "in_range": {
+              "bias_mv": -2.9303811380433968e-05,
+              "mae_mv": 0.002441375904738064,
+              "max_abs_mv": 0.004882812482401903,
+              "rmse_mv": 0.0028229941257138865,
+              "samples": 51251951
+            },
+            "total": {
+              "bias_mv": -3.142829487276743e-05,
+              "mae_mv": 0.0024472949185685247,
+              "max_abs_mv": 11.154059550583675,
+              "rmse_mv": 0.006918554441177029,
+              "samples": 51252000
+            }
+          },
+          "L03-F100-B16": {
+            "granular": {
+              "bias_mv": 1.8208111306317912e-09,
+              "mae_mv": 0.00015259338175967955,
+              "max_abs_mv": 0.00030517578125,
+              "rmse_mv": 0.00017619803157222554,
+              "samples": 51252000
+            },
+            "in_range": {
+              "bias_mv": 1.969673439327022e-09,
+              "mae_mv": 0.0001525932358815729,
+              "max_abs_mv": 0.0003051757779342912,
+              "rmse_mv": 0.00017619786312956468,
+              "samples": 51251951
+            },
+            "total": {
+              "bias_mv": -2.120308930603063e-06,
+              "mae_mv": 0.00015851006142965577,
+              "max_abs_mv": 11.149481913864925,
+              "rmse_mv": 0.006314583238242922,
+              "samples": 51252000
+            }
+          }
+        },
+        "high": 37,
+        "leads": {
+          "I": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 2.809646452821353e-06,
+            "high": 37,
+            "low": 11,
+            "samples": 17084000
+          },
+          "II": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 0.0,
+            "high": 0,
+            "low": 0,
+            "samples": 17084000
+          },
+          "V2": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 5.853430110044486e-08,
+            "high": 0,
+            "low": 1,
+            "samples": 17084000
+          }
+        },
+        "limit_mv": 20.0,
+        "low": 12,
+        "max_above_mv": 8.634057425403416,
+        "max_below_mv": 11.149176738083675,
+        "max_record_fraction": 0.011666666666666667,
+        "overrange": {
+          "bias_mv": -2.1221297417336963e-06,
+          "mae_mv": 5.91667966997624e-06,
+          "max_abs_mv": 11.149176738083675,
+          "rmse_mv": 0.0063118384383384915,
+          "samples": 51252000
+        },
+        "recordings": 17084,
+        "samples": 51252000,
+        "sampling_hz": 100
+      },
+      {
+        "affected": 62,
+        "affected_fraction": 0.0036291266682275812,
+        "at_high": 0,
+        "at_low": 0,
+        "candidate": "narrow",
+        "clipped": 6125,
+        "clipped_fraction": 4.7803012565363304e-05,
+        "errors": {
+          "L03-F250-B08": {
+            "granular": {
+              "bias_mv": -7.597395035135989e-05,
+              "mae_mv": 0.009766109582741912,
+              "max_abs_mv": 0.01953125,
+              "rmse_mv": 0.011279811845138682,
+              "samples": 128130000
+            },
+            "in_range": {
+              "bias_mv": -7.655426420149834e-05,
+              "mae_mv": 0.009765642757296182,
+              "max_abs_mv": 0.01953125,
+              "rmse_mv": 0.011279273090697506,
+              "samples": 128123875
+            },
+            "total": {
+              "bias_mv": -6.621843845761845e-05,
+              "mae_mv": 0.009865918859901728,
+              "max_abs_mv": 33.32504468418037,
+              "rmse_mv": 0.035176537850571565,
+              "samples": 128130000
+            }
+          },
+          "L03-F250-B12": {
+            "granular": {
+              "bias_mv": -4.082548552405498e-06,
+              "mae_mv": 0.0006065279973129074,
+              "max_abs_mv": 0.001220703125,
+              "rmse_mv": 0.0007013675854765447,
+              "samples": 128130000
+            },
+            "in_range": {
+              "bias_mv": -4.118786338155872e-06,
+              "mae_mv": 0.0006064986364880254,
+              "max_abs_mv": 0.001220703125,
+              "rmse_mv": 0.0007013335659489335,
+              "samples": 128123875
+            },
+            "total": {
+              "bias_mv": 5.67296334133546e-06,
+              "mae_mv": 0.0007063372744727238,
+              "max_abs_mv": 33.30673413730537,
+              "rmse_mv": 0.03327148105337247,
+              "samples": 128130000
+            }
+          },
+          "L03-F250-B16": {
+            "granular": {
+              "bias_mv": 2.2494055552977343e-09,
+              "mae_mv": 3.8146854040050164e-05,
+              "max_abs_mv": 7.62939453125e-05,
+              "rmse_mv": 4.404845891557078e-05,
+              "samples": 128130000
+            },
+            "in_range": {
+              "bias_mv": -3.1505550147337708e-12,
+              "mae_mv": 3.814503040699158e-05,
+              "max_abs_mv": 7.62939453125e-05,
+              "rmse_mv": 4.404635313404813e-05,
+              "samples": 128123875
+            },
+            "total": {
+              "bias_mv": 9.757761299296248e-06,
+              "mae_mv": 0.0001379561311998647,
+              "max_abs_mv": 33.30558972812568,
+              "rmse_mv": 0.033260682944817946,
+              "samples": 128130000
+            }
+          }
+        },
+        "high": 1171,
+        "leads": {
+          "I": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 7.794427534535238e-05,
+            "high": 455,
+            "low": 2874,
+            "samples": 42710000
+          },
+          "II": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 1.8262701943338797e-06,
+            "high": 4,
+            "low": 74,
+            "samples": 42710000
+          },
+          "V2": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 6.363849215640365e-05,
+            "high": 712,
+            "low": 2006,
+            "samples": 42710000
+          }
+        },
+        "limit_mv": 5.0,
+        "low": 4954,
+        "max_above_mv": 33.30551343418037,
+        "max_below_mv": 28.29127076313287,
+        "max_record_fraction": 0.3313333333333333,
+        "overrange": {
+          "bias_mv": 9.75551189374094e-06,
+          "mae_mv": 9.980927715981419e-05,
+          "max_abs_mv": 33.30551343418037,
+          "rmse_mv": 0.0332604248319516,
+          "samples": 128130000
+        },
+        "recordings": 17084,
+        "samples": 128130000,
+        "sampling_hz": 250
+      },
+      {
+        "affected": 10,
+        "affected_fraction": 0.0005853430110044487,
+        "at_high": 0,
+        "at_low": 0,
+        "candidate": "baseline",
+        "clipped": 611,
+        "clipped_fraction": 4.768594396316241e-06,
+        "errors": {
+          "L03-F250-B08": {
+            "granular": {
+              "bias_mv": -5.76706316892558e-05,
+              "mae_mv": 0.019326173984170532,
+              "max_abs_mv": 0.0390625,
+              "rmse_mv": 0.022375925518763773,
+              "samples": 128130000
+            },
+            "in_range": {
+              "bias_mv": -5.7651700039280966e-05,
+              "mae_mv": 0.019326079869188093,
+              "max_abs_mv": 0.0390625,
+              "rmse_mv": 0.02237581627672906,
+              "samples": 128129389
+            },
+            "total": {
+              "bias_mv": -6.489897775364593e-05,
+              "mae_mv": 0.019366044482887673,
+              "max_abs_mv": 28.34457593418037,
+              "rmse_mv": 0.032101321195981206,
+              "samples": 128130000
+            }
+          },
+          "L03-F250-B12": {
+            "granular": {
+              "bias_mv": -8.393652741039901e-05,
+              "mae_mv": 0.00124831076138197,
+              "max_abs_mv": 0.00244140625,
+              "rmse_mv": 0.001431569375478695,
+              "samples": 128130000
+            },
+            "in_range": {
+              "bias_mv": -8.393572725536586e-05,
+              "mae_mv": 0.001248305071966378,
+              "max_abs_mv": 0.00244140625,
+              "rmse_mv": 0.0014315628614894522,
+              "samples": 128129389
+            },
+            "total": {
+              "bias_mv": -9.11648734747893e-05,
+              "mae_mv": 0.0012881812600991091,
+              "max_abs_mv": 28.30795484043037,
+              "rmse_mv": 0.022998738401058632,
+              "samples": 128130000
+            }
+          },
+          "L03-F250-B16": {
+            "granular": {
+              "bias_mv": 4.361291200721128e-09,
+              "mae_mv": 7.629078471015644e-05,
+              "max_abs_mv": 0.000152587890625,
+              "rmse_mv": 8.809303734045931e-05,
+              "samples": 128130000
+            },
+            "in_range": {
+              "bias_mv": 4.436338010304352e-09,
+              "mae_mv": 7.629042087846976e-05,
+              "max_abs_mv": 0.000152587890625,
+              "rmse_mv": 8.809261720566763e-05,
+              "samples": 128129389
+            },
+            "total": {
+              "bias_mv": -7.223984773189337e-06,
+              "mae_mv": 0.00011616128342729604,
+              "max_abs_mv": 28.305666022070994,
+              "rmse_mv": 0.02295033387312321,
+              "samples": 128130000
+            }
+          }
+        },
+        "high": 337,
+        "leads": {
+          "I": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 1.2807305080777335e-05,
+            "high": 303,
+            "low": 244,
+            "samples": 42710000
+          },
+          "II": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 2.3413720440177943e-08,
+            "high": 0,
+            "low": 1,
+            "samples": 42710000
+          },
+          "V2": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 1.4750643877312105e-06,
+            "high": 34,
+            "low": 29,
+            "samples": 42710000
+          }
+        },
+        "limit_mv": 10.0,
+        "low": 274,
+        "max_above_mv": 28.30551343418037,
+        "max_below_mv": 23.29127076313287,
+        "max_record_fraction": 0.0572,
+        "overrange": {
+          "bias_mv": -7.228346064390073e-06,
+          "mae_mv": 3.9870498717139284e-05,
+          "max_abs_mv": 28.30551343418037,
+          "rmse_mv": 0.022949899716425876,
+          "samples": 128130000
+        },
+        "recordings": 17084,
+        "samples": 128130000,
+        "sampling_hz": 250
+      },
+      {
+        "affected": 4,
+        "affected_fraction": 0.00023413720440177945,
+        "at_high": 0,
+        "at_low": 0,
+        "candidate": "wide",
+        "clipped": 227,
+        "clipped_fraction": 1.7716381799734645e-06,
+        "errors": {
+          "L03-F250-B08": {
+            "granular": {
+              "bias_mv": -0.004517684548830085,
+              "mae_mv": 0.039506155134410005,
+              "max_abs_mv": 0.078125,
+              "rmse_mv": 0.04540064267372639,
+              "samples": 128130000
+            },
+            "in_range": {
+              "bias_mv": -0.004517655358810312,
+              "mae_mv": 0.03950608671566876,
+              "max_abs_mv": 0.078125,
+              "rmse_mv": 0.045400563803619454,
+              "samples": 128129773
+            },
+            "total": {
+              "bias_mv": -0.004520162308940715,
+              "mae_mv": 0.03951627565555934,
+              "max_abs_mv": 18.38363843418037,
+              "rmse_mv": 0.046212692037975116,
+              "samples": 128130000
+            }
+          },
+          "L03-F250-B12": {
+            "granular": {
+              "bias_mv": -8.391412889526016e-05,
+              "mae_mv": 0.0024413631037355924,
+              "max_abs_mv": 0.0048828125,
+              "rmse_mv": 0.0028301295358623335,
+              "samples": 128130000
+            },
+            "in_range": {
+              "bias_mv": -8.391195295247408e-05,
+              "mae_mv": 0.002441358778362964,
+              "max_abs_mv": 0.0048828125,
+              "rmse_mv": 0.002830124580426958,
+              "samples": 128129773
+            },
+            "total": {
+              "bias_mv": -8.639188900589038e-05,
+              "mae_mv": 0.002451483624884938,
+              "max_abs_mv": 18.31039624668037,
+              "rmse_mv": 0.008995648124725178,
+              "samples": 128130000
+            }
+          },
+          "L03-F250-B16": {
+            "granular": {
+              "bias_mv": 1.5398778660131382e-08,
+              "mae_mv": 0.00015257699286933416,
+              "max_abs_mv": 0.00030517578125,
+              "rmse_mv": 0.0001761819394105807,
+              "samples": 128130000
+            },
+            "in_range": {
+              "bias_mv": 1.5544093973996846e-08,
+              "mae_mv": 0.00015257672251901548,
+              "max_abs_mv": 0.00030517578125,
+              "rmse_mv": 0.0001761816272186146,
+              "samples": 128129773
+            },
+            "total": {
+              "bias_mv": -2.4623613319699903e-06,
+              "mae_mv": 0.0001626975140186821,
+              "max_abs_mv": 18.30581860996162,
+              "rmse_mv": 0.008535246682517927,
+              "samples": 128130000
+            }
+          }
+        },
+        "high": 144,
+        "leads": {
+          "I": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 5.197845937719503e-06,
+            "high": 144,
+            "low": 78,
+            "samples": 42710000
+          },
+          "II": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 0.0,
+            "high": 0,
+            "low": 0,
+            "samples": 42710000
+          },
+          "V2": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 1.1706860220088972e-07,
+            "high": 0,
+            "low": 5,
+            "samples": 42710000
+          }
+        },
+        "limit_mv": 20.0,
+        "low": 83,
+        "max_above_mv": 18.30551343418037,
+        "max_below_mv": 13.291270763132871,
+        "max_record_fraction": 0.014266666666666667,
+        "overrange": {
+          "bias_mv": -2.477760110630116e-06,
+          "mae_mv": 1.0120521149347999e-05,
+          "max_abs_mv": 18.30551343418037,
+          "rmse_mv": 0.008533066200362094,
+          "samples": 128130000
+        },
+        "recordings": 17084,
+        "samples": 128130000,
+        "sampling_hz": 250
+      },
+      {
+        "affected": 64,
+        "affected_fraction": 0.003746195270428471,
+        "at_high": 3,
+        "at_low": 6,
+        "candidate": "narrow",
+        "clipped": 12544,
+        "clipped_fraction": 4.895028486693202e-05,
+        "errors": {
+          "L03-F500-B08": {
+            "granular": {
+              "bias_mv": 0.00015106242658823133,
+              "mae_mv": 0.009768923583713835,
+              "max_abs_mv": 0.01953125,
+              "rmse_mv": 0.011285056269717158,
+              "samples": 256260000
+            },
+            "in_range": {
+              "bias_mv": 0.00015049283406349273,
+              "mae_mv": 0.009768445691661843,
+              "max_abs_mv": 0.01953125,
+              "rmse_mv": 0.011284505097295169,
+              "samples": 256247456
+            },
+            "total": {
+              "bias_mv": 0.00016032208084562575,
+              "mae_mv": 0.009916834834006518,
+              "max_abs_mv": 27.73553125,
+              "rmse_mv": 0.04871370234306686,
+              "samples": 256260000
+            }
+          },
+          "L03-F500-B12": {
+            "granular": {
+              "bias_mv": 5.592617559436821e-06,
+              "mae_mv": 0.0006022081794216541,
+              "max_abs_mv": 0.001220703125,
+              "rmse_mv": 0.0006975582742685321,
+              "samples": 256260000
+            },
+            "in_range": {
+              "bias_mv": 5.556829618339818e-06,
+              "mae_mv": 0.0006021779024358121,
+              "max_abs_mv": 0.001220703125,
+              "rmse_mv": 0.0006975230609709261,
+              "samples": 256247456
+            },
+            "total": {
+              "bias_mv": 1.485227181683161e-05,
+              "mae_mv": 0.0007501194297143293,
+              "max_abs_mv": 27.717220703125,
+              "rmse_mv": 0.047336478710827266,
+              "samples": 256260000
+            }
+          },
+          "L03-F500-B16": {
+            "granular": {
+              "bias_mv": 1.230414625778431e-06,
+              "mae_mv": 3.818507991913748e-05,
+              "max_abs_mv": 7.62939453125e-05,
+              "rmse_mv": 4.407587067708003e-05,
+              "samples": 256260000
+            },
+            "in_range": {
+              "bias_mv": 1.2282210007031838e-06,
+              "mae_mv": 3.8183214388002234e-05,
+              "max_abs_mv": 7.62939453125e-05,
+              "rmse_mv": 4.407371703574849e-05,
+              "samples": 256247456
+            },
+            "total": {
+              "bias_mv": 1.0490068883173282e-05,
+              "mae_mv": 0.00018609633021180868,
+              "max_abs_mv": 27.716076293945314,
+              "rmse_mv": 0.047327782854172946,
+              "samples": 256260000
+            }
+          }
+        },
+        "high": 2487,
+        "leads": {
+          "I": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 8.156169515335987e-05,
+            "high": 1057,
+            "low": 5910,
+            "samples": 85420000
+          },
+          "II": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 1.8145633341137908e-06,
+            "high": 8,
+            "low": 147,
+            "samples": 85420000
+          },
+          "V2": {
+            "at_high": 3,
+            "at_low": 6,
+            "clipped_fraction": 6.347459611332241e-05,
+            "high": 1422,
+            "low": 4000,
+            "samples": 85420000
+          }
+        },
+        "limit_mv": 5.0,
+        "low": 10057,
+        "max_above_mv": 27.716,
+        "max_below_mv": 27.692,
+        "max_record_fraction": 0.3314,
+        "overrange": {
+          "bias_mv": 9.259654257394833e-06,
+          "mae_mv": 0.00014791125029267154,
+          "max_abs_mv": 27.716,
+          "rmse_mv": 0.04732752389195634,
+          "samples": 256260000
+        },
+        "recordings": 17084,
+        "samples": 256260000,
+        "sampling_hz": 500
+      },
+      {
+        "affected": 10,
+        "affected_fraction": 0.0005853430110044487,
+        "at_high": 0,
+        "at_low": 0,
+        "candidate": "baseline",
+        "clipped": 1790,
+        "clipped_fraction": 6.9850932646530865e-06,
+        "errors": {
+          "L03-F500-B08": {
+            "granular": {
+              "bias_mv": 0.00041918817607117855,
+              "mae_mv": 0.01933182559704989,
+              "max_abs_mv": 0.0390625,
+              "rmse_mv": 0.02238350652656831,
+              "samples": 256260000
+            },
+            "in_range": {
+              "bias_mv": 0.0004192124449398138,
+              "mae_mv": 0.019331687775486314,
+              "max_abs_mv": 0.0390625,
+              "rmse_mv": 0.022383346614155104,
+              "samples": 256258210
+            },
+            "total": {
+              "bias_mv": 0.00041133804729571603,
+              "mae_mv": 0.019411087104893483,
+              "max_abs_mv": 22.7550625,
+              "rmse_mv": 0.041547278775709504,
+              "samples": 256260000
+            }
+          },
+          "L03-F500-B12": {
+            "granular": {
+              "bias_mv": -0.00011654032674944416,
+              "mae_mv": 0.001268817161891242,
+              "max_abs_mv": 0.00244140625,
+              "rmse_mv": 0.0014471100773620342,
+              "samples": 256260000
+            },
+            "in_range": {
+              "bias_mv": -0.00011653980700145202,
+              "mae_mv": 0.0012688089711898876,
+              "max_abs_mv": 0.00244140625,
+              "rmse_mv": 0.0014471007460057014,
+              "samples": 256258210
+            },
+            "total": {
+              "bias_mv": -0.00012439045552490674,
+              "mae_mv": 0.001348078669734838,
+              "max_abs_mv": 22.71844140625,
+              "rmse_mv": 0.03494916094269748,
+              "samples": 256260000
+            }
+          },
+          "L03-F500-B16": {
+            "granular": {
+              "bias_mv": 2.85259166334372e-06,
+              "mae_mv": 7.639142921404336e-05,
+              "max_abs_mv": 0.000152587890625,
+              "rmse_mv": 8.819388018612682e-05,
+              "samples": 256260000
+            },
+            "in_range": {
+              "bias_mv": 2.8526949515223303e-06,
+              "mae_mv": 7.639089697093618e-05,
+              "max_abs_mv": 0.000152587890625,
+              "rmse_mv": 8.819326617338104e-05,
+              "samples": 256258210
+            },
+            "total": {
+              "bias_mv": -4.997537112118713e-06,
+              "mae_mv": 0.0001556529370576393,
+              "max_abs_mv": 22.716152587890626,
+              "rmse_mv": 0.034914104181467724,
+              "samples": 256260000
+            }
+          }
+        },
+        "high": 965,
+        "leads": {
+          "I": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 1.9445094825567782e-05,
+            "high": 897,
+            "low": 764,
+            "samples": 85420000
+          },
+          "II": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 2.3413720440177943e-08,
+            "high": 0,
+            "low": 2,
+            "samples": 85420000
+          },
+          "V2": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 1.4867712479512994e-06,
+            "high": 68,
+            "low": 59,
+            "samples": 85420000
+          }
+        },
+        "limit_mv": 10.0,
+        "low": 825,
+        "max_above_mv": 22.716,
+        "max_below_mv": 22.692,
+        "max_record_fraction": 0.095,
+        "overrange": {
+          "bias_mv": -7.850128775462418e-06,
+          "mae_mv": 7.926150784359634e-05,
+          "max_abs_mv": 22.716,
+          "rmse_mv": 0.03491364638563709,
+          "samples": 256260000
+        },
+        "recordings": 17084,
+        "samples": 256260000,
+        "sampling_hz": 500
+      },
+      {
+        "affected": 4,
+        "affected_fraction": 0.00023413720440177945,
+        "at_high": 0,
+        "at_low": 0,
+        "candidate": "wide",
+        "clipped": 1048,
+        "clipped_fraction": 4.089596503551081e-06,
+        "errors": {
+          "L03-F500-B08": {
+            "granular": {
+              "bias_mv": -0.003534662542925152,
+              "mae_mv": 0.039522244190470665,
+              "max_abs_mv": 0.078125,
+              "rmse_mv": 0.04541822162726853,
+              "samples": 256260000
+            },
+            "in_range": {
+              "bias_mv": -0.003534639804505247,
+              "mae_mv": 0.03952208632012985,
+              "max_abs_mv": 0.078125,
+              "rmse_mv": 0.04541803970759157,
+              "samples": 256258952
+            },
+            "total": {
+              "bias_mv": -0.0035371353049637065,
+              "mae_mv": 0.03954833441914467,
+              "max_abs_mv": 12.794125000000001,
+              "rmse_mv": 0.047702960950419364,
+              "samples": 256260000
+            }
+          },
+          "L03-F500-B12": {
+            "granular": {
+              "bias_mv": -8.327158348698605e-05,
+              "mae_mv": 0.002442034409632793,
+              "max_abs_mv": 0.0048828125,
+              "rmse_mv": 0.0028385995976993126,
+              "samples": 256260000
+            },
+            "in_range": {
+              "bias_mv": -8.326959942164301e-05,
+              "mae_mv": 0.0024420244277944267,
+              "max_abs_mv": 0.0048828125,
+              "rmse_mv": 0.0028385882274017354,
+              "samples": 256258952
+            },
+            "total": {
+              "bias_mv": -8.574434552554071e-05,
+              "mae_mv": 0.002468124638306797,
+              "max_abs_mv": 12.720882812500001,
+              "rmse_mv": 0.014730698031277906,
+              "samples": 256260000
+            }
+          },
+          "L03-F500-B16": {
+            "granular": {
+              "bias_mv": 4.778808048801873e-06,
+              "mae_mv": 0.00015256954363518683,
+              "max_abs_mv": 0.00030517578125,
+              "rmse_mv": 0.00017622593411305312,
+              "samples": 256260000
+            },
+            "in_range": {
+              "bias_mv": 4.778972880648011e-06,
+              "mae_mv": 0.00015256891953469874,
+              "max_abs_mv": 0.00030517578125,
+              "rmse_mv": 0.00017622521381577668,
+              "samples": 256258952
+            },
+            "total": {
+              "bias_mv": 2.3060460102472644e-06,
+              "mae_mv": 0.00017865977230918978,
+              "max_abs_mv": 12.716305175781251,
+              "rmse_mv": 0.014447422234258012,
+              "samples": 256260000
+            }
+          }
+        },
+        "high": 585,
+        "leads": {
+          "I": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 1.2151720908452354e-05,
+            "high": 585,
+            "low": 453,
+            "samples": 85420000
+          },
+          "II": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 0.0,
+            "high": 0,
+            "low": 0,
+            "samples": 85420000
+          },
+          "V2": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 1.1706860220088972e-07,
+            "high": 0,
+            "low": 10,
+            "samples": 85420000
+          }
+        },
+        "limit_mv": 20.0,
+        "low": 463,
+        "max_above_mv": 12.716000000000001,
+        "max_below_mv": 12.692,
+        "max_record_fraction": 0.0536,
+        "overrange": {
+          "bias_mv": -2.472762038554594e-06,
+          "mae_mv": 2.6090228674002967e-05,
+          "max_abs_mv": 12.716000000000001,
+          "rmse_mv": 0.014445796254386327,
+          "samples": 256260000
+        },
+        "recordings": 17084,
+        "samples": 256260000,
+        "sampling_hz": 500
+      },
+      {
+        "affected": 218,
+        "affected_fraction": 0.01276047763989698,
+        "at_high": 0,
+        "at_low": 0,
+        "candidate": "narrow",
+        "clipped": 9208,
+        "clipped_fraction": 4.491532037774136e-05,
+        "errors": {
+          "L12-F100-B08": {
+            "granular": {
+              "bias_mv": -1.8794296159400796e-05,
+              "mae_mv": 0.009769964165359198,
+              "max_abs_mv": 0.01953125,
+              "rmse_mv": 0.011281824837906887,
+              "samples": 205008000
+            },
+            "in_range": {
+              "bias_mv": -1.886221391512609e-05,
+              "mae_mv": 0.00976952571438547,
+              "max_abs_mv": 0.01953125,
+              "rmse_mv": 0.011281318811563936,
+              "samples": 204998792
+            },
+            "total": {
+              "bias_mv": -2.0186338558745528e-06,
+              "mae_mv": 0.009881271146670038,
+              "max_abs_mv": 26.68775904461066,
+              "rmse_mv": 0.03630348431154551,
+              "samples": 205008000
+            }
+          },
+          "L12-F100-B12": {
+            "granular": {
+              "bias_mv": -1.283182234787692e-07,
+              "mae_mv": 0.0006097849243214396,
+              "max_abs_mv": 0.001220703125,
+              "rmse_mv": 0.0007042700225238258,
+              "samples": 205008000
+            },
+            "in_range": {
+              "bias_mv": -1.3251608506520146e-07,
+              "mae_mv": 0.0006097574835022183,
+              "max_abs_mv": 0.001220703125,
+              "rmse_mv": 0.000704238320036851,
+              "samples": 204998792
+            },
+            "total": {
+              "bias_mv": 1.6647344080047357e-05,
+              "mae_mv": 0.0007210919056322743,
+              "max_abs_mv": 26.66944849773566,
+              "rmse_mv": 0.034454073987736644,
+              "samples": 205008000
+            }
+          },
+          "L12-F100-B16": {
+            "granular": {
+              "bias_mv": 4.784581741407968e-09,
+              "mae_mv": 3.815063269504389e-05,
+              "max_abs_mv": 7.62939453125e-05,
+              "rmse_mv": 4.405150236741504e-05,
+              "samples": 205008000
+            },
+            "in_range": {
+              "bias_mv": 4.522790534992828e-09,
+              "mae_mv": 3.8148919398984165e-05,
+              "max_abs_mv": 7.62939453125e-05,
+              "rmse_mv": 4.404952407426485e-05,
+              "samples": 204998792
+            },
+            "total": {
+              "bias_mv": 1.6780446885267532e-05,
+              "mae_mv": 0.00014945761400587916,
+              "max_abs_mv": 26.668304088555974,
+              "rmse_mv": 0.03444320538452117,
+              "samples": 205008000
+            }
+          }
+        },
+        "high": 4252,
+        "leads": {
+          "I": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 7.474830250526809e-05,
+            "high": 157,
+            "low": 1120,
+            "samples": 17084000
+          },
+          "II": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 1.8730976352142355e-06,
+            "high": 2,
+            "low": 30,
+            "samples": 17084000
+          },
+          "III": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 5.9236712713650196e-05,
+            "high": 976,
+            "low": 36,
+            "samples": 17084000
+          },
+          "V1": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 4.109107937251229e-05,
+            "high": 637,
+            "low": 65,
+            "samples": 17084000
+          },
+          "V2": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 6.339264809178178e-05,
+            "high": 284,
+            "low": 799,
+            "samples": 17084000
+          },
+          "V3": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 7.445563099976586e-05,
+            "high": 397,
+            "low": 875,
+            "samples": 17084000
+          },
+          "V4": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 2.7042847108405526e-05,
+            "high": 354,
+            "low": 108,
+            "samples": 17084000
+          },
+          "V5": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 0.00010278623273238118,
+            "high": 1061,
+            "low": 695,
+            "samples": 17084000
+          },
+          "V6": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 2.7159915710606414e-05,
+            "high": 283,
+            "low": 181,
+            "samples": 17084000
+          },
+          "aVF": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 2.926715055022243e-06,
+            "high": 13,
+            "low": 37,
+            "samples": 17084000
+          },
+          "aVL": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 5.911964411144931e-05,
+            "high": 36,
+            "low": 974,
+            "samples": 17084000
+          },
+          "aVR": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 5.1510184968391476e-06,
+            "high": 52,
+            "low": 36,
+            "samples": 17084000
+          }
+        },
+        "limit_mv": 5.0,
+        "low": 4956,
+        "max_above_mv": 25.12429885042625,
+        "max_below_mv": 26.66822779461066,
+        "max_record_fraction": 0.25566666666666665,
+        "overrange": {
+          "bias_mv": 1.6775662303526212e-05,
+          "mae_mv": 0.00011130698131083548,
+          "max_abs_mv": 26.66822779461066,
+          "rmse_mv": 0.03444293066113799,
+          "samples": 205008000
+        },
+        "recordings": 17084,
+        "samples": 205008000,
+        "sampling_hz": 100
+      },
+      {
+        "affected": 30,
+        "affected_fraction": 0.0017560290330133458,
+        "at_high": 0,
+        "at_low": 0,
+        "candidate": "baseline",
+        "clipped": 1125,
+        "clipped_fraction": 5.487590728166705e-06,
+        "errors": {
+          "L12-F100-B08": {
+            "granular": {
+              "bias_mv": 5.74909576944166e-06,
+              "mae_mv": 0.01939107194887064,
+              "max_abs_mv": 0.0390625,
+              "rmse_mv": 0.022433535638194068,
+              "samples": 205008000
+            },
+            "in_range": {
+              "bias_mv": 5.6910118892436825e-06,
+              "mae_mv": 0.019390963999532076,
+              "max_abs_mv": 0.0390625,
+              "rmse_mv": 0.022433410563367825,
+              "samples": 205006875
+            },
+            "total": {
+              "bias_mv": 2.336375975803336e-05,
+              "mae_mv": 0.0194337423801717,
+              "max_abs_mv": 21.70729029461066,
+              "rmse_mv": 0.03230628118927259,
+              "samples": 205008000
+            }
+          },
+          "L12-F100-B12": {
+            "granular": {
+              "bias_mv": -1.82812879152804e-05,
+              "mae_mv": 0.001230019291973855,
+              "max_abs_mv": 0.00244140625,
+              "rmse_mv": 0.0014173276198933674,
+              "samples": 205008000
+            },
+            "in_range": {
+              "bias_mv": -1.8285020450372964e-05,
+              "mae_mv": 0.0012300126443415365,
+              "max_abs_mv": 0.00244140625,
+              "rmse_mv": 0.0014173199698630985,
+              "samples": 205006875
+            },
+            "total": {
+              "bias_mv": -6.666239266888502e-07,
+              "mae_mv": 0.0012726897232749185,
+              "max_abs_mv": 21.67066920086066,
+              "rmse_mv": 0.02322317430719318,
+              "samples": 205008000
+            }
+          },
+          "L12-F100-B16": {
+            "granular": {
+              "bias_mv": 3.495685866433675e-09,
+              "mae_mv": 7.629732023022751e-05,
+              "max_abs_mv": 0.000152587890625,
+              "rmse_mv": 8.810030069140156e-05,
+              "samples": 205008000
+            },
+            "in_range": {
+              "bias_mv": 3.2686916546833274e-09,
+              "mae_mv": 7.629690157650337e-05,
+              "max_abs_mv": 0.000152587890625,
+              "rmse_mv": 8.809981728896856e-05,
+              "samples": 205006875
+            },
+            "total": {
+              "bias_mv": 1.7618159674457877e-05,
+              "mae_mv": 0.00011896775153129192,
+              "max_abs_mv": 21.668380382501287,
+              "rmse_mv": 0.023175837401268162,
+              "samples": 205008000
+            }
+          }
+        },
+        "high": 410,
+        "leads": {
+          "I": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 7.1997190353547175e-06,
+            "high": 75,
+            "low": 48,
+            "samples": 17084000
+          },
+          "II": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 0.0,
+            "high": 0,
+            "low": 0,
+            "samples": 17084000
+          },
+          "III": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 2.7511121517209084e-06,
+            "high": 11,
+            "low": 36,
+            "samples": 17084000
+          },
+          "V1": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 7.024116132053383e-06,
+            "high": 116,
+            "low": 4,
+            "samples": 17084000
+          },
+          "V2": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 1.5804261297120112e-06,
+            "high": 15,
+            "low": 12,
+            "samples": 17084000
+          },
+          "V3": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 2.107234839616015e-06,
+            "high": 15,
+            "low": 21,
+            "samples": 17084000
+          },
+          "V4": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 2.3413720440177944e-07,
+            "high": 0,
+            "low": 4,
+            "samples": 17084000
+          },
+          "V5": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 2.9969562163427768e-05,
+            "high": 42,
+            "low": 470,
+            "samples": 17084000
+          },
+          "V6": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 6.9655818309529385e-06,
+            "high": 80,
+            "low": 39,
+            "samples": 17084000
+          },
+          "aVF": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 2.634043549520019e-06,
+            "high": 10,
+            "low": 35,
+            "samples": 17084000
+          },
+          "aVL": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 2.7511121517209084e-06,
+            "high": 36,
+            "low": 11,
+            "samples": 17084000
+          },
+          "aVR": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 2.634043549520019e-06,
+            "high": 10,
+            "low": 35,
+            "samples": 17084000
+          }
+        },
+        "limit_mv": 10.0,
+        "low": 715,
+        "max_above_mv": 20.12429885042625,
+        "max_below_mv": 21.66822779461066,
+        "max_record_fraction": 0.042666666666666665,
+        "overrange": {
+          "bias_mv": 1.761466398859149e-05,
+          "mae_mv": 4.267043130106379e-05,
+          "max_abs_mv": 21.66822779461066,
+          "rmse_mv": 0.023175389006548086,
+          "samples": 205008000
+        },
+        "recordings": 17084,
+        "samples": 205008000,
+        "sampling_hz": 100
+      },
+      {
+        "affected": 9,
+        "affected_fraction": 0.0005268087099040038,
+        "at_high": 0,
+        "at_low": 0,
+        "candidate": "wide",
+        "clipped": 387,
+        "clipped_fraction": 1.8877312104893467e-06,
+        "errors": {
+          "L12-F100-B08": {
+            "granular": {
+              "bias_mv": -0.001747480538124009,
+              "mae_mv": 0.040241095165604895,
+              "max_abs_mv": 0.078125,
+              "rmse_mv": 0.04605666620007985,
+              "samples": 205008000
+            },
+            "in_range": {
+              "bias_mv": -0.0017475497643335168,
+              "mae_mv": 0.04024102365084037,
+              "max_abs_mv": 0.078125,
+              "rmse_mv": 0.046056584588319634,
+              "samples": 205007613
+            },
+            "total": {
+              "bias_mv": -0.0017442219868957557,
+              "mae_mv": 0.04025072028755648,
+              "max_abs_mv": 11.746352794610662,
+              "rmse_mv": 0.04684528585985527,
+              "samples": 205008000
+            }
+          },
+          "L12-F100-B12": {
+            "granular": {
+              "bias_mv": -1.8418535818000682e-05,
+              "mae_mv": 0.002441463498995114,
+              "max_abs_mv": 0.0048828125,
+              "rmse_mv": 0.002823038693529788,
+              "samples": 205008000
+            },
+            "in_range": {
+              "bias_mv": -1.84226910516693e-05,
+              "mae_mv": 0.0024414588903757094,
+              "max_abs_mv": 0.0048828125,
+              "rmse_mv": 0.002823033386705513,
+              "samples": 205007613
+            },
+            "total": {
+              "bias_mv": -1.5159984589748396e-05,
+              "mae_mv": 0.002451088620946706,
+              "max_abs_mv": 11.673110607110662,
+              "rmse_mv": 0.008934423502261724,
+              "samples": 205008000
+            }
+          },
+          "L12-F100-B16": {
+            "granular": {
+              "bias_mv": -5.766488762599474e-09,
+              "mae_mv": 0.0001525947729572806,
+              "max_abs_mv": 0.00030517578125,
+              "rmse_mv": 0.00017620093891594575,
+              "samples": 205008000
+            },
+            "in_range": {
+              "bias_mv": -6.0240286705803685e-09,
+              "mae_mv": 0.00015259448492480537,
+              "max_abs_mv": 0.00030517578125,
+              "rmse_mv": 0.0001762006063381419,
+              "samples": 205007613
+            },
+            "total": {
+              "bias_mv": 3.252784739489666e-06,
+              "mae_mv": 0.0001622198949088727,
+              "max_abs_mv": 11.668532970391912,
+              "rmse_mv": 0.008473328861795667,
+              "samples": 205008000
+            }
+          }
+        },
+        "high": 107,
+        "leads": {
+          "I": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 2.809646452821353e-06,
+            "high": 37,
+            "low": 11,
+            "samples": 17084000
+          },
+          "II": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 0.0,
+            "high": 0,
+            "low": 0,
+            "samples": 17084000
+          },
+          "III": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 2.634043549520019e-06,
+            "high": 10,
+            "low": 35,
+            "samples": 17084000
+          },
+          "V1": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 0.0,
+            "high": 0,
+            "low": 0,
+            "samples": 17084000
+          },
+          "V2": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 5.853430110044486e-08,
+            "high": 0,
+            "low": 1,
+            "samples": 17084000
+          },
+          "V3": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 6.438773121048934e-07,
+            "high": 11,
+            "low": 0,
+            "samples": 17084000
+          },
+          "V4": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 0.0,
+            "high": 0,
+            "low": 0,
+            "samples": 17084000
+          },
+          "V5": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 1.3404354952001874e-05,
+            "high": 11,
+            "low": 218,
+            "samples": 17084000
+          },
+          "V6": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 4.682744088035589e-07,
+            "high": 3,
+            "low": 5,
+            "samples": 17084000
+          },
+          "aVF": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 0.0,
+            "high": 0,
+            "low": 0,
+            "samples": 17084000
+          },
+          "aVL": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 2.634043549520019e-06,
+            "high": 35,
+            "low": 10,
+            "samples": 17084000
+          },
+          "aVR": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 0.0,
+            "high": 0,
+            "low": 0,
+            "samples": 17084000
+          }
+        },
+        "limit_mv": 20.0,
+        "low": 280,
+        "max_above_mv": 10.12429885042625,
+        "max_below_mv": 11.668227794610662,
+        "max_record_fraction": 0.019083333333333334,
+        "overrange": {
+          "bias_mv": 3.2585512282522876e-06,
+          "mae_mv": 9.625121951592013e-06,
+          "max_abs_mv": 11.668227794610662,
+          "rmse_mv": 0.008471149893671004,
+          "samples": 205008000
+        },
+        "recordings": 17084,
+        "samples": 205008000,
+        "sampling_hz": 100
+      },
+      {
+        "affected": 233,
+        "affected_fraction": 0.013638492156403653,
+        "at_high": 0,
+        "at_low": 0,
+        "candidate": "narrow",
+        "clipped": 23170,
+        "clipped_fraction": 4.520799188324358e-05,
+        "errors": {
+          "L12-F250-B08": {
+            "granular": {
+              "bias_mv": -4.569528960975699e-05,
+              "mae_mv": 0.009769197115450316,
+              "max_abs_mv": 0.01953125,
+              "rmse_mv": 0.01128281085581428,
+              "samples": 512520000
+            },
+            "in_range": {
+              "bias_mv": -4.576412420110511e-05,
+              "mae_mv": 0.009768755772690527,
+              "max_abs_mv": 0.01953125,
+              "rmse_mv": 0.011282301621033622,
+              "samples": 512496830
+            },
+            "total": {
+              "bias_mv": -2.8779778365768185e-05,
+              "mae_mv": 0.009887998886221798,
+              "max_abs_mv": 33.32504468418037,
+              "rmse_mv": 0.03805848419796912,
+              "samples": 512520000
+            }
+          },
+          "L12-F250-B12": {
+            "granular": {
+              "bias_mv": -2.635164441978214e-07,
+              "mae_mv": 0.0006082159889246956,
+              "max_abs_mv": 0.001220703125,
+              "rmse_mv": 0.0007028329745861611,
+              "samples": 512520000
+            },
+            "in_range": {
+              "bias_mv": -2.677014018901691e-07,
+              "mae_mv": 0.0006081882983593842,
+              "max_abs_mv": 0.001220703125,
+              "rmse_mv": 0.0007028009352251967,
+              "samples": 512496830
+            },
+            "total": {
+              "bias_mv": 1.6651994799791148e-05,
+              "mae_mv": 0.0007270177596961567,
+              "max_abs_mv": 33.30673413730537,
+              "rmse_mv": 0.03629448611075872,
+              "samples": 512520000
+            }
+          },
+          "L12-F250-B16": {
+            "granular": {
+              "bias_mv": 3.1705808588231256e-09,
+              "mae_mv": 3.8148394718161654e-05,
+              "max_abs_mv": 7.62939453125e-05,
+              "rmse_mv": 4.405015634294162e-05,
+              "samples": 512520000
+            },
+            "in_range": {
+              "bias_mv": 2.909908944366594e-09,
+              "mae_mv": 3.814667015645603e-05,
+              "max_abs_mv": 7.62939453125e-05,
+              "rmse_mv": 4.404816503651058e-05,
+              "samples": 512496830
+            },
+            "total": {
+              "bias_mv": 1.6918681824847788e-05,
+              "mae_mv": 0.00015695016548962314,
+              "max_abs_mv": 33.30558972812568,
+              "rmse_mv": 0.03628396026615745,
+              "samples": 512520000
+            }
+          }
+        },
+        "high": 10709,
+        "leads": {
+          "I": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 7.794427534535238e-05,
+            "high": 455,
+            "low": 2874,
+            "samples": 42710000
+          },
+          "II": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 1.8262701943338797e-06,
+            "high": 4,
+            "low": 74,
+            "samples": 42710000
+          },
+          "III": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 5.9260126434090375e-05,
+            "high": 2440,
+            "low": 91,
+            "samples": 42710000
+          },
+          "V1": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 4.120814797471318e-05,
+            "high": 1597,
+            "low": 163,
+            "samples": 42710000
+          },
+          "V2": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 6.363849215640365e-05,
+            "high": 712,
+            "low": 2006,
+            "samples": 42710000
+          },
+          "V3": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 7.396394287052212e-05,
+            "high": 984,
+            "low": 2175,
+            "samples": 42710000
+          },
+          "V4": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 2.7394052915008196e-05,
+            "high": 904,
+            "low": 266,
+            "samples": 42710000
+          },
+          "V5": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 0.0001026457504097401,
+            "high": 2645,
+            "low": 1739,
+            "samples": 42710000
+          },
+          "V6": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 2.734722547412784e-05,
+            "high": 714,
+            "low": 454,
+            "samples": 42710000
+          },
+          "aVF": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 2.8798876141418872e-06,
+            "high": 31,
+            "low": 92,
+            "samples": 42710000
+          },
+          "aVL": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 5.9166471552329664e-05,
+            "high": 90,
+            "low": 2437,
+            "samples": 42710000
+          },
+          "aVR": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 5.221259658159681e-06,
+            "high": 133,
+            "low": 90,
+            "samples": 42710000
+          }
+        },
+        "limit_mv": 5.0,
+        "low": 12461,
+        "max_above_mv": 33.30551343418037,
+        "max_below_mv": 28.29127076313287,
+        "max_record_fraction": 0.2554,
+        "overrange": {
+          "bias_mv": 1.6915511243988993e-05,
+          "mae_mv": 0.00011880177077146215,
+          "max_abs_mv": 33.30551343418037,
+          "rmse_mv": 0.036283683722414695,
+          "samples": 512520000
+        },
+        "recordings": 17084,
+        "samples": 512520000,
+        "sampling_hz": 250
+      },
+      {
+        "affected": 33,
+        "affected_fraction": 0.0019316319363146804,
+        "at_high": 0,
+        "at_low": 0,
+        "candidate": "baseline",
+        "clipped": 3071,
+        "clipped_fraction": 5.991961289315539e-06,
+        "errors": {
+          "L12-F250-B08": {
+            "granular": {
+              "bias_mv": -7.236803375050142e-06,
+              "mae_mv": 0.019402121681009243,
+              "max_abs_mv": 0.0390625,
+              "rmse_mv": 0.02244364978575004,
+              "samples": 512520000
+            },
+            "in_range": {
+              "bias_mv": -7.295152738809722e-06,
+              "mae_mv": 0.019402003876077538,
+              "max_abs_mv": 0.0390625,
+              "rmse_mv": 0.02244351333718978,
+              "samples": 512516929
+            },
+            "total": {
+              "bias_mv": 1.0414500028245552e-05,
+              "mae_mv": 0.019450011668825568,
+              "max_abs_mv": 28.34457593418037,
+              "rmse_mv": 0.033322149015864784,
+              "samples": 512520000
+            }
+          },
+          "L12-F250-B12": {
+            "granular": {
+              "bias_mv": -4.705085560106037e-05,
+              "mae_mv": 0.0012437078793225964,
+              "max_abs_mv": 0.00244140625,
+              "rmse_mv": 0.0014283610118267559,
+              "samples": 512520000
+            },
+            "in_range": {
+              "bias_mv": -4.7054781654708455e-05,
+              "mae_mv": 0.0012437007027173211,
+              "max_abs_mv": 0.00244140625,
+              "rmse_mv": 0.0014283527890489687,
+              "samples": 512516929
+            },
+            "total": {
+              "bias_mv": -2.9399552197765054e-05,
+              "mae_mv": 0.0012915978671389301,
+              "max_abs_mv": 28.30795484043037,
+              "rmse_mv": 0.024600423716740993,
+              "samples": 512520000
+            }
+          },
+          "L12-F250-B16": {
+            "granular": {
+              "bias_mv": 5.408166504071312e-09,
+              "mae_mv": 7.629416851052668e-05,
+              "max_abs_mv": 0.000152587890625,
+              "rmse_mv": 8.809690162845198e-05,
+              "samples": 512520000
+            },
+            "in_range": {
+              "bias_mv": 5.18044109395361e-09,
+              "mae_mv": 7.629371135875792e-05,
+              "max_abs_mv": 0.000152587890625,
+              "rmse_mv": 8.809637375483161e-05,
+              "samples": 512516929
+            },
+            "total": {
+              "bias_mv": 1.7656711569799745e-05,
+              "mae_mv": 0.00012418415632686218,
+              "max_abs_mv": 28.305666022070994,
+              "rmse_mv": 0.02455461606216792,
+              "samples": 512520000
+            }
+          }
+        },
+        "high": 1153,
+        "leads": {
+          "I": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 1.2807305080777335e-05,
+            "high": 303,
+            "low": 244,
+            "samples": 42710000
+          },
+          "II": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 2.3413720440177943e-08,
+            "high": 0,
+            "low": 1,
+            "samples": 42710000
+          },
+          "III": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 2.7394052915008195e-06,
+            "high": 27,
+            "low": 90,
+            "samples": 42710000
+          },
+          "V1": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 7.094357293373917e-06,
+            "high": 293,
+            "low": 10,
+            "samples": 42710000
+          },
+          "V2": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 1.4750643877312105e-06,
+            "high": 34,
+            "low": 29,
+            "samples": 42710000
+          },
+          "V3": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 2.130648560056193e-06,
+            "high": 39,
+            "low": 52,
+            "samples": 42710000
+          },
+          "V4": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 2.3413720440177944e-07,
+            "high": 0,
+            "low": 10,
+            "samples": 42710000
+          },
+          "V5": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 3.0016389604308124e-05,
+            "high": 105,
+            "low": 1177,
+            "samples": 42710000
+          },
+          "V6": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 7.234839616014985e-06,
+            "high": 209,
+            "low": 100,
+            "samples": 42710000
+          },
+          "aVF": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 2.6925778506204637e-06,
+            "high": 26,
+            "low": 89,
+            "samples": 42710000
+          },
+          "aVL": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 2.7394052915008195e-06,
+            "high": 90,
+            "low": 27,
+            "samples": 42710000
+          },
+          "aVR": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 2.7159915710606416e-06,
+            "high": 27,
+            "low": 89,
+            "samples": 42710000
+          }
+        },
+        "limit_mv": 10.0,
+        "low": 1918,
+        "max_above_mv": 28.30551343418037,
+        "max_below_mv": 23.29127076313287,
+        "max_record_fraction": 0.04273333333333333,
+        "overrange": {
+          "bias_mv": 1.7651303403295754e-05,
+          "mae_mv": 4.7889987816335465e-05,
+          "max_abs_mv": 28.30551343418037,
+          "rmse_mv": 0.024554160422053734,
+          "samples": 512520000
+        },
+        "recordings": 17084,
+        "samples": 512520000,
+        "sampling_hz": 250
+      },
+      {
+        "affected": 10,
+        "affected_fraction": 0.0005853430110044487,
+        "at_high": 0,
+        "at_low": 0,
+        "candidate": "wide",
+        "clipped": 1068,
+        "clipped_fraction": 2.083821119175837e-06,
+        "errors": {
+          "L12-F250-B08": {
+            "granular": {
+              "bias_mv": -0.0017165836824015151,
+              "mae_mv": 0.04023513582454281,
+              "max_abs_mv": 0.078125,
+              "rmse_mv": 0.046056534939247655,
+              "samples": 512520000
+            },
+            "in_range": {
+              "bias_mv": -0.0017166531106882596,
+              "mae_mv": 0.040235056868679106,
+              "max_abs_mv": 0.078125,
+              "rmse_mv": 0.04605644484943053,
+              "samples": 512518932
+            },
+            "total": {
+              "bias_mv": -0.0017134231063090657,
+              "mae_mv": 0.04024585152717439,
+              "max_abs_mv": 18.38363843418037,
+              "rmse_mv": 0.04693683718857967,
+              "samples": 512520000
+            }
+          },
+          "L12-F250-B12": {
+            "granular": {
+              "bias_mv": -4.7008497378251074e-05,
+              "mae_mv": 0.00244161456273678,
+              "max_abs_mv": 0.0048828125,
+              "rmse_mv": 0.00282872431274873,
+              "samples": 512520000
+            },
+            "in_range": {
+              "bias_mv": -4.701271103737733e-05,
+              "mae_mv": 0.0024416094757063614,
+              "max_abs_mv": 0.0048828125,
+              "rmse_mv": 0.0028287184782816955,
+              "samples": 512518932
+            },
+            "total": {
+              "bias_mv": -4.3847921285800404e-05,
+              "mae_mv": 0.002452330265368358,
+              "max_abs_mv": 18.31039624668037,
+              "rmse_mv": 0.009396503226837162,
+              "samples": 512520000
+            }
+          },
+          "L12-F250-B16": {
+            "granular": {
+              "bias_mv": 3.888793884731091e-10,
+              "mae_mv": 0.00015258039452624488,
+              "max_abs_mv": 0.00030517578125,
+              "rmse_mv": 0.00017618677477113367,
+              "samples": 512520000
+            },
+            "in_range": {
+              "bias_mv": 1.316488474229396e-10,
+              "mae_mv": 0.0001525800765440927,
+              "max_abs_mv": 0.00030517578125,
+              "rmse_mv": 0.00017618640758734912,
+              "samples": 512518932
+            },
+            "total": {
+              "bias_mv": 3.160964971839311e-06,
+              "mae_mv": 0.0001632960971578216,
+              "max_abs_mv": 18.30581860996162,
+              "rmse_mv": 0.008956870449345697,
+              "samples": 512520000
+            }
+          }
+        },
+        "high": 318,
+        "leads": {
+          "I": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 5.197845937719503e-06,
+            "high": 144,
+            "low": 78,
+            "samples": 42710000
+          },
+          "II": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 0.0,
+            "high": 0,
+            "low": 0,
+            "samples": 42710000
+          },
+          "III": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 2.6925778506204637e-06,
+            "high": 26,
+            "low": 89,
+            "samples": 42710000
+          },
+          "V1": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 0.0,
+            "high": 0,
+            "low": 0,
+            "samples": 42710000
+          },
+          "V2": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 1.1706860220088972e-07,
+            "high": 0,
+            "low": 5,
+            "samples": 42710000
+          },
+          "V3": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 6.555841723249824e-07,
+            "high": 28,
+            "low": 0,
+            "samples": 42710000
+          },
+          "V4": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 0.0,
+            "high": 0,
+            "low": 0,
+            "samples": 42710000
+          },
+          "V5": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 1.320533832826036e-05,
+            "high": 28,
+            "low": 536,
+            "samples": 42710000
+          },
+          "V6": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 4.4486068836338093e-07,
+            "high": 3,
+            "low": 16,
+            "samples": 42710000
+          },
+          "aVF": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 0.0,
+            "high": 0,
+            "low": 0,
+            "samples": 42710000
+          },
+          "aVL": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 2.6925778506204637e-06,
+            "high": 89,
+            "low": 26,
+            "samples": 42710000
+          },
+          "aVR": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 0.0,
+            "high": 0,
+            "low": 0,
+            "samples": 42710000
+          }
+        },
+        "limit_mv": 20.0,
+        "low": 750,
+        "max_above_mv": 18.30551343418037,
+        "max_below_mv": 13.291270763132871,
+        "max_record_fraction": 0.0188,
+        "overrange": {
+          "bias_mv": 3.1605760924508455e-06,
+          "mae_mv": 1.0715702631577283e-05,
+          "max_abs_mv": 18.30551343418037,
+          "rmse_mv": 0.008954772253994698,
+          "samples": 512520000
+        },
+        "recordings": 17084,
+        "samples": 512520000,
+        "sampling_hz": 250
+      },
+      {
+        "affected": 238,
+        "affected_fraction": 0.013931163661905877,
+        "at_high": 13,
+        "at_low": 14,
+        "candidate": "narrow",
+        "clipped": 46662,
+        "clipped_fraction": 4.5522125965815966e-05,
+        "errors": {
+          "L12-F500-B08": {
+            "granular": {
+              "bias_mv": 0.00019142527005043653,
+              "mae_mv": 0.009772384035866898,
+              "max_abs_mv": 0.01953125,
+              "rmse_mv": 0.011287630418931821,
+              "samples": 1025040000
+            },
+            "in_range": {
+              "bias_mv": 0.00019136733013575883,
+              "mae_mv": 0.009771939771317328,
+              "max_abs_mv": 0.01953125,
+              "rmse_mv": 0.011287118083742761,
+              "samples": 1024993338
+            },
+            "total": {
+              "bias_mv": 0.00020822404180568542,
+              "mae_mv": 0.00990337041005718,
+              "max_abs_mv": 27.73553125,
+              "rmse_mv": 0.041663722098923966,
+              "samples": 1025040000
+            }
+          },
+          "L12-F500-B12": {
+            "granular": {
+              "bias_mv": 1.2119995987961463e-05,
+              "mae_mv": 0.0006072782995511123,
+              "max_abs_mv": 0.001220703125,
+              "rmse_mv": 0.0007021440689000002,
+              "samples": 1025040000
+            },
+            "in_range": {
+              "bias_mv": 1.2116381841272775e-05,
+              "mae_mv": 0.0006072503738777016,
+              "max_abs_mv": 0.001220703125,
+              "rmse_mv": 0.0007021117438598954,
+              "samples": 1024993338
+            },
+            "total": {
+              "bias_mv": 2.891876774321022e-05,
+              "mae_mv": 0.0007382646737413895,
+              "max_abs_mv": 27.717220703125,
+              "rmse_mv": 0.04005185739346267,
+              "samples": 1025040000
+            }
+          },
+          "L12-F500-B16": {
+            "granular": {
+              "bias_mv": 1.1588484971090365e-06,
+              "mae_mv": 3.820536467941362e-05,
+              "max_abs_mv": 7.62939453125e-05,
+              "rmse_mv": 4.409510724878592e-05,
+              "samples": 1025040000
+            },
+            "in_range": {
+              "bias_mv": 1.1586408840209883e-06,
+              "mae_mv": 3.8203630727315e-05,
+              "max_abs_mv": 7.62939453125e-05,
+              "rmse_mv": 4.409310619409436e-05,
+              "samples": 1024993338
+            },
+            "total": {
+              "bias_mv": 1.795762025235761e-05,
+              "mae_mv": 0.00016919173886968943,
+              "max_abs_mv": 27.716076293945314,
+              "rmse_mv": 0.04004198315185175,
+              "samples": 1025040000
+            }
+          }
+        },
+        "high": 21582,
+        "leads": {
+          "I": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 8.156169515335987e-05,
+            "high": 1057,
+            "low": 5910,
+            "samples": 85420000
+          },
+          "II": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 1.8145633341137908e-06,
+            "high": 8,
+            "low": 147,
+            "samples": 85420000
+          },
+          "III": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 5.9283540154530555e-05,
+            "high": 4882,
+            "low": 182,
+            "samples": 85420000
+          },
+          "V1": {
+            "at_high": 2,
+            "at_low": 0,
+            "clipped_fraction": 4.123156169515336e-05,
+            "high": 3195,
+            "low": 327,
+            "samples": 85420000
+          },
+          "V2": {
+            "at_high": 3,
+            "at_low": 6,
+            "clipped_fraction": 6.347459611332241e-05,
+            "high": 1422,
+            "low": 4000,
+            "samples": 85420000
+          },
+          "V3": {
+            "at_high": 1,
+            "at_low": 7,
+            "clipped_fraction": 7.416295949426364e-05,
+            "high": 1966,
+            "low": 4369,
+            "samples": 85420000
+          },
+          "V4": {
+            "at_high": 1,
+            "at_low": 0,
+            "clipped_fraction": 2.766331070007024e-05,
+            "high": 1823,
+            "low": 540,
+            "samples": 85420000
+          },
+          "V5": {
+            "at_high": 3,
+            "at_low": 0,
+            "clipped_fraction": 0.0001025520955279794,
+            "high": 5296,
+            "low": 3464,
+            "samples": 85420000
+          },
+          "V6": {
+            "at_high": 3,
+            "at_low": 1,
+            "clipped_fraction": 2.723015687192695e-05,
+            "high": 1425,
+            "low": 901,
+            "samples": 85420000
+          },
+          "aVF": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 2.8798876141418872e-06,
+            "high": 62,
+            "low": 184,
+            "samples": 85420000
+          },
+          "aVL": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 5.918988527276984e-05,
+            "high": 180,
+            "low": 4876,
+            "samples": 85420000
+          },
+          "aVR": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 5.221259658159681e-06,
+            "high": 266,
+            "low": 180,
+            "samples": 85420000
+          }
+        },
+        "limit_mv": 5.0,
+        "low": 25080,
+        "max_above_mv": 27.716,
+        "max_below_mv": 27.692,
+        "max_record_fraction": 0.25545,
+        "overrange": {
+          "bias_mv": 1.6798771755248572e-05,
+          "mae_mv": 0.00013098637419027554,
+          "max_abs_mv": 27.716,
+          "rmse_mv": 0.04004170929693386,
+          "samples": 1025040000
+        },
+        "recordings": 17084,
+        "samples": 1025040000,
+        "sampling_hz": 500
+      },
+      {
+        "affected": 34,
+        "affected_fraction": 0.001990166237415125,
+        "at_high": 1,
+        "at_low": 0,
+        "candidate": "baseline",
+        "clipped": 6716,
+        "clipped_fraction": 6.551939436509795e-06,
+        "errors": {
+          "L12-F500-B08": {
+            "granular": {
+              "bias_mv": 0.00047231297595703677,
+              "mae_mv": 0.019407952013580036,
+              "max_abs_mv": 0.0390625,
+              "rmse_mv": 0.02245114690844838,
+              "samples": 1025040000
+            },
+            "in_range": {
+              "bias_mv": 0.0004722579931609333,
+              "mae_mv": 0.019407823237328245,
+              "max_abs_mv": 0.0390625,
+              "rmse_mv": 0.0224509978069116,
+              "samples": 1025033284
+            },
+            "total": {
+              "bias_mv": 0.000489824066255952,
+              "mae_mv": 0.0194658293608055,
+              "max_abs_mv": 22.7550625,
+              "rmse_mv": 0.035867221263803525,
+              "samples": 1025040000
+            }
+          },
+          "L12-F500-B12": {
+            "granular": {
+              "bias_mv": -4.132114327550613e-05,
+              "mae_mv": 0.0012545433310529343,
+              "max_abs_mv": 0.00244140625,
+              "rmse_mv": 0.0014372547610847876,
+              "samples": 1025040000
+            },
+            "in_range": {
+              "bias_mv": -4.13250438473077e-05,
+              "mae_mv": 0.00125453555474802,
+              "max_abs_mv": 0.00244140625,
+              "rmse_mv": 0.0014372458835706912,
+              "samples": 1025033284
+            },
+            "total": {
+              "bias_mv": -2.3810052976591125e-05,
+              "mae_mv": 0.001312420678278409,
+              "max_abs_mv": 22.71844140625,
+              "rmse_mv": 0.027932601049896387,
+              "samples": 1025040000
+            }
+          },
+          "L12-F500-B16": {
+            "granular": {
+              "bias_mv": 2.5118049094617017e-06,
+              "mae_mv": 7.636215979652703e-05,
+              "max_abs_mv": 0.000152587890625,
+              "rmse_mv": 8.817823973727662e-05,
+              "samples": 1025040000
+            },
+            "in_range": {
+              "bias_mv": 2.5115945019882012e-06,
+              "mae_mv": 7.63616603668829e-05,
+              "max_abs_mv": 0.000152587890625,
+              "rmse_mv": 8.817766359591329e-05,
+              "samples": 1025033284
+            },
+            "total": {
+              "bias_mv": 2.002289520837695e-05,
+              "mae_mv": 0.00013423950702200102,
+              "max_abs_mv": 22.716152587890626,
+              "rmse_mv": 0.02789099019569825,
+              "samples": 1025040000
+            }
+          }
+        },
+        "high": 2596,
+        "leads": {
+          "I": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 1.9445094825567782e-05,
+            "high": 897,
+            "low": 764,
+            "samples": 85420000
+          },
+          "II": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 2.3413720440177943e-08,
+            "high": 0,
+            "low": 2,
+            "samples": 85420000
+          },
+          "III": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 2.7394052915008195e-06,
+            "high": 54,
+            "low": 180,
+            "samples": 85420000
+          },
+          "V1": {
+            "at_high": 1,
+            "at_low": 0,
+            "clipped_fraction": 7.070943572933739e-06,
+            "high": 582,
+            "low": 22,
+            "samples": 85420000
+          },
+          "V2": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 1.4867712479512994e-06,
+            "high": 68,
+            "low": 59,
+            "samples": 85420000
+          },
+          "V3": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 2.142355420276282e-06,
+            "high": 79,
+            "low": 104,
+            "samples": 85420000
+          },
+          "V4": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 1.9901662374151252e-07,
+            "high": 0,
+            "low": 17,
+            "samples": 85420000
+          },
+          "V5": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 3.0016389604308124e-05,
+            "high": 208,
+            "low": 2356,
+            "samples": 85420000
+          },
+          "V6": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 7.246546476235074e-06,
+            "high": 418,
+            "low": 201,
+            "samples": 85420000
+          },
+          "aVF": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 2.7511121517209084e-06,
+            "high": 54,
+            "low": 181,
+            "samples": 85420000
+          },
+          "aVL": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 2.7394052915008195e-06,
+            "high": 180,
+            "low": 54,
+            "samples": 85420000
+          },
+          "aVR": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 2.7628190119409974e-06,
+            "high": 56,
+            "low": 180,
+            "samples": 85420000
+          }
+        },
+        "limit_mv": 10.0,
+        "low": 4120,
+        "max_above_mv": 22.716,
+        "max_below_mv": 22.692,
+        "max_record_fraction": 0.04275,
+        "overrange": {
+          "bias_mv": 1.7511090298915164e-05,
+          "mae_mv": 5.787734722547412e-05,
+          "max_abs_mv": 22.716,
+          "rmse_mv": 0.027890534163581646,
+          "samples": 1025040000
+        },
+        "recordings": 17084,
+        "samples": 1025040000,
+        "sampling_hz": 500
+      },
+      {
+        "affected": 10,
+        "affected_fraction": 0.0005853430110044487,
+        "at_high": 0,
+        "at_low": 0,
+        "candidate": "wide",
+        "clipped": 2727,
+        "clipped_fraction": 2.660383985015219e-06,
+        "errors": {
+          "L12-F500-B08": {
+            "granular": {
+              "bias_mv": -0.0007341742044212876,
+              "mae_mv": 0.04024776709372298,
+              "max_abs_mv": 0.078125,
+              "rmse_mv": 0.046070899507836965,
+              "samples": 1025040000
+            },
+            "in_range": {
+              "bias_mv": -0.0007342402558906721,
+              "mae_mv": 0.040247666325471075,
+              "max_abs_mv": 0.078125,
+              "rmse_mv": 0.0460707845654568,
+              "samples": 1025037273
+            },
+            "total": {
+              "bias_mv": -0.0007310218123195159,
+              "mae_mv": 0.04026251259828864,
+              "max_abs_mv": 12.794125000000001,
+              "rmse_mv": 0.04731919844524859,
+              "samples": 1025040000
+            }
+          },
+          "L12-F500-B12": {
+            "granular": {
+              "bias_mv": -9.15668033381609e-06,
+              "mae_mv": 0.002442425697884348,
+              "max_abs_mv": 0.0048828125,
+              "rmse_mv": 0.0028339244602242925,
+              "samples": 1025040000
+            },
+            "in_range": {
+              "bias_mv": -9.160710836597397e-06,
+              "mae_mv": 0.0024424192055011104,
+              "max_abs_mv": 0.0048828125,
+              "rmse_mv": 0.002833917038929085,
+              "samples": 1025037273
+            },
+            "total": {
+              "bias_mv": -6.004288232044502e-06,
+              "mae_mv": 0.002457171202450024,
+              "max_abs_mv": 12.720882812500001,
+              "rmse_mv": 0.011065708376127723,
+              "samples": 1025040000
+            }
+          },
+          "L12-F500-B16": {
+            "granular": {
+              "bias_mv": 4.130581007433333e-06,
+              "mae_mv": 0.00015251701396161324,
+              "max_abs_mv": 0.00030517578125,
+              "rmse_mv": 0.00017617257668673506,
+              "samples": 1025040000
+            },
+            "in_range": {
+              "bias_mv": 4.130341612492204e-06,
+              "mae_mv": 0.0001525166078295931,
+              "max_abs_mv": 0.00030517578125,
+              "rmse_mv": 0.0001761721078326013,
+              "samples": 1025037273
+            },
+            "total": {
+              "bias_mv": 7.282973109204999e-06,
+              "mae_mv": 0.00016726251852728879,
+              "max_abs_mv": 12.716305175781251,
+              "rmse_mv": 0.010691810495409538,
+              "samples": 1025040000
+            }
+          }
+        },
+        "high": 943,
+        "leads": {
+          "I": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 1.2151720908452354e-05,
+            "high": 585,
+            "low": 453,
+            "samples": 85420000
+          },
+          "II": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 0.0,
+            "high": 0,
+            "low": 0,
+            "samples": 85420000
+          },
+          "III": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 2.7394052915008195e-06,
+            "high": 54,
+            "low": 180,
+            "samples": 85420000
+          },
+          "V1": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 0.0,
+            "high": 0,
+            "low": 0,
+            "samples": 85420000
+          },
+          "V2": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 1.1706860220088972e-07,
+            "high": 0,
+            "low": 10,
+            "samples": 85420000
+          },
+          "V3": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 6.555841723249824e-07,
+            "high": 56,
+            "low": 0,
+            "samples": 85420000
+          },
+          "V4": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 0.0,
+            "high": 0,
+            "low": 0,
+            "samples": 85420000
+          },
+          "V5": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 1.3018028564738938e-05,
+            "high": 57,
+            "low": 1055,
+            "samples": 85420000
+          },
+          "V6": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 5.033949894638258e-07,
+            "high": 11,
+            "low": 32,
+            "samples": 85420000
+          },
+          "aVF": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 0.0,
+            "high": 0,
+            "low": 0,
+            "samples": 85420000
+          },
+          "aVL": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 2.7394052915008195e-06,
+            "high": 180,
+            "low": 54,
+            "samples": 85420000
+          },
+          "aVR": {
+            "at_high": 0,
+            "at_low": 0,
+            "clipped_fraction": 0.0,
+            "high": 0,
+            "low": 0,
+            "samples": 85420000
+          }
+        },
+        "limit_mv": 20.0,
+        "low": 1784,
+        "max_above_mv": 12.716000000000001,
+        "max_below_mv": 12.692,
+        "max_record_fraction": 0.018533333333333332,
+        "overrange": {
+          "bias_mv": 3.152392101771638e-06,
+          "mae_mv": 1.4745504565675481e-05,
+          "max_abs_mv": 12.716000000000001,
+          "rmse_mv": 0.01068993802373154,
+          "samples": 1025040000
+        },
+        "recordings": 17084,
+        "samples": 1025040000,
+        "sampling_hz": 500
+      }
+    ],
+    "workload": {
+      "comparisons": 81,
+      "grid_evaluations": 153756,
+      "grids": 9,
+      "populations": 27,
+      "record_comparisons": 1383804,
+      "record_populations": 461268,
+      "recordings": 17084,
+      "scalar_evaluations": 20910816000,
+      "scalar_observations": 6970272000
+    }
+  }
+}

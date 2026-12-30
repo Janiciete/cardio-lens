@@ -35,9 +35,10 @@ Phase 1 — Research MVP. [M0 Foundation passed](#m0-foundation-verification) on
 - [x] CL-008B software and initial synthetic checks.
 - [x] CL-008B lead verification and evidence review.
 - [x] CL-008B formal software acceptance.
-- [ ] CL-008B checkpoint publication confirmed by the lead.
-- [ ] Separately authorized training-only audit and replay.
-- [ ] Common range decision and formal CL-008 acceptance.
+- [x] CL-008B checkpoint publication confirmed by the lead.
+- [x] Separately authorized training-only audit and replay.
+- [x] Common range decision and [formal CL-008 acceptance](#cl-008-formal-acceptance).
+- [ ] Final CL-008 publication independently confirmed.
 - [ ] Acquisition simulation.
 - [ ] Baseline training and benchmarking.
 - [ ] Design-space exploration and optimization.
@@ -773,15 +774,15 @@ The original 28 criteria remain in force. AC-03, 05–09, 13, 15–16 and 19 now
 | AC-17 | Passed. Invalid parameters, inputs, policy drift, unauthorized benchmark use and numerical failures rejected. |
 | AC-18 | Passed. Invented WFDB integration, synthetic tests and targeted regressions passed. |
 | AC-19 | Passed. Synthetic roster gates, interruption, read-only replay, privacy, reserve, storage and throughput checked. |
-| AC-20 | Pending separate real-data permission and fresh input preflight. Publication confirmed. Phase B software checks use synthetic fixtures only. |
-| AC-21 | Pending exactly 17,084 eligible training recordings and 14,823 patients, zero protected-fold decodes. |
-| AC-22 | Pending reconciliation of all 27 populations, 81 comparisons and projected scalar denominators. |
-| AC-23 | Pending actual lower, upper, endpoint, recording, concentration and per-lead results for every candidate. |
-| AC-24 | Pending finite pooled error statistics and independently reconciled calculations across all candidates. |
-| AC-25 | Pending non-overwriting real-data evidence, independent replay and discrepancy resolution. |
-| AC-26 | Pending lead review of any nonzero clipping and explicit approval of one common range. Reverify any authorized change. |
-| AC-27 | Pending final sanitized evidence, limitations, resources and learning report after the audit. |
-| AC-28 | Pending explicit formal feature acceptance. |
+| AC-20 | Passed. Lead-authorized training preflight authenticated the published checkpoint and frozen inputs. |
+| AC-21 | Passed. 17,084 recordings, 14,823 patients, folds 1–8. Ordered decoder gates restrict both runs to the authenticated training roster. |
+| AC-22 | Passed. 27 populations, 81 comparisons, 6,970,272,000 observations and 20,910,816,000 scalar evaluations per reported workload. |
+| AC-23 | Passed. Strict low/high, endpoints, 144 per-lead entries, severity and recording counts reviewed for all ranges. |
+| AC-24 | Passed. Finite pooled metrics, decomposition and independent signed-bin and moment comparisons reconciled. |
+| AC-25 | Passed. Distinct non-overwriting B2 and B3 reports, original file binding, identical canonical aggregates and provenance. |
+| AC-26 | Passed. Lead reviewed residual clipping and approved D-075 for all 27 designs. Synthetic v2 tests passed. |
+| AC-27 | Passed. [Independent verification and evidence review](#cl-008-independent-b5-review) reconciled the archive, resources, limitations and learning report. |
+| AC-28 | Passed. The project lead [formally accepted CL-008](#cl-008-formal-acceptance) on 2026-12-30 after reviewing AC-01 through AC-27 and the scientific limitations. |
 
 Real-data execution, a final ADC range, feature acceptance and M2 verification remain unauthorized or pending. Additional active time unreported.
 
@@ -1248,3 +1249,87 @@ The lead's linear compute projections are 30.0446 and 38.5000 minutes, compared 
 Both executions passed 46/46 feature tests and 276/276 regressions, detected 18/18 targeted faults in the final campaigns and matched the synthetic population digest. The [independent review](#cl-008b-independent-evidence-review) records the arithmetic checks, shared upstream dependencies and limits of the mutation evidence. The 57 protected fingerprints and the original Phase A, R1 and Phase B synthetic evidence archives are preserved. The latter records the initial capture. This entry records the later decision. The 13-file inventory immediately before acceptance edits had SHA-256 `5a20d1ee343b956dc510faeb6d69ab5bf96c362a92ad3bdc4fe6a0e8c4b683a1`. Codex updated documentation and prepared the manual publication handoff. Additional active time was unreported.
 
 After the lead verifies publication, follow the [staged execution gates](#pre-experiment-checkpoint-and-execution-gates) under separate authorization. Freeze the published revision, clean working tree, environment, configuration, protocol and authenticated inputs across production and replay. A new revision between passes breaks provenance equality. No real-data mode, including preflight, is authorized by this decision. No ECG clipping or clinical performance findings follow. The ADC range is provisional, overall CL-008 criteria AC-20 through AC-28 remain pending and M2 stays open.
+
+## CL-008 B5 verification
+
+**2026-12-30 · Range approval and implementation.** The lead confirmed publication of the 13-file software checkpoint `19d6e97472bef81651ff4dcbadc8e603c4c86ab3` (parent `9011233c2c66ce66c1311b89765f078747a66cb8`, combined SHA-256 `bf0700cae36599baa3930084d310ccdfc5e4232c06581a8e7fd86677c7570fcc`). The lead then executed the separately authorized stages below.
+
+- **B1.** Local storage confirmed. After correcting operator input, preflight `35f88e8db6c94338a24afb2a3f92af38` authenticated 30 public predecessors, 15 inputs and the complete training roster. 34,168 training files available, no waveform opens or prior audit output.
+- **B2.** Production `2b4195fc7c024a98b970930c8ad724f1` generated the original report in 1,189.363 s, peak RSS 224,706,560 bytes.
+- **B3.** Replay `2e783a15cb054dd3bcb88c502c882ebe` verified the same inputs and production result in 2,168.532 s, peak RSS 223,395,840 bytes. Both reports occupied 155,648 allocated bytes combined. The lead reported all seven replay stages exited 0.
+- **B4.** Codex rehashed both original reports and checked linkage, exact canonical aggregate and provenance equality, matched sample denominators, endpoint and concentration statistics, finite metrics and error identities. The [public training archive](tasks/CL-008-training-audit.json) contains the aggregate once, the two file fingerprints and execution records. Raw reports stay local. The separate numerical oracle had to agree to 1e-12 relative and absolute tolerance. [Interpretation and limitations](research_record.md#training-audit-and-range-decision).
+- **B5.** The lead approved [D-075](decisions.md#d-075-common-benchmark-range). Codex implemented and tested a separate [v2 benchmark entry point](../src/cardiolens/benchmark_adc.py). The original audit was performed with v1. V2 enforces one fixed span with no per-design, per-recording or per-lead settings. The original MVP, comparison policy, decoder, grid, resampler, audit code, thresholds, comparison outputs and protocol remain unchanged. No additional real-data pass or model execution. Historical replay requires the original clean checkout and environment.
+
+### Tested B5 state
+
+Uncommitted additions on the published experiment revision. These SHA-256 values identify the tested content independently of subsequent documentation edits.
+
+| Item | SHA-256 |
+|---|---|
+| [Benchmark policy](../configs/quantizer-v2.json) | `ac0eacb45ef1356434976297dfe83b8d39186757cf6cf8b65b0504ae72fa36a7` |
+| [ADC](../src/cardiolens/benchmark_adc.py) | `12d03b1e6327130cdeedad208cba352f39e79287cebb2ef1da5e8d727b27b19a` |
+| [Tests](../tests/test_benchmark_adc.py) | `95603c873d7b83f74c53ad5706e68b109bc7d7c640c629e43571663bc6bdb190` |
+| [B5 mutation checks](../tests/check_benchmark_mutations.py) | `c232abae30818bc7aa3a4d4dbe210aebcb10b714917d668fb838ef459f90188d` |
+| [Training archive](tasks/CL-008-training-audit.json) | `9f56c25710cd2af4492d752cdd5a00e3fd8b0f4fcf6c7cc5df41f393839e1b68` |
+
+Python 3.11.15, NumPy 2.4.6, SciPy 1.17.1 and WFDB 4.3.1. From the repository root, Codex used these commands with optional Git locks disabled. Wall times include process startup using Python's monotonic performance counter. A preliminary invocation of the macOS timing utility exited 1 on a restricted system query after pip reported no broken requirements. The commands below completed without that utility.
+
+```bash
+export GIT_OPTIONAL_LOCKS=0
+.venv/bin/python -I -B -m pip --no-cache-dir check
+env PYTHONPATH=tests .venv/bin/python -B -m unittest -q test_benchmark_adc test_training_audit test_clipping_verification test_audit_training_clipping test_quantization test_clipping_audit test_audit_clipping test_resampling test_acquisition test_leads test_config test_waveforms
+.venv/bin/python -I -B tests/check_benchmark_mutations.py
+.venv/bin/python -B -m unittest discover -s tests -q
+.venv/bin/python -I -B tests/check_training_mutations.py
+```
+
+| Check | Result | Runner seconds | Wall seconds | Exit |
+|---|---|---:|---:|---:|
+| Dependency consistency | No broken requirements | — | 0.229 | 0 |
+| Feature and related checks | 182/182 | 5.117 | 6.658 | 0 |
+| B5 mutations | 10/10 detected | — | 18.041 | 0 |
+| Complete discovery | 292/292 | 8.775 | 9.731 | 0 |
+| Existing training mutations | 18/18 detected | — | 21.584 | 0 |
+
+Both unittest runs had zero failures, errors and skips. The 16 new tests include 209,673 exact binary64 boundary and neighbor cases against integer-ratio floor arithmetic across three depths. Synthetic CL-006/007 integration also matched the original baseline codes and reconstructions on all 27 designs. The earlier development run of `GIT_OPTIONAL_LOCKS=0 PYTHONPATH=tests .venv/bin/python -B -m unittest -q test_benchmark_adc` passed 16/16 in 0.261 s before refinement of a detector message.
+
+### B5 mutation evidence
+
+A range override or stale policy would change the experiment silently. The [isolated runner](../tests/check_benchmark_mutations.py) therefore checks the specified test and assertion signature for each exact source replacement. Every unmodified control exited 0. Each listed mutant exited 1 through its expected assertion. Unrelated errors do not qualify.
+
+| Fault | Change | Detector | Observed failure |
+|---|---|---|---|
+| M01 | Disable digest comparison | test_drift_after_warmup | Altered bytes accepted |
+| M02 | Ignore approval ID | test_approval_independent_of_digest | Digest-matched null approval accepted |
+| M03 | Skip v1 pin | test_drift_after_warmup | Altered v1 accepted |
+| M04 | Drop final design | test_grid | Inventory differed |
+| M05 | Widen only 16-bit to ±20 | test_common_range | Limits differed |
+| M06 | Send internal ties down | test_every_threshold_and_neighbor | Code array differed |
+| M07 | Reconstruct at lower edge | test_every_threshold_and_neighbor | Voltage array differed |
+| M08 | Skip signal/grid validation | test_wrong_grid | Mismatched metadata accepted |
+| M09 | Scale by recording peak | test_no_adaptive_gain | Fixed input code changed |
+| M10 | Expose writable codes | test_immutable_and_independent | Write access restored |
+
+The [existing training runner](../tests/check_training_mutations.py) reproduced B01–B18 with control exit 0 and each mutant exit 1. B01 and B02 triggered the secondary roster guard, B03 the missing patient-count rejection, B04 the unexpected decoder count. B05–B07 lost denominator, nesting and replay rejections. B08–B11 changed boundary vectors, worst fraction, RMSE and tolerance enforcement. B12–B14 lost index, predecessor and reserve checks. B15 lost collision protection. B16–B18 lost aggregate, changed-input and tracked-data rejection. These are selected faults, with no comprehensive correctness guarantee.
+
+## CL-008 independent B5 review
+
+**2026-12-30 · AC-01 through AC-27 passed.** The project lead executed V1–V6 on the B5 working tree based on `19d6e97472bef81651ff4dcbadc8e603c4c86ab3`. All verification commands returned zero according to the lead. The following measurements are separate from the initial B5 runs above.
+
+| Lead verification | Result |
+|---|---|
+| V1–V2 | Dependency consistency passed. Seven fingerprints, both original reports, the training archive, canonical aggregate, provenance and 30 predecessor fingerprints matched. |
+| V3 | 182/182 feature tests passed in 4.753 s. |
+| V4 | All 27 designs passed independent ADC arithmetic, common-range, dimension and immutability checks. Both targeted mutation campaigns detected every selected fault (10/10 benchmark and 18/18 training). |
+| V5 | 292/292 regression tests passed in 8.179 s. |
+| V6 | 57/57 protected fingerprints matched. Ten private paths ignored, five modified and five new public files, no staged changes. Whitespace and privacy checks passed. Combined allocation 630,784 bytes and approximately 26.79 GiB free. |
+
+Before recording this review, Codex reproduced the lead's ten-file SHA-256 `db2238e4fb30dbf088e8be3a94af58a8db53dd9b9f734b3544dfab015936f0ad` and protected inventory SHA-256 `77462abfd06673d865206cc9c65e79f5566e0915100e6f50aee7f8ea3d4c66b1`. The first hash identifies the state **before** these documentation edits. The [tested B5 fingerprints](#tested-b5-state) remain unchanged. Read-only checks confirmed both report hashes, replay linkage, canonical aggregate and provenance equality, workload totals and [D-075](decisions.md#d-075-common-benchmark-range) against the saved evidence. No waveform processing or repeat audit was required.
+
+The [scientific limitations](research_record.md#training-audit-and-range-decision) remain. The independent review completed AC-27. Additional active time unreported.
+
+## CL-008 formal acceptance
+
+**2026-12-30 · The project lead formally accepted CL-008, Fixed-range Quantizer and Clipping Audit.** AC-28 completes [all 28 criteria](#cl-008-acceptance-framework). The lead accepted the [D-075 common ±10 mV policy](decisions.md#d-075-common-benchmark-range), verified training audit and replay, [independent B5 results](#cl-008-independent-b5-review) and documented residual clipping. The [training archive](tasks/CL-008-training-audit.json) preserves the original results.
+
+Before recording acceptance, Codex confirmed the reviewed ten-file SHA-256 `ec2f7b685de800cd8afdb6b9c7fab707952227e4ac720a330d6fc39edbdc0f93`. Acceptance updates only documentation. The tested policy, implementation, tests, mutation runner and evidence retain their verified fingerprints. Publication and independent review of the final commit remain pending at this checkpoint. M2 stays open.

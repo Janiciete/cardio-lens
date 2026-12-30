@@ -11,8 +11,8 @@ This is the canonical record of decisions, not a transcript of conversations. ID
 | D-003 | Five diagnostic superclasses, multi-label, not a single mutually exclusive class | A recording may have multiple diagnostic findings; preserves co-occurrence | [Mapping and audit verified](project_log.md#cl-004-evidence-review) under D-032 through D-037. |
 | D-004 | Folds 1–8 training, 9 validation, 10 test; verify patient separation | Avoid leakage and select designs without tuning to held-out data | [Zero pairwise patient-ID overlaps](research_record.md#cl-005-structural-results) in both cohorts. [M1 accepted](#m1-data-acceptance). |
 | D-005 | 1/3/12 lead sets (II; I, II, V2; conventional 12), 100/250/500 Hz, 8/12/16 bits | Factorial grid enables controlled comparisons; not electrode count or physical circuit validation | Planned protocol approved; 27 configurations; verify in M2 |
-| D-006 | Fixed input-referred ADC range, training-only clipping check; initial ±10 mV | Fair bit-depth comparisons, preserves physical amplitude; reject record-by-record scaling before quantization | Fixed-range approach approved; numeric range provisional; audit before benchmark |
-| D-007 | Anti-alias before resampling and use uniform midrise quantization | Avoid aliasing and make reconstruction and saturation explicit | [CL-007 resampling](#cl-007-anti-aliased-resampling) and [CL-008A candidate comparison](#cl-008a-quantization) approved. Final range open. |
+| D-006 | Fixed input-referred ADC range, training-only clipping check; initial ±10 mV | Fair bit-depth comparisons, preserves physical amplitude; reject record-by-record scaling before quantization | [D-075](#d-075-common-benchmark-range) confirms ±10 mV after the training audit. |
+| D-007 | Anti-alias before resampling and use uniform midrise quantization | Avoid aliasing and make reconstruction and saturation explicit | [CL-007 resampling](#cl-007-anti-aliased-resampling), [candidate comparison](#cl-008a-quantization) and [common range](#d-075-common-benchmark-range) approved. |
 | D-008 | Preserve unmodified source and use simulated 12-lead/500 Hz/16-bit reference separately | Requantizing source is not identical to original digitization; separates simulation effects | Planned protocol; validate implementation |
 | D-009 | Feature-based multi-label RF required; prevalence baseline; CNN 1D optional | Practical, interpretable baseline; richer learned features if time/resources permit | Approved; exact features/hyperparameters and CNN subset open |
 | D-010 | Unweighted and balanced per-label RF baselines; defer SMOTE/ADASYN and synthetic training data | Class imbalance requires comparison, while synthetic examples in multi-label ECG may distort labels/morphology | Explicitly approved after Lesson 1.5; actual performance pending |
@@ -141,12 +141,19 @@ On 2026-12-29 the lead confirmed [checkpoint publication](project_log.md#cl-008a
 
 **2026-12-30 · [Evidence review](project_log.md#cl-008b-independent-evidence-review).** Both synthetic executions support B1–B5. The lead [accepted the software and approved a separate checkpoint](project_log.md#cl-008b-software-acceptance) to freeze the implementation before observing any training results. Publication leaves the pinned predecessors intact. Keep the runtime revision and environment unchanged from production through replay. Lead acceptance, publication and permission for real-data access remain distinct decisions.
 
+## D-075 Common benchmark range
+
+**2026-12-30 · Approved by the project lead.** After reviewing the authenticated B2/B3 reports and [B4 comparison](research_record.md#training-audit-and-range-decision), the lead chose Option B, −10 to +10 mV (20 mV span), for every one of the 27 benchmark designs. The lead prioritized lower-depth resolution and reduced saturation together. Relative to ±5 mV, twelve-lead 500 Hz clipping fell 85.6% and affected recordings fell from 238 to 34. The approved setting had the lowest eight-bit total RMSE on five grids and half the voltage step of ±20 mV.
+
+±5 mV offered finer resolution. ±20 mV reduced multilead high-depth RMSE. The selected range still clipped on eight grids, reaching 9.5% within one recording. The rubric established no automatic optimum. Retain clipped samples and recordings. No adaptive range, normalization, exclusion or configuration-specific override is authorized.
+
+The [version 2 policy](../configs/quantizer-v2.json) implements this decision under D-064. Its authority is limited to the common benchmark ADC. The protocol v1.2 text, historical MVP, v1 comparison policy, experiment and frozen input fingerprints retain their original meaning. [Synthetic verification](project_log.md#cl-008-b5-verification) confirmed the midpoint specification and agreement with the frozen baseline across all 27 designs. The lead [formally accepted CL-008](project_log.md#cl-008-formal-acceptance) on 2026-12-30. Benchmark execution and M2 verification remain separate decisions.
+
 ## How to add a decision
 Record date/phase, ID, question, alternatives and trade-offs, chosen approach, approval by project lead, verification plan, actual evidence/status and any superseded decision. Minor code refactors without a meaningful trade-off need not get separate decision IDs; material assumptions, exclusions, metric changes, experimental outcomes and deviations do.
 
 ## Open research choices
 - Clinical annotation uncertainty remains a limitation. Any adjudication or change to D-032 through D-037 requires separate approval.
-- Final common input range following separately authorized training-only clipping review.
 - Feature set, model parameters, class threshold policy, undefined metrics, validation selection and pilot resource budget.
 - Finalists, uncertainty strategy, optional CNN/noise experiment scope and deployment artifact policy.
 - Software license (D-024).

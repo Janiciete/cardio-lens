@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "purpose": "benchmark",
+  "approval": "D-075",
+  "approved_on": "2026-12-30",
+  "input_range_mv": [-10.0, 10.0],
+  "scope": "all_27_configurations",
+  "method": "uniform_midrise",
+  "internal_threshold": "higher_code",
+  "clip": "strictly_outside_closed_range",
+  "preserve_overrange_recordings": true,
+  "mvp_sha256": "afe589569ecfd3841b250d23aa12114c13a7cbac0911cafceacb5f658d127909",
+  "comparison_policy_sha256": "e0a88a9581995130a9d2302f3db04815effc4c438b17b598ef732c8fd195bf6e",
+  "training_aggregate_sha256": "8298258ce05209bee9bbfafd59d63e1fdc2d2fc715438fa25df87e361d34ab85"
+}

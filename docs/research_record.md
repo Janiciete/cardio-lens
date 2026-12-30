@@ -242,3 +242,31 @@ Both paths share the source decoder, lead selector and resampler. Matching summa
 - Active time reported by lead:
 
 Do not enter estimated results as observations. Keep experiment manifests and compact result files under results/ when produced. Link evidence by relative path or commit after the lead creates it; no fabricated commit IDs.
+
+## Training audit and range decision
+
+**2026-12-30 · Protocol v1.2, [D-075](decisions.md#d-075-common-benchmark-range).** After software publication at `19d6e97472bef81651ff4dcbadc8e603c4c86ab3`, the lead personally ran preflight, production and complete independent replay in the same clean environment. The [aggregate archive](tasks/CL-008-training-audit.json) retains the original measurements and identifies the later policy separately. Both passes covered 17,084 eligible training recordings from 14,823 patients in folds 1–8. No label stratification, rescaling, additional exclusions or held-out waveform analysis. Keep the 21,388-record eligible cohort and publisher assignments unchanged.
+
+The [predetermined rubric](#cl-008-clipping-review-rubric) requires inspection of every nonzero population. For each matched grid, the table gives strictly clipped scalar samples / affected recordings / maximum percentage clipped within a recording. Scalar denominator = 17,084 × 10 × Hz × lead count. Do not pool overlapping subsets or count the same clipping three times for bit depth.
+
+| Leads | Hz | ±5 mV | ±10 mV | ±20 mV |
+|---:|---:|---:|---:|---:|
+| 1 | 100 | 32 / 2 / 2.900 | 0 / 0 / 0 | 0 / 0 / 0 |
+| 1 | 250 | 78 / 2 / 2.800 | 1 / 1 / 0.040 | 0 / 0 / 0 |
+| 1 | 500 | 155 / 2 / 2.800 | 2 / 1 / 0.040 | 0 / 0 / 0 |
+| 3 | 100 | 2392 / 61 / 33.267 | 150 / 8 / 2.533 | 49 / 4 / 1.167 |
+| 3 | 250 | 6125 / 62 / 33.133 | 611 / 10 / 5.720 | 227 / 4 / 1.427 |
+| 3 | 500 | 12544 / 64 / 33.140 | 1790 / 10 / 9.500 | 1048 / 4 / 5.360 |
+| 12 | 100 | 9208 / 218 / 25.567 | 1125 / 30 / 4.267 | 387 / 9 / 1.908 |
+| 12 | 250 | 23170 / 233 / 25.540 | 3071 / 33 / 4.273 | 1068 / 10 / 1.880 |
+| 12 | 500 | 46662 / 238 / 25.545 | 6716 / 34 / 4.275 | 2727 / 10 / 1.853 |
+
+At ±10 mV and 500 Hz, 12 leads gave 4,120 low and 2,596 high excursions, or 6.55 per million combined. One exact positive endpoint remained in range. V5 contributed 2,564 excursions. With three leads, I contributed 1,661 of 1,790. The pooled fractions conceal concentration. At 250 Hz, the largest positive input implied by the upper exceedance was approximately 38.306 mV compared with 32.716 mV at 500 Hz. Different sampling grids and filtering can affect extrema. Aggregate data cannot determine the source or significance of any individual excursion.
+
+The archive gives signed bias, MAE, RMSE and maximum absolute error in mV for all comparisons. Granular and total errors include every sample. In-range denominators change with the candidate. At 12 leads, 500 Hz and 12 bits, total MAE was 0.738 / 1.312 / 2.457 µV for ±5 / ±10 / ±20 mV. Corresponding total RMSE was 40.052 / 27.933 / 11.066 µV. Rare large errors carry more weight when squared. ±5 mV minimized granular and in-range RMSE on all 27 matched designs. ±20 mV minimized total RMSE on every multilead grid at 12 and 16 bits.
+
+The lead approved **−10 to +10 mV** as a lower-depth precision and saturation compromise. The 12-lead 500 Hz clipping reduction versus ±5 mV was approximately 85.6%. At 8 bits this choice minimized total RMSE on five grids and retained half the step of ±20 mV. Eight grids still clipped. There is no automatic optimum. The [v2 policy](../configs/quantizer-v2.json) governs future use while v1 and the MVP remain frozen historical inputs. Retain all samples, including clipped ones, and the unmodified source separately from the simulated reference.
+
+Repeated production and original aggregates matched in canonical bytes. The separate signed-bin and moment calculations agreed under the specified tolerances. Both paths share decoding, calibration, selection, filtering and numerical libraries. No isolated oracle residuals were saved. These data cannot establish physical device performance, safety, clinical validity or effects on classification. A future benchmark will be conditional on this common range.
+
+**2026-12-30 · [CL-008 accepted](project_log.md#cl-008-formal-acceptance).** The project lead accepted the fixed-range quantizer and clipping audit after independent verification of D-075. The training measurements remain attributed to the three-candidate audit on the original experiment revision. The later benchmark policy was verified on synthetic inputs. No additional waveform processing or predictive evaluation was part of acceptance.
