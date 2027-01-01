@@ -307,6 +307,14 @@ CardioLens maintains a structured record of research methodology, engineering de
 - [x] Common fixed ±10 mV range approved
 - [x] [Independent B5 software verification and evidence review](docs/project_log.md#cl-008-independent-b5-review)
 - [x] [Formal CL-008 acceptance by the project lead](docs/project_log.md#cl-008-formal-acceptance)
+- [x] [CL-008 publication confirmed](docs/project_log.md#cl-008-publication)
+- [x] [CL-009A theoretical payload accepted locally](docs/project_log.md#cl-009a-stage-acceptance)
+- [x] [CL-009B single-record voltage fidelity accepted locally](docs/project_log.md#cl-009b-stage-acceptance)
+- [x] [CL-009C pooled fidelity and recording RMSE distributions checked on invented signals](docs/project_log.md#cl-009c-synthetic-integration)
+- [x] [CL-009C project-lead verification and local acceptance](docs/project_log.md#cl-009c-stage-acceptance)
+- [x] [CL-009D local synthetic regression and mutation checks](docs/project_log.md#cl-009d-local-verification)
+- [x] [Independent CL-009D verification and evidence review](docs/project_log.md#cl-009d-independent-review)
+- [x] [Formal CL-009 acceptance across A–D](docs/project_log.md#cl-009-formal-acceptance) for theoretical payload and [synthetic waveform fidelity verification](docs/tasks/CL-009-metrics.json)
 - [ ] ECG acquisition simulation
 - [ ] Machine learning pipeline
 - [ ] Experimental benchmarking
@@ -319,7 +327,7 @@ CardioLens maintains a structured record of research methodology, engineering de
 
 The [aggregate evidence](docs/tasks/M1-data-verification.json) links the verified inputs, labels and waveform checks. The [research record](docs/research_record.md#m1-data-review) explains what these checks establish. The range audit used simulated acquisition on training data. Predictive experiments and clinical validation remain outside this evidence.
 
-**M2 Acquisition is open.** The lead published [CL-006](docs/project_log.md#cl-006-publication) and [CL-007](docs/project_log.md#cl-007-publication). After [Phase A](docs/project_log.md#cl-008a-evidence-review), both [R1 executions](docs/project_log.md#r1-independent-evidence-review) passed 120 targeted tests and 230 regression tests and detected all 38 selected mutations. On 2026-12-29 the lead [accepted R1 and approved the combined CL-008A/R1 checkpoint for publication](docs/project_log.md#cl-008a-r1-formal-acceptance). The lead [accepted CL-008B software](docs/project_log.md#cl-008b-software-acceptance) on 2026-12-30. The [range decision](docs/decisions.md#d-075-common-benchmark-range) is approved. The lead [accepted CL-008](docs/project_log.md#cl-008-formal-acceptance) on 2026-12-30 with 28/28 criteria satisfied. Integrated M2 verification remains pending.
+**M2 Acquisition is open.** The lead published [CL-006](docs/project_log.md#cl-006-publication) and [CL-007](docs/project_log.md#cl-007-publication). After [Phase A](docs/project_log.md#cl-008a-evidence-review), both [R1 executions](docs/project_log.md#r1-independent-evidence-review) passed 120 targeted tests and 230 regression tests and detected all 38 selected mutations. On 2026-12-29 the lead [accepted R1 and approved the combined CL-008A/R1 checkpoint for publication](docs/project_log.md#cl-008a-r1-formal-acceptance). The lead [accepted CL-008B software](docs/project_log.md#cl-008b-software-acceptance) on 2026-12-30. The [range decision](docs/decisions.md#d-075-common-benchmark-range) is approved. The lead [accepted CL-008](docs/project_log.md#cl-008-formal-acceptance) on 2026-12-30 with 28/28 criteria satisfied. [CL-009](docs/project_log.md#cl-009-formal-acceptance) passed all 13 criteria on 2026-12-31. Empirical waveform fidelity measurements and integrated M2 verification require separate authorization.
 
 ## Limitations
 

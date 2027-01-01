@@ -149,11 +149,37 @@ On 2026-12-29 the lead confirmed [checkpoint publication](project_log.md#cl-008a
 
 The [version 2 policy](../configs/quantizer-v2.json) implements this decision under D-064. Its authority is limited to the common benchmark ADC. The protocol v1.2 text, historical MVP, v1 comparison policy, experiment and frozen input fingerprints retain their original meaning. [Synthetic verification](project_log.md#cl-008-b5-verification) confirmed the midpoint specification and agreement with the frozen baseline across all 27 designs. The lead [formally accepted CL-008](project_log.md#cl-008-formal-acceptance) on 2026-12-30. Benchmark execution and M2 verification remain separate decisions.
 
+## CL-009 measurement decisions
+
+**2026-12-30 · Project-lead approval.** These [measurement definitions](research_record.md#cl-009-measurement-policy) extend the protocol v1.2 resource objective. Initial authorization covered CL-009A payload software and its synthetic checks. The remaining stages required separate authorization.
+
+| ID | Approved choice | Rationale and trade-off |
+|---|---|---|
+| D-076 | Report scalar count, bits/s, total bits, packed bytes, reference ratio and percent reduction. | Relative values make the 96,000 bits/s baseline visible alongside absolute totals. Storage and link costs require separate evidence. |
+| D-077 | Compare against the original calibrated retained channels on the common grid and the native pre-ADC voltage for ADC error. | Using the simulated reference as truth would hide its own quantization. The source still contains measurement noise. |
+| D-078 | Linear interpolation for evaluation at 500 Hz, exact knots, non-repeating right reflection and exact identity at 500 Hz. | Comparing coincident samples alone misses intervening errors. Linear reconstruction introduces smoothing and a boundary assumption. |
+| D-079 | Measure all ten seconds and separately report [0,1), [1,9), [9,10) seconds. | Edge summaries expose concentrated errors while every observation remains in the primary result. |
+| D-080 | Separate native ADC, sampling with interpolation, combined and common-grid ADC errors. | A single score obscures attribution. Preserve granular versus clipping effects and the cross term in combined squared error. |
+| D-081 | Report retained channels and coverage. Match II across all designs and I, II, V2 between 3 and 12 leads. | Different channel populations confound rankings. No missing-lead imputation. |
+| D-082 | Headline fidelity RMSE, plus MAE, signed bias, peak absolute error (mV) and uncentered relative RMS (%). | Complement absolute error with scale and direction. Macro-AUROC remains the future primary predictive metric. No clinical thresholds. |
+| D-083 | Pool scalar totals separately by design and comparison. Also report per-lead and per-record results with deterministic recording summaries. | Averaging RMSE changes the estimand. Patients with repeated recordings contribute more observations. |
+| D-084 | Exact structural and integer checks, strict validation, bounded numerical tolerances and explicit undefined relative values. | Floating reductions need scale-aware checks. Denominator offsets would alter the measurement. |
+| D-085 | Synthetic software verification only. | Empirical fidelity requires separate authorization and provenance checks. Preserve the frozen cohort, folds and D-075. |
+
+## CL-009C engineering decisions
+
+**2026-12-31 · Approved by the project lead.** These engineering choices implement D-083 and D-084 without changing D-075–D-085 or the reporting populations.
+
+- **C1, option A.** Share internal sufficient statistics between the single-record scorer and population calculations. Preserve B's public signatures and frozen result fields. Rounded record metrics lose reference energy. A second implementation would duplicate the formulas and risk drift. Retain the historical B hash and verify compatibility against its tests.
+- **C2, option A.** Retain compact in-memory recording RMSE values for exact linear quantiles and maximum. This avoids approximation and disk-backed scalar files. Memory grows linearly with recording count. Reassess the full working set before any separately authorized cohort work.
+
+**2026-12-31 · Acceptance.** Following [independent review](project_log.md#cl-009d-independent-review), the lead [accepted CL-009A–D together](project_log.md#cl-009-formal-acceptance) and authorized one combined publication. D-075 through D-085 remain unchanged. Empirical fidelity evaluation requires its own resource review and approval.
+
 ## How to add a decision
 Record date/phase, ID, question, alternatives and trade-offs, chosen approach, approval by project lead, verification plan, actual evidence/status and any superseded decision. Minor code refactors without a meaningful trade-off need not get separate decision IDs; material assumptions, exclusions, metric changes, experimental outcomes and deviations do.
 
 ## Open research choices
 - Clinical annotation uncertainty remains a limitation. Any adjudication or change to D-032 through D-037 requires separate approval.
-- Feature set, model parameters, class threshold policy, undefined metrics, validation selection and pilot resource budget.
+- Feature set, model parameters, class threshold policy, undefined predictive metrics, validation selection and pilot resource budget.
 - Finalists, uncertainty strategy, optional CNN/noise experiment scope and deployment artifact policy.
 - Software license (D-024).

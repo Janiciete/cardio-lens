@@ -38,7 +38,17 @@ Phase 1 — Research MVP. [M0 Foundation passed](#m0-foundation-verification) on
 - [x] CL-008B checkpoint publication confirmed by the lead.
 - [x] Separately authorized training-only audit and replay.
 - [x] Common range decision and [formal CL-008 acceptance](#cl-008-formal-acceptance).
-- [ ] Final CL-008 publication independently confirmed.
+- [x] [Final CL-008 publication independently confirmed](#cl-008-publication).
+- [x] [CL-009A payload independent verification and review](#cl-009a-independent-review).
+- [x] [CL-009A stage accepted locally](#cl-009a-stage-acceptance).
+- [x] [CL-009B independent execution and evidence review](#cl-009b-independent-review).
+- [x] [CL-009B formally accepted locally](#cl-009b-stage-acceptance).
+- [x] [CL-009C local integration on invented signals](#cl-009c-synthetic-integration).
+- [x] [CL-009C independent verification and review](#cl-009c-independent-review).
+- [x] [CL-009C formal stage acceptance](#cl-009c-stage-acceptance).
+- [x] [CL-009D local synthetic verification](#cl-009d-local-verification).
+- [x] [Independent D execution and final evidence review](#cl-009d-independent-review).
+- [ ] Formal CL-009 acceptance.
 - [ ] Acquisition simulation.
 - [ ] Baseline training and benchmarking.
 - [ ] Design-space exploration and optimization.
@@ -1333,3 +1343,241 @@ The [scientific limitations](research_record.md#training-audit-and-range-decisio
 **2026-12-30 · The project lead formally accepted CL-008, Fixed-range Quantizer and Clipping Audit.** AC-28 completes [all 28 criteria](#cl-008-acceptance-framework). The lead accepted the [D-075 common ±10 mV policy](decisions.md#d-075-common-benchmark-range), verified training audit and replay, [independent B5 results](#cl-008-independent-b5-review) and documented residual clipping. The [training archive](tasks/CL-008-training-audit.json) preserves the original results.
 
 Before recording acceptance, Codex confirmed the reviewed ten-file SHA-256 `ec2f7b685de800cd8afdb6b9c7fab707952227e4ac720a330d6fc39edbdc0f93`. Acceptance updates only documentation. The tested policy, implementation, tests, mutation runner and evidence retain their verified fingerprints. Publication and independent review of the final commit remain pending at this checkpoint. M2 stays open.
+
+## CL-008 publication
+
+The lead confirmed publication and independent public review of `03cddceffb624152cbc2b46e01b452c32f01a73d` on main. The ten published files have combined SHA-256 `29ce3d0ebbd2086909e83cd089225454d24a9fca70e723610fb8cff9e5f09fcd`. The CL-009A baseline check reproduced this digest from Git objects, authenticated the v2 benchmark policy, the archived training aggregate and its 30 predecessor pins, and checked the annotated M1 tag. The previous 292-test result belongs to CL-008.
+
+## CL-009 acceptance framework
+
+**2026-12-30 · Approved.** The project lead approved [D-076–D-085](decisions.md#cl-009-measurement-decisions), the [methods addendum](research_record.md#cl-009-measurement-policy), the four stages below, 13 criteria and 14 proposed mutation cases. Each stage requires separate execution authorization.
+
+| Stage | Scope | Status |
+|---|---|---|
+| A | Payload arithmetic and specification checks | [Accepted locally](#cl-009a-stage-acceptance). |
+| B | Alignment, boundary rules and stage-specific fidelity | [Accepted locally](#cl-009b-stage-acceptance). |
+| C | Aggregation and synthetic acquisition integration | [Accepted locally](#cl-009c-stage-acceptance). |
+| D | Controlled mutations, regression, independent review and acceptance | [Independent results reconciled](#cl-009d-independent-review). [Feature accepted](#cl-009-formal-acceptance). |
+
+**Review status, 2026-12-31.** AC-01 through AC-12 passed for the approved synthetic scope. The project lead completed AC-13 by explicit acceptance. All 13 criteria are satisfied.
+
+| Criterion | Requirement | Evidence through formal acceptance |
+|---|---|---|
+| AC-01 | Approved scope, authenticated baseline, frozen expectations and resource gates before code | Established through D including the frozen mutation plan |
+| AC-02 | Exact 27-design inventory, duration, payloads, ties, ratios and reference | Local and lead checks passed |
+| AC-03 | Distinguish logical payload from storage, communication overhead, cost, power and clinical claims | Documented with a worked example |
+| AC-04 | Preserve CL-006–008, D-075, provenance, source and all observations | Single-source construction and synthetic preservation checked |
+| AC-05 | Timing, identity, edges, shapes and disjoint windows | Both synthetic executions passed |
+| AC-06 | Stage residuals, reference units, denominators and cross terms | Both synthetic executions passed |
+| AC-07 | Retained and matched leads with explicit coverage | Both C runs covered 27 designs, individual leads and both matched groups |
+| AC-08 | Pooled, per-lead, per-record and undefined-value checks | Both C runs passed pooling, exact distribution and zero-energy checks |
+| AC-09 | Reject invalid designs, metadata and signals before publication without data access | A–C rejection checks independently verified within synthetic scope |
+| AC-10 | Synthetic integration, feature and regression checks with reconciled inventories | Identical 369/369 test inventories passed in both D runs. Integrated outputs matched |
+| AC-11 | Controlled mutations with attributed outcomes and resolved gaps | Each campaign passed 60 controls and detected 20/20 at intended assertions. No exclusions |
+| AC-12 | Resources, privacy, fingerprints and reviewed evidence | Both executions within synthetic limits. Original and lead evidence authenticated, 58 public and 30 historical pins preserved |
+| AC-13 | Independent lead verification, evidence reconciliation and explicit feature acceptance | Independent verification and review complete. [Explicit project-lead acceptance](#cl-009-formal-acceptance) on 2026-12-31 |
+
+## CL-009A payload checks
+
+**2026-12-31 · Local synthetic verification.** The authenticated [design loader](../src/cardiolens/benchmark_adc.py) supplies the ordered grid to [payload.py](../src/cardiolens/payload.py). The [tests](../tests/test_payload.py) use a literal specification table and rational comparisons. After a session interruption, the two methods documents and both Python files matched their creation checkpoint. No test outcome from the interrupted session was assumed. Static test inventories were recorded before running these commands from the repository root.
+
+```sh
+.venv/bin/python -B -m unittest discover -s tests -p 'test_payload.py' -v
+(cd tests && ../.venv/bin/python -B -m unittest -v test_config test_acquisition test_benchmark_adc)
+```
+
+| Suite | Expected / discovered / passed | Failures / errors / skips | Runner / wall seconds | Exit |
+|---|---|---|---|---|
+| Payload | 11 / 11 / 11 | 0 / 0 / 0 | 0.007 / 2.325273 | 0 |
+| Configuration, acquisition, benchmark ADC | 34 / 34 / 34 (4 + 14 + 16) | 0 / 0 / 0 | 0.256 / 1.138364 | 0 |
+
+Local Darwin arm64, Python 3.11.15, NumPy 2.4.6, SciPy 1.17.1, WFDB 4.3.1. Maximum child-process RSS across the checks was 184,123,392 bytes. An additional specification comparison verified the 27 ordered IDs, all four integer fields and both relative outputs against frozen rational values (0.853320 wall seconds, exit 0). The 408,000 scalar positions sum logical counts across the 27 hypothetical ten-second designs. No cohort signals were read. No new mutation run or complete regression campaign was performed.
+
+| SHA-256 target | Digest |
+|---|---|
+| Payload implementation | `084ba481fbe3c4b3d8eb2591ffe72dd101cb1f271046c2ef752e39daf8f7b8e9` |
+| Payload tests | `6cc36f20d0d38958843353fa7b44400d43809ff789bbfa057a1d90c139351445` |
+| Theoretical table | `23b013b7ab20207fc1ba3d39f193d51ec734be7383506f0d0383a2d79b44e51a` |
+
+To reproduce the table digest, serialize the ordered list of rows as compact Python JSON with comma and colon separators, UTF-8 and a final LF. Each row is a list of ID, scalar count, bits/s, recording bits, packed bytes, reference ratio and percent reduction, in that order. Integer fields are exact. Relative checks use the approved 1e−12 absolute and relative tolerances. This fingerprint identifies one representation of computed theoretical values.
+
+The [subsequent lead verification](#cl-009a-independent-review) is recorded separately. Active time unreported. No empirical fidelity, predictive results, feature acceptance or M2 decision.
+
+## CL-009A independent review
+
+**2026-12-31 · Project-lead execution, reviewed by Codex.** The lead reported exit code 0 for each of V1–V6. The exact seven-file inventory reviewed before this log update was `59c910639aea28c5bb6e3eb5ba656e6a5ccd76cac4dc09f3a6815016ff7e462b`. This identifies the tested working files on the [CL-008 publication](#cl-008-publication), distinct from a published CL-009 revision.
+
+| Stage | Lead's independent result |
+|---|---|
+| V1 | Baseline revision, ten-file publication fingerprint, annotated M1 tag and environment checks passed. |
+| V2 | 58/58 protected public files and 30/30 CL-008 predecessors matched. Public inventory SHA-256 `9fbe5e9906e7cb01d26e507d6463cf64dc4f7b81ccdc68d7a374307021ca173c`. |
+| V3 | 11/11 payload tests passed in 0.007 s. |
+| V4 | 34/34 selected regression tests passed in 0.258 s. |
+| V5 | 27/27 designs, 408,000 theoretical scalar positions and the [original table digest](#cl-009a-payload-checks) matched. |
+| V6 | All 14 private paths ignored. Allocation 565,248 bytes and 25.275585174560547 GiB free. Whitespace checks passed and staging was empty. |
+
+Codex authenticated the original 45 named test outcomes and both frozen mathematical records. The regression runner differed by 0.002 s between executions. The outcomes agreed. A separate reconstruction from the approved factors and rational ratios reproduced all 27 ordered rows and the same table digest. There are 22 distinct data rates, so indexing solely by rate would lose designs. The lead also reported a matching external recalculation. No successful suite was repeated for this review.
+
+AC-01–03 are supported for A. The payload portions of AC-04, AC-09, AC-10 and AC-12 passed. The lead completed the stage-specific verification and reconciliation portion of AC-13. AC-05–08, AC-11 and outstanding integration, evidence and acceptance gates remain open. No discrepancy requires a method change. Explicit stage acceptance and separate B authorization are pending. No waveform fidelity measurement, mutation execution or M2 decision occurred.
+
+## CL-009A stage acceptance
+
+**2026-12-31 · The project lead formally accepted CL-009A.** All 16 stage-specific checks passed, including the [independent V1–V6 verification](#cl-009a-independent-review), 11/11 payload tests, 34/34 selected regressions and 27/27 theoretical designs. The 16 checks support the stage A portion of the 13 feature criteria. The reviewed seven-file SHA-256 before these acceptance edits was `38e7228aa637e49566ea6a07fabe204eae3b028cc504cf4d7237a544ef858dc1` on the CL-008 base `03cddceffb624152cbc2b46e01b452c32f01a73d`. The [payload implementation, tests and table hashes](#cl-009a-payload-checks) remain fixed.
+
+The lead chose a local checkpoint and deferred publication until overall CL-009 acceptance. Preserve the tested files and their digests across stages. Only stage B single-record synthetic work is newly authorized. No new cohort access, mutation campaign or milestone decision.
+
+## CL-009B single-record fidelity
+
+**2026-12-31 · Implemented and verified locally on invented inputs.** The [methods](research_record.md#cl-009-measurement-policy) and [D-076–D-085](decisions.md#cl-009-measurement-decisions) remain unchanged. The intervening A acceptance documentation gave seven-file SHA-256 `00e419a21e8dc74cac0072088f1290af0f41d6b8e9bcaa5742f1ec4e077a31b0` before adding B code. The A module, tests and theoretical table remain unchanged.
+
+[CL-009B](../src/cardiolens/fidelity.py) accepts one CL-005 source and one authenticated CL-006 design in `measure_fidelity`. CL-005 supplies calibrated mV and canonical metadata but carries no recording identifier. The comparison derives X, A and Q together through the accepted selection, resampling and D-075 ADC interfaces. Callers cannot supply separately obtained A or Q. The caller remains responsible for the identity and calibration of the original source. Channel coverage follows the retained design and explicit compared names. Optional matched channels are II or I, II, V2 when present. No missing lead is inferred.
+
+`align_to_500` produces independent immutable float64 mV samples for evaluation. Straight segments between native knots and the reflected extension estimate unobserved values. They cannot recover lost detail. Sampling is scored against X, native ADC reconstruction against A, combined acquisition against X and the common-grid ADC contribution against U(A). Pointwise signed residuals must reconcile. The full ten seconds remain primary alongside three disjoint windows. Native counts separate endpoints from excursions. The granular and overrange RMS components use all native scalars. No clipped observations are removed.
+
+RMS calculations scale by peak magnitude before squaring. An exactly zero reference returns a null relative value with the reason `zero_reference_energy`. Absolute errors and sample counts remain available. The tolerances of 1e−12 absolute in the reported unit and 1e−12 relative apply to bounded software fixtures. No clinical interpretation is implied.
+
+### Stage B verification
+
+The [fixture suite](../tests/test_fidelity.py) covers ramps, impulses, signed zero, exact knots, tiny and large energies, signed cancellation, matched channels, source preservation, malformed input and a centered impulse with an analytic Kaiser-sinc response. The expected ADC codes use a direct bin formula. The evaluation oracle interpolates from explicit knots. The 32 feature and 88 selected regression identities were specified before production code and matched discovered outcomes.
+
+```sh
+.venv/bin/python -B -m unittest discover -s tests -p 'test_fidelity.py' -v
+(cd tests && ../.venv/bin/python -B -m unittest -v test_config test_acquisition test_leads test_resampling test_benchmark_adc test_payload)
+```
+
+| Local check | Expected / executed / passed | Failures / errors / skips | Runner / wall seconds | Exit |
+|---|---|---|---|---|
+| Single-record fidelity | 32 / 32 / 32 | 0 / 0 / 0 | 0.080 / 2.312702 | 0 |
+| Configuration, acquisition, leads, resampling, benchmark ADC and payload | 88 / 88 / 88 (4 + 14 + 15 + 28 + 16 + 11) | 0 / 0 / 0 | 0.376 / 1.254219 | 0 |
+
+Local Darwin arm64, Python 3.11.15, NumPy 2.4.6, SciPy 1.17.1 and WFDB 4.3.1. Peak child RSS across the suites was 190,611,456 bytes. In a separate ramp check against NumPy interpolation the largest differences at 100, 250 and 500 Hz were 1.1102230246251565e−16, 0 and 0 mV respectively. Repeating +10, −10, +12, −12 mV on II at 500 Hz and 8 bits gave 1,250 samples below range, 1,250 above and 2,500 on the endpoints. Combined RMSE was 1.4420994691442925 mV on all 5,000 observations. This additional synthetic check took 1.346630 wall seconds and exited 0.
+
+| Tested file | SHA-256 |
+|---|---|
+| Fidelity implementation | `5f740a39bbd776a8a67fb3d458d364028c9ea62d97df59388e6fca21f532fcd7` |
+| Fidelity tests | `ae8b694a237b226f0a39e9023172bfca1d52d0933686a2bfc7937e457dc46987` |
+
+The [lead's subsequent execution](#cl-009b-independent-review) is recorded separately. Active lead time unreported. The fixtures provide no empirical ECG fidelity or predictive results. Population summaries, complete grid integration, mutations, overall regression and the M2 decision remain deferred.
+
+## CL-009B independent review
+
+**2026-12-31 · Project-lead execution.** The lead reported six successful stages, each with exit code 0. Before recording this review, Codex reproduced the nine-file working SHA-256 `93927b55b31f955cbcf303f5e844b63a9a29cc4f367a6648b4116c3e0f92a1b6` on the CL-008 base `03cddceffb624152cbc2b46e01b452c32f01a73d`. The [tested B files](#stage-b-verification), [accepted A files](#cl-009a-payload-checks) and their evidence were unchanged.
+
+| Stage | Lead's independent result |
+|---|---|
+| V1 | Published baseline, M1 tag, interpreter and reserve checks passed. |
+| V2 | 58/58 protected public files and 30/30 historical predecessors matched. |
+| V3 | 32/32 fidelity tests passed in 0.104 s. |
+| V4 | 88/88 selected regressions passed in 0.403 s. |
+| V5 | Maximum interpolation differences at 100, 250 and 500 Hz were 1.1102230246251565e−16, 0 and 0 mV. All five clipping fixture metrics matched. |
+| V6 | Nine public files, 18/18 exclusions, 692,224 bytes allocated and 26.251605987548828 GiB free. Whitespace passed and staging was empty. |
+
+The lead's 5,000-scalar fixture produced RMSE 1.4420994691442925 mV, MAE 1.0390625000000002 mV, zero bias, peak 2.0390625 mV and defined relative RMS 13.056155130649845%. Codex independently checked the four equally weighted signed residuals −0.0390625, +0.0390625, −2.0390625 and +2.0390625 mV using decimal arithmetic. Reference mean square is 122 mV². The resulting five values agreed within the approved bounds. This is a synthetic check of endpoint and overrange behavior.
+
+The original 120 passing test identities matched the frozen inventory and source definitions. No suite was rerun. The scoring path derives all operands from one source. Recording identity and calibration must still be established upstream. Stage C will need separate error and reference energy totals to pool relative measurements, including zero-reference contributions. This does not change the single-record definitions.
+
+All applicable B technical checks passed. Formal B acceptance is pending. Preserve both stages locally for combined publication after overall acceptance. No authorization for C, D, real data or M2 verification follows from this review.
+
+## CL-009B stage acceptance
+
+**2026-12-31 · The project lead formally accepted stage B** following [independent V1–V6 verification](#cl-009b-independent-review). The two suites passed 32/32 and 88/88 (120/120 total). All 58 protected public files and 30 historical predecessors matched. The reviewed nine-file SHA-256 before the acceptance edits was `a87948d8fe1a809b84cad30946d8c86fb75369285731c12e4ca4fc29d50af5b7`. Only the log had changed since the independent execution. The [original B file hashes](#stage-b-verification) identify the accepted implementation before the authorized internal extension.
+
+Keep A and B local for publication after overall feature acceptance. The lead authorized [C1 and C2](decisions.md#cl-009c-engineering-decisions) for synthetic stage C only. No permission for D, real data or M2 verification follows.
+
+## CL-009C synthetic integration
+
+**2026-12-31 · Implemented and checked locally.** The lead approved C1 and C2. Codex used the sequential workflow. Independent lead execution, review and stage acceptance are pending. The nine-file SHA-256 after acceptance documentation and before extending B was `981ae53ada589b204366603dcadf85f4d51f67e7d8aa4f50d4927d67ab1421d3`. The prior implementation, its tests and earlier evidence remain identifiable by the original hashes. The v4 mathematical and inventory expectations were frozen before implementation at SHA-256 `c8a88798b19d7c56633345379e1d36ff6a99f381f02c4c23fff309640b439269`.
+
+The [single-record scorer](../src/cardiolens/fidelity.py) and [streaming implementation](../src/cardiolens/acquisition_metrics.py) share signed residuals, windows and statistics. Scaled float64 block reductions feed wide rational scalar totals. Merges preserve those reduced values without squaring raw extreme voltages. Division and roots occur at finalization under the [approved definitions](research_record.md#cl-009-measurement-policy). Float64 block rounding remains possible. A record with zero reference energy increments the undefined count and still contributes its errors and denominator. The pooled relative result is undefined only when the entire reference has zero energy.
+
+`aggregate_synthetic` consumes invented sources sequentially. Each input supplies three lead selections, nine direct resamplings and 27 fixed-range ADC reconstructions. Each design has four distinct comparisons and four windows including the primary full interval. Retained, individual, matched II and matched I/II/V2 contribute 27, 144, 27 and 18 channel groups. Overlapping labels never increase the denominator. Identical channels share storage only within a design, comparison and interval. Weights reflect scalar observations, so repeated recordings give a patient greater influence. Retained-channel errors cannot measure information missing from omitted leads.
+
+### Stage C verification
+
+The [32 feature tests](../tests/test_acquisition_metrics.py) and 120 selected regression identities matched the frozen inventory. Python 3.11.15, NumPy 2.4.6, SciPy 1.17.1 and WFDB 4.3.1 on macOS arm64. Both commands exited 0 with no failures, errors or skips. Runner times were 5.011 and 0.487 seconds respectively. Complete command times were 6.529 and 1.645 seconds.
+
+```sh
+.venv/bin/python -B -m unittest discover -s tests -p 'test_acquisition_metrics.py' -v
+(cd tests && ../.venv/bin/python -B -m unittest -v test_config test_acquisition test_leads test_resampling test_benchmark_adc test_payload test_fidelity)
+```
+
+An additional synthetic comparison checked the accepted B implementation against C1 across 27 designs on an invented ramp with excursions. All result fields agreed within the approved numerical requirements. Three invented records with II at 0, +12 and −12 mV and other leads zero took 1.244 seconds in the streaming call. Full retained measurements across designs counted 1,224,000 native scalars and 2,160,000 for each common-grid comparison. The 3,456 ordered report entries hashed to `36e01562f3f71a79741a4552bfcf420cb810ad54cf3db8f818565db4daf62383` using compact sorted-key JSON of key/value pairs. This is a synthetic fixture fingerprint for the tested environment.
+
+Recording summaries sort one series at a time and interpolate at (n−1)p. Empty populations fail. The 2,736 distinct series required 65,664 logical bytes for three sources and 306,432 bytes including array headers and capacity. Observed peak process RSS for the comparison and stream check was 209,059,840 bytes. A hypothetical 17,084-record pass would need 373,934,592 logical bytes for RMSE alone. Capacity, interpreter, libraries, statistics and working arrays may exceed the 512 MiB target together. Reassess before any separately authorized real-data work. No waveform copies were persisted. No clinical or predictive inference follows.
+
+| Tested file | SHA-256 |
+|---|---|
+| C1 fidelity.py | `6e23cbed979b95bceb6b7e8b3eeae01b98656f119ec71a4836fb3944ce988503` |
+| acquisition_metrics.py | `f15c43f7b8c0b01811f03d2e9910183e72a9d34c6e3b19ab771d067705f0dd8f` |
+| test_acquisition_metrics.py | `8b29a0b84c747281ba8daf042429f9b5562884cf79accae264c53873cf951168` |
+
+The accepted payload module and both earlier test files are unchanged. Stage D, its 14 mutations and real-data measurements remain deferred. Additional lead time is unreported. M2 remains open.
+
+## CL-009C independent review
+
+**2026-12-31 · Technical review passed. Formal stage acceptance pending.** The project lead reported six successful verification stages with exit codes of 0 on the CL-008 base `03cddceffb624152cbc2b46e01b452c32f01a73d`. Before editing this log, Codex reproduced the 11-file working SHA-256 `fb86caeda18331d9d143d87be7f7dd0b62789a4f61fa4e96275644eeef6f1fbc`. Both verification helpers, [tested C files](#stage-c-verification), the historical B snapshot, accepted A and B tests, four frozen expectation revisions, 58 protected public files and 30 historical predecessor pins matched. The 152 named test methods matched the frozen inventory and original execution records. The review used existing outputs, static inspection and separate scalar arithmetic. No suite or signal pipeline was rerun.
+
+| Observation | Original local execution | Project-lead execution |
+|---|---:|---:|
+| C feature tests | 32/32 in 5.011 s | 32/32 in 5.019 s |
+| Selected regressions | 120/120 in 0.487 s | 120/120 in 0.527 s |
+| Archived B versus C1 | 27/27 | 27/27 |
+| Three-source streaming time | 1.2436954580480233 s | 1.2462939170072787 s |
+| RMSE buffer allocation | 306,432 B | 306,432 B |
+| Comparison process peak RSS | 209,059,840 B | 201,424,896 B |
+
+**C1 and C2.** Both public function declarations and all four public result classes match archived B. The numerical comparison covers the bounded fixture at the approved tolerance. The ordered synthetic aggregate digest from both executions was `36e01562f3f71a79741a4552bfcf420cb810ad54cf3db8f818565db4daf62383`. The 216 labelled channel groups reduce to 171 distinct channel sets within their respective designs. Four comparisons and four intervals give 3,456 labels and 2,736 histories. Full retained totals were 1,224,000 native observations and 2,160,000 in each common-grid comparison. Each interval and overlapping reporting scope keeps its own denominator.
+
+For three constant Lead II inputs of 0, +12 and −12 mV, the 500 Hz eight-bit combined residuals from the D-075 bin rule were 5/128, −261/128 and 261/128 mV. All 15,000 observations contributed. One recording had undefined relative error. The pooled reference energy was positive. Pooled RMSE was 1.6650403034880517 mV, MAE 1.3723958333333333 mV, bias +0.013020833333333334 mV, maximum absolute error 2.0390625 mV and relative RMS 16.99374643631072%. Recording median, p95 and maximum RMSE each equalled 2.0390625 mV. Separate unequal-value fixtures verified percentile interpolation.
+
+**Limits and next gate.** The lead reported 36 private exclusions, 876,544 bytes allocated conservatively, 26.240055084228516 GiB free, empty staging and passing whitespace and content screens before this review. The hypothetical 17,084-record histories alone require 356.61 MiB. A separate capacity review is required before any real-data authorization. Recording provenance remains upstream. These synthetic measurements establish no empirical ECG, clinical or classification result.
+
+The 19 applicable technical and verification checks are satisfied through C-19. Evidence review is complete and the explicit lead decision under C-20 remains open. Keep the combined publication strategy. Stage D's 14 approved mutation cases, full regression and sanitized feature archive await separate authorization. No additional mutations have been approved or executed. Additional active time remains unreported. M2 remains open.
+
+## CL-009C stage acceptance
+
+**2026-12-31 · C-20 passed by explicit project-lead acceptance.** [Independent evidence](#cl-009c-independent-review) established 19/19 technical checks, 6/6 independent stages, 32/32 and 120/120 tests (152/152), 27/27 historical compatibility comparisons and 58/58 protected and 30/30 historical matches. The accepted 11-file digest was `ada17dca707a305a6e347a6d5c7c801493fcd627125e8a38bf3107cd3328566b` before these documentation updates.
+
+The lead approved Option A, preserving M01–M14 and adding X1–X6 for C1 and C2 coverage. Stage D is restricted to synthetic verification and evidence. Keep A–C local until combined feature acceptance and publication. No empirical evaluation or M2 decision.
+
+## CL-009D local verification
+
+**2026-12-31 · Synthetic results.** The [proposed evidence archive](tasks/CL-009-metrics.json) contains all test identities, per-case attribution, resource measurements and separate original and lead measurements. The base was `03cddceffb624152cbc2b46e01b452c32f01a73d`. The tested 13-file working inventory before final reporting hashed to `fbc9745463b703ffd4350ac320018f42ca4d3d4033fba59e777f500004df0671`. Accepted modules and tests were preserved.
+
+The original 367 test methods across 20 files were authenticated before adding [two isolated detectors](../tests/test_metrics_verification.py). One controls the native voltage while using the actual ADC to expose exact cancellation. The other tests nonfinite rejection directly, since later conversion could also reject NaN.
+
+Initial isolated discovery omitted the project root and stopped before execution. A second attempt passed 369 tests but exited 1 after the guard flagged 79 opens. An empty disposable fixture reproduced the ambiguous relative directory name used during descriptor-relative cleanup. Running from a temporary working directory with checkout-data and network guards active resolved the issue. Only the clean run counts. All 369 identities passed in 14.507 s (16.087 s command time), no failures, errors, skips, expected failures, unexpected successes or denied operations. Exit 0 and peak RSS 226,312,192 bytes.
+
+The [runner](../tests/check_metrics_mutations.py) freezes each source edit, diff, detector and assertion signature. It copies only implementation modules, configurations and synthetic tests, checks the imported source and discards each temporary copy. Three equivalent controls establish each timeout as the greater of 30 seconds and five times their median. All 60 controls exited 0. All 20 mutants exited 1 at the specified assertion. All timeouts were 30 s. No secondary-guard credits, survivors, equivalent, invalid, timed-out or infrastructure cases. Campaign exit 0 in 136.694 s with child peak RSS 209,371,136 bytes. Detection among evaluable cases was 20/(20+0). This result applies only to the selected faults.
+
+For local reproduction, run the unmodified suite first and stop if it fails or if the plan digest differs from the argument below. Keep detailed traces private.
+
+```sh
+GIT_OPTIONAL_LOCKS=0 .venv/bin/python -B -m unittest discover -s tests -v
+.venv/bin/python -I -B tests/check_metrics_mutations.py | shasum -a 256
+.venv/bin/python -I -B tests/check_metrics_mutations.py --run 15374ec2f4ab07b94435476bc404a41b776eec2bffb7387577e09f5e987621c4
+```
+
+Integrated reconciliation exited 0 in 0.956 s. The 27-row theoretical table matched the original fingerprint. The 3,456 labels, 2,736 histories and observation counts reconciled. The suite exercised synthetic integration. Historical B compatibility and the ordered C aggregate were authenticated from prior evidence. See the [approved definitions](research_record.md#cl-009-measurement-policy) and [capacity limitation](#cl-009c-independent-review). Independent D execution, evidence review and overall acceptance remain pending. Additional lead time unreported. M2 remains open.
+
+## CL-009D independent review
+
+**2026-12-31 · Technical evidence reconciled.** The lead reported V1–V6 passed with exit codes of 0. The three independent records authenticated against the supplied SHA-256 values. The [integrated archive](tasks/CL-009-metrics.json) keeps the lead measurements separate from [the original execution](#cl-009d-local-verification). Before reporting these results the 14-file inventory matched `e55e586dba3dae9b63e8ae2bd9111753027b5e0d9697e3bae04bc5357bae758e` and the archive matched `abe1b45a9d0632d5ca163d5c7101425eb1a165adc43d8aeded57490eebfc64a9`. The reviewed archive SHA-256 is `d666d022ac5716b13ff86e3d196de6328e89dbf8d39a52acd770fa8f3af99407`.
+
+| Lead run | Outcome | Time | Peak RSS |
+|---|---|---:|---:|
+| Regression | 369/369, zero failures, errors, skips, expected failures, unexpected successes or denied operations | 12.942 s runner | 224,231,424 B |
+| Mutation campaign | 60 passing controls, 20 intended detections, zero other classifications | 121.321 s wall | 210,993,152 B child peak |
+| Integrated reconciliation | Identical output digest | 1.316 s wall | 172,130,304 B launcher child high-water mark |
+
+The review matched all 369 test identities, both sets of 60 isolated controls and all 20 pairs of failure traces after removing temporary directory prefixes. Each mutant exited 1 at the predeclared assertion. The source changes, imports, numerical operands or guard failures and 30-second timeouts reconciled. No incidental failures received credit. Saved evidence was sufficient, so the review did not rerun any campaign.
+
+The selected mutations establish sensitivity to those faults only. D used the accepted C aggregate and historical B comparison evidence. The 356.61 MiB projected history storage excludes other process allocations. A separate resource review and authorization are required before cohort work. No clinical or predictive conclusions follow. The [acceptance framework](#cl-009-acceptance-framework) remains open at AC-13. Combined publication follows formal acceptance. M2 remains open. Lead active time unreported.
+
+## CL-009 formal acceptance
+
+**2026-12-31 · AC-13 passed.** The project lead formally accepted Payload and Waveform Fidelity Metrics after the [independent evidence review](#cl-009d-independent-review). All [13 criteria](#cl-009-acceptance-framework) are satisfied across stages A–D. The lead authorized one combined publication. Publication confirmation remains separate from acceptance.
+
+The reviewed 14-file inventory hashed to `562397c9787b72691691e915d3206e75801816a31743d9354cb5dc4990d952b1`. Only documentation and archive acceptance fields changed after review. The [accepted archive](tasks/CL-009-metrics.json) SHA-256 is `ee9b5e0fdbcad12c7c18209deed3f1500c804fbe85e2dc9b2a21c005c78add0d`. Both 369-test runs and both 20-case campaigns remain the basis of verification.
+
+Acceptance covers theoretical payload and synthetic fidelity software. [Resource and scientific limitations](research_record.md#cl-009-measurement-policy) stand. No empirical waveform evaluation or milestone verification was authorized. M2 remains open.
