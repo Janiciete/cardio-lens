@@ -315,7 +315,8 @@ CardioLens maintains a structured record of research methodology, engineering de
 - [x] [CL-009D local synthetic regression and mutation checks](docs/project_log.md#cl-009d-local-verification)
 - [x] [Independent CL-009D verification and evidence review](docs/project_log.md#cl-009d-independent-review)
 - [x] [Formal CL-009 acceptance across A–D](docs/project_log.md#cl-009-formal-acceptance) for theoretical payload and [synthetic waveform fidelity verification](docs/tasks/CL-009-metrics.json)
-- [ ] ECG acquisition simulation
+- [x] [CL-009 publication confirmed](docs/project_log.md#cl-009-publication)
+- [x] [M2 acquisition simulation verified and accepted](docs/project_log.md#m2-acquisition-verification)
 - [ ] Machine learning pipeline
 - [ ] Experimental benchmarking
 - [ ] Pareto optimization
@@ -327,7 +328,9 @@ CardioLens maintains a structured record of research methodology, engineering de
 
 The [aggregate evidence](docs/tasks/M1-data-verification.json) links the verified inputs, labels and waveform checks. The [research record](docs/research_record.md#m1-data-review) explains what these checks establish. The range audit used simulated acquisition on training data. Predictive experiments and clinical validation remain outside this evidence.
 
-**M2 Acquisition is open.** The lead published [CL-006](docs/project_log.md#cl-006-publication) and [CL-007](docs/project_log.md#cl-007-publication). After [Phase A](docs/project_log.md#cl-008a-evidence-review), both [R1 executions](docs/project_log.md#r1-independent-evidence-review) passed 120 targeted tests and 230 regression tests and detected all 38 selected mutations. On 2026-12-29 the lead [accepted R1 and approved the combined CL-008A/R1 checkpoint for publication](docs/project_log.md#cl-008a-r1-formal-acceptance). The lead [accepted CL-008B software](docs/project_log.md#cl-008b-software-acceptance) on 2026-12-30. The [range decision](docs/decisions.md#d-075-common-benchmark-range) is approved. The lead [accepted CL-008](docs/project_log.md#cl-008-formal-acceptance) on 2026-12-30 with 28/28 criteria satisfied. [CL-009](docs/project_log.md#cl-009-formal-acceptance) passed all 13 criteria on 2026-12-31. Empirical waveform fidelity measurements and integrated M2 verification require separate authorization.
+**[M2 Acquisition](docs/project_log.md#m2-acquisition-verification) passed on 2027-01-01.** The lead accepted all 26 criteria at the [published CL-009 revision](docs/project_log.md#cl-009-publication). The fresh 369-test regression passed. Synthetic checks covered all 27 lead, sampling-rate and ADC designs, including anti-alias filtering, theoretical payload and waveform error. The [milestone evidence](docs/tasks/M2-acquisition-verification.json) also reconciles 86 historical mutation cases.
+
+The [training-only range audit](docs/tasks/CL-008-training-audit.json) informed the [common ±10 mV range](docs/decisions.md#d-075-common-benchmark-range). Empirical cohort fidelity remains unmeasured. It requires a [capacity assessment](docs/research_record.md#m2-acquisition-review) and separate approval. Predictive experiments have yet to begin.
 
 ## Limitations
 

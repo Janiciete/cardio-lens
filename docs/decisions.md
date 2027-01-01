@@ -175,6 +175,18 @@ The [version 2 policy](../configs/quantizer-v2.json) implements this decision un
 
 **2026-12-31 · Acceptance.** Following [independent review](project_log.md#cl-009d-independent-review), the lead [accepted CL-009A–D together](project_log.md#cl-009-formal-acceptance) and authorized one combined publication. D-075 through D-085 remain unchanged. Empirical fidelity evaluation requires its own resource review and approval.
 
+## M2 Acquisition acceptance
+
+**D-086 · Approved by the project lead on 2027-01-01.** Accept [M2 Acquisition](project_log.md#m2-acquisition-verification) at CL-009 revision `ac17bb0` under [protocol v1.2](research_protocol.md). The lead reviewed the 25 technical and scientific criteria and [limitations](research_record.md#m2-acquisition-review), then explicitly satisfied M2-26. D-075 through D-085 remain in force.
+
+| Approved verification choice | Reason and boundary |
+|---|---|
+| 1A · Authenticate the original training audit and replay | Reusing both reports preserved the original comparison and avoided another real-data run. They support range selection only. |
+| 2A · Authenticate 86 historical mutations and repeat only invalidated or insufficient cases | Source changes, controls, tests and observed failure attribution reconciled. No case required another run. Earlier unsuccessful campaigns remain part of the record. |
+| 3A · Measure synthetic resource use and defer empirical capacity approval | The recording histories grow with cohort size. Passing the synthetic memory check alone cannot establish full-cohort feasibility. |
+
+The [aggregate evidence](tasks/M2-acquisition-verification.json) separates those historical checks from fresh regression and integration results. Publication and the approved annotated tag `v0.3.0-m2` remain lead-owned operations. This decision grants no empirical execution or model development authority.
+
 ## How to add a decision
 Record date/phase, ID, question, alternatives and trade-offs, chosen approach, approval by project lead, verification plan, actual evidence/status and any superseded decision. Minor code refactors without a meaningful trade-off need not get separate decision IDs; material assumptions, exclusions, metric changes, experimental outcomes and deviations do.
 

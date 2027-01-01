@@ -48,8 +48,8 @@ Phase 1 — Research MVP. [M0 Foundation passed](#m0-foundation-verification) on
 - [x] [CL-009C formal stage acceptance](#cl-009c-stage-acceptance).
 - [x] [CL-009D local synthetic verification](#cl-009d-local-verification).
 - [x] [Independent D execution and final evidence review](#cl-009d-independent-review).
-- [ ] Formal CL-009 acceptance.
-- [ ] Acquisition simulation.
+- [x] [Formal CL-009 acceptance](#cl-009-formal-acceptance) and [combined publication](#cl-009-publication).
+- [x] [M2 acquisition verification and acceptance](#m2-acquisition-verification).
 - [ ] Baseline training and benchmarking.
 - [ ] Design-space exploration and optimization.
 - [ ] Functional Streamlit application.
@@ -1581,3 +1581,35 @@ The selected mutations establish sensitivity to those faults only. D used the ac
 The reviewed 14-file inventory hashed to `562397c9787b72691691e915d3206e75801816a31743d9354cb5dc4990d952b1`. Only documentation and archive acceptance fields changed after review. The [accepted archive](tasks/CL-009-metrics.json) SHA-256 is `ee9b5e0fdbcad12c7c18209deed3f1500c804fbe85e2dc9b2a21c005c78add0d`. Both 369-test runs and both 20-case campaigns remain the basis of verification.
 
 Acceptance covers theoretical payload and synthetic fidelity software. [Resource and scientific limitations](research_record.md#cl-009-measurement-policy) stand. No empirical waveform evaluation or milestone verification was authorized. M2 remains open.
+
+## CL-009 publication
+
+The lead published stages A–D together at [`ac17bb024da1f2f0cf5915382b5d6dc8e0c1d019`](https://github.com/Janiciete/cardio-lens/commit/ac17bb024da1f2f0cf5915382b5d6dc8e0c1d019). The reported independent publication review reconciled all 14 files, 27 theoretical payload rows and 20 mutation and diff fingerprints. Phase C authenticated the published inventory SHA-256 `76f2a0f9c4c47042daf18e7d07e44ce74f4c57ec6393a14ebf497e42bab096c2`. The earlier review inventory remains a separate checkpoint.
+
+## M2 Acquisition verification
+
+**2027-01-01 · 26/26 satisfied.** The project lead completed phases A–J on the published CL-009 revision, reviewed the 25 technical and scientific criteria, and formally accepted M2 under M2-26. See [D-086](decisions.md#m2-acquisition-acceptance), the [research limits](research_record.md#m2-acquisition-review) and the [criterion-by-criterion archive](tasks/M2-acquisition-verification.json).
+
+| Phase | Evidence and result |
+|---|---|
+| A | Verified the published revision and parent, clean checkout, preserved annotated M1 tag, storage and 14 CL-009 files. |
+| B | Python 3.11.15 on Darwin arm64. All eight imports and 62 dependency pins matched. Dependency consistency passed. |
+| C | Authenticated six historical publications covering CL-006–009, 52 source/configuration and 13 public evidence fingerprints, 58 protected files and 30 predecessor fingerprints. |
+| D | Fresh guarded regression passed 369/369 across 21 files with the frozen test identities. No failures, errors, skips, expected failures, unexpected successes or denied operations. Runner time 13.276 s, wall time 14.943 s. |
+| E | Verified 27 designs and nine native grids, 408,000 exact ADC comparisons and three signed-zero selection and bypass checks each. Stopband attenuation was 87.75646 and 87.83148 dB at the 100 and 250 Hz targets. |
+| F | Fresh synthetic integration checked 432 metric sets, 3,456 populations and 2,736 distinct RMSE histories. Payload and synthetic aggregate hashes matched. |
+| G | Authenticated the original training audit and replay against the common ±10 mV decision. No new cohort execution. |
+| H | Authenticated 38 R1, 18 training, 10 benchmark and 20 metrics cases. All 86 selected defects were detected in the accepted campaigns. No reruns. |
+| I | Resource limits, research preservation, privacy and repository checks passed. The lead confirmed local-only handling, protected scope, no additional infrastructure expenditure and no unresolved issue. |
+| J | The lead reported six successful final commands including two independent reconciliations. The review authenticated the chain and draft, recalculated scientific checks and satisfied M2-25. |
+
+### Verification incidents and qualifications
+
+- **M2-E-01.** The original E3 exited 1 after serialization lost a negative-zero sign in the fixture. The approved revised probes checked both signs before selection and compared bytes and sign bits across all three subsets. No production or tolerance change was needed.
+- **Phase I screening.** A draft check exited 1 on a legitimate exclusion rule. The corrected screen recognized the reviewed rule and retained credential checks.
+- **M2-I-01.** The lead reported exit 1 after entering mixed-case confirmation. The exact-input guard ran before checkpoint creation. The retry recorded all four confirmations. No partial checkpoint was found. The first attempt has no separate terminal capture.
+- **Mutation evidence.** The earlier 25/38 and 17/18 attempts remain distinct from accepted results. Review reconstructed 66 source and diff fingerprint pairs. The remaining 20 also had runtime fingerprints. Secondary guards caught B01 and B02. The corrected B04 detector identified an unexpected synthetic decode. These selected cases cannot establish comprehensive correctness.
+
+The verification session spanned 62,515.187 seconds through the Phase J recording. Project-lead active time remains unreported. The lead made the scientific decisions, executed the checks and accepted their limitations. AI assistance supported verification tooling, reconciliation and documentation.
+
+The accepted [archive](tasks/M2-acquisition-verification.json) SHA-256 is `f97a02c06672e31d26713853f8b07143ef544646ed1ec646a6a73eadd70b92f8`. The lead approved a combined documentation and evidence publication with annotated tag `v0.3.0-m2`. This entry records acceptance only. Publication confirmation is a separate step.

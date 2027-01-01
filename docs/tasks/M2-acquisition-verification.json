@@ -1,0 +1,484 @@
+{
+  "schema": "cardiolens.m2.acquisition.v1",
+  "milestone": "M2",
+  "scope": "Acquisition simulation, theoretical payload and synthetic fidelity software. Historical training-only range evidence reused.",
+  "revision": "ac17bb024da1f2f0cf5915382b5d6dc8e0c1d019",
+  "protocol": "1.2",
+  "acceptance": {
+    "status": "accepted",
+    "date": "2027-01-01",
+    "authority": "project lead",
+    "satisfied": 26,
+    "total": 26,
+    "decision": "D-086",
+    "technical_review": "M2-01 through M2-25",
+    "formal_acceptance": "M2-26"
+  },
+  "limits": "No empirical cohort fidelity, patient-level inference, diagnostic, clinical, hardware, cost or energy performance conclusion. Interpolation cannot recover lost information. Omitted channels unmeasured. Multiple records increase scalar weight.",
+  "verification": {
+    "baseline": "Published CL-009 revision before milestone documentation",
+    "draft_sha256": "4364427e8a1a2aad2fe510cc01a82c77e97f4f5743c3fcf0b51c559348019d4a",
+    "draft_encoding": "Sorted compact JSON with ASCII escapes and one final LF, UTF-8",
+    "review": "Lead reported six successful final commands including both independent reconciliations. The final evidence review authenticated the checkpoint and recalculated the scientific checks.",
+    "fresh": [
+      "Regression",
+      "Synthetic acquisition verification",
+      "Synthetic payload and fidelity verification"
+    ],
+    "reused": [
+      "Feature publications and accepted archives",
+      "CL-008B training audit and replay",
+      "Historical mutation cases"
+    ],
+    "phase_key": {
+      "A": "Published baseline, session identity, storage",
+      "B": "Environment and dependency consistency",
+      "C": "Historical evidence and implementation authentication",
+      "D": "Fresh guarded 369-test regression, exact 21-file inventory",
+      "E": "Acquisition grid, filtering, ADC checks",
+      "F": "Fresh integrated synthetic payload and fidelity verification",
+      "G": "Existing training audit and replay reconciliation",
+      "H": "Mutation evidence and scientific safeguards",
+      "I": "Resources, privacy and repository preservation",
+      "J": "Final integrated review. M2-26 followed separately."
+    },
+    "lead_reported_final_exit_codes": {
+      "J1": 0,
+      "J2": 0,
+      "J3": 0,
+      "J4.1": 0,
+      "J4.2": 0,
+      "J5": 0
+    },
+    "phase_J_record_sha256": "bfd29537e3aabd7225726c73c4ca5b16efab30544cd0eed780ae9a636d7428c4",
+    "scope_decisions": [
+      "1A reuse authenticated historical training evidence",
+      "2A authenticate historical mutation cases and rerun only if needed",
+      "3A assess synthetic resources and keep a separate empirical capacity gate"
+    ],
+    "baseline_files_scope": "Selected configuration, protocol and feature evidence fingerprints at the verified revision."
+  },
+  "safeguards": {
+    "dataset": "PTB-XL v1.0.3",
+    "training_folds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "validation_fold": 9,
+    "test_fold": 10,
+    "policy": "Preserve frozen patient assignments and eligibility. No new real-data processing, held-out analysis or model training in M2 verification.",
+    "attestation_scope": "Local-only handling, experimental scope and USD 0 additional expenditure were confirmed by the lead. No independent external activity or billing audit."
+  },
+  "feature_checks": {
+    "CL-006": {
+      "criteria_satisfied": 22
+    },
+    "CL-007": {
+      "criteria_satisfied": 24
+    },
+    "CL-008": {
+      "criteria_satisfied": 28
+    },
+    "CL-009": {
+      "criteria_satisfied": 13
+    }
+  },
+  "criteria": {
+    "M2-01": {
+      "requirement": "Authenticate published revision, parent, clean checkout and annotated M1 tag.",
+      "source": "A",
+      "status": "satisfied"
+    },
+    "M2-02": {
+      "requirement": "Confirm approved feature acceptance and publication history.",
+      "source": "C",
+      "status": "satisfied"
+    },
+    "M2-03": {
+      "requirement": "Verify interpreter, dependencies and snapshot consistency.",
+      "source": "B",
+      "status": "satisfied"
+    },
+    "M2-04": {
+      "requirement": "Authenticate historical implementations, policies, evidence and protected artifacts.",
+      "source": "C",
+      "status": "satisfied"
+    },
+    "M2-05": {
+      "requirement": "Fresh full regression with exact reconciled inventory.",
+      "source": "D",
+      "status": "satisfied"
+    },
+    "M2-06": {
+      "requirement": "Exactly 27 unique deterministic benchmark designs.",
+      "source": "E",
+      "status": "satisfied"
+    },
+    "M2-07": {
+      "requirement": "Canonical lead identity, order and independent ownership.",
+      "source": "E",
+      "status": "satisfied"
+    },
+    "M2-08": {
+      "requirement": "Preserve original calibrated source separately from simulated reference.",
+      "source": "EF",
+      "status": "satisfied"
+    },
+    "M2-09": {
+      "requirement": "Rates, durations, dimensions and physical units.",
+      "source": "E",
+      "status": "satisfied"
+    },
+    "M2-10": {
+      "requirement": "FIR response, anti-aliasing, boundaries and temporal alignment.",
+      "source": "E",
+      "status": "satisfied"
+    },
+    "M2-11": {
+      "requirement": "Exact 500 Hz bypass and source preservation.",
+      "source": "E",
+      "status": "satisfied"
+    },
+    "M2-12": {
+      "requirement": "Enforce D-075 common ±10 mV on all 27 designs.",
+      "source": "EG",
+      "status": "satisfied"
+    },
+    "M2-13": {
+      "requirement": "ADC codes, midpoint reconstruction, endpoints and clipping accounting.",
+      "source": "E",
+      "status": "satisfied"
+    },
+    "M2-14": {
+      "requirement": "Authenticate training-only clipping audit, replay and rationale.",
+      "source": "G",
+      "status": "satisfied"
+    },
+    "M2-15": {
+      "requirement": "Independent theoretical payload and ratio reconciliation.",
+      "source": "F",
+      "status": "satisfied"
+    },
+    "M2-16": {
+      "requirement": "Pairing and lineage of original, native and reconstructed signals.",
+      "source": "F",
+      "status": "satisfied"
+    },
+    "M2-17": {
+      "requirement": "Interpolation, knots and reflected boundaries.",
+      "source": "F",
+      "status": "satisfied"
+    },
+    "M2-18": {
+      "requirement": "Four comparisons and signed-error decomposition.",
+      "source": "F",
+      "status": "satisfied"
+    },
+    "M2-19": {
+      "requirement": "Five metrics, units, numerical safeguards and undefined cases.",
+      "source": "DF",
+      "status": "satisfied"
+    },
+    "M2-20": {
+      "requirement": "Scalar pooling, matched leads, coverage and exact recording distributions.",
+      "source": "DF",
+      "status": "satisfied"
+    },
+    "M2-21": {
+      "requirement": "Integrated synthetic verification across 27 designs.",
+      "source": "F",
+      "status": "satisfied"
+    },
+    "M2-22": {
+      "requirement": "Reconcile existing empirical acquisition evidence under decision 1A.",
+      "source": "G",
+      "status": "satisfied"
+    },
+    "M2-23": {
+      "requirement": "Synthetic resource limits and explicit future capacity limitation.",
+      "source": "I",
+      "status": "satisfied"
+    },
+    "M2-24": {
+      "requirement": "Protected partitions, privacy, Git and research preservation.",
+      "source": "GHI",
+      "status": "satisfied"
+    },
+    "M2-25": {
+      "requirement": "Sanitized milestone evidence, discrepancy review and independent scientific reconciliation.",
+      "source": "ABCDEFGHIJ",
+      "status": "satisfied"
+    },
+    "M2-26": {
+      "requirement": "Explicit project-lead milestone acceptance.",
+      "source": "lead",
+      "status": "satisfied"
+    }
+  },
+  "environment": {
+    "python": "3.11.15",
+    "system": "Darwin",
+    "architecture": "arm64",
+    "exact_dependency_pins": 62,
+    "direct_versions": {
+      "numpy": "2.4.6",
+      "pandas": "3.1.2",
+      "plotly": "6.9.0",
+      "pytest": "9.2.0",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.17.1",
+      "streamlit": "1.69.0",
+      "wfdb": "4.3.1"
+    }
+  },
+  "regression": {
+    "denied": 0,
+    "errors": 0,
+    "expected_failures": 0,
+    "failures": 0,
+    "files": 21,
+    "identity_sha256": "b58af7e1f5c190fd2a3b07c25f9991c5e075bc7d1ec7b7b480b7253f1ba0132c",
+    "passed": 369,
+    "runner_seconds": 13.276443708047736,
+    "skips": 0,
+    "unexpected_successes": 0,
+    "wall_seconds": 14.942688082985114,
+    "exit_code": 0
+  },
+  "synthetic": {
+    "adc_checks": 408000,
+    "aggregate_sha256": "36e01562f3f71a79741a4552bfcf420cb810ad54cf3db8f818565db4daf62383",
+    "alignment": "Linear interpolation, reflected right edge, exact knots and 500 Hz identity. Full 10 seconds plus initial, interior and final windows.",
+    "buffer_bytes": 306432,
+    "comparisons": "Native ADC, sampling, combined and common-grid ADC. Signed errors decompose. RMSE values are not additive.",
+    "coverage": "Retained, per-lead and matched channels. No imputation.",
+    "designs": 27,
+    "filter_attenuation_db": {
+      "100": 87.75645705998286,
+      "250": 87.83148152407718
+    },
+    "histories": 2736,
+    "max_alignment_mv": 8.881784197001252e-16,
+    "max_decomposition_mv": 5.551115123125783e-17,
+    "metric_sets": 432,
+    "metrics": "Scalar-pooled RMSE, MAE and bias, plus maximum absolute error in mV. Uncentered relative RMS error in percent is undefined at zero reference energy. Preserve absolute contributions. Linear recording RMSE percentiles.",
+    "native_grids": 9,
+    "observations": {
+      "combined": 2160000,
+      "common_adc": 2160000,
+      "native_adc": 1224000,
+      "sampling": 2160000
+    },
+    "payload": "Theoretical packed payload only. 22 rates across 27 designs.",
+    "payload_sha256": "23b013b7ab20207fc1ba3d39f193d51ec734be7383506f0d0383a2d79b44e51a",
+    "policy": "D-075 uniform midrise, common ±10 mV. Strictly outside the closed interval clips. Retain overrange observations.",
+    "populations": 3456,
+    "reference": "Original calibrated retained leads for common-grid comparisons with the acquisition output. Native pre-ADC signal for ADC error and its interpolated version for common-grid ADC contribution. Simulated full resolution remains separate.",
+    "signed_zero_subsets": 3,
+    "fixtures": "One temporary invented WFDB pair plus three invented DC recordings",
+    "numeric_checks": "Exact structure, counts, knots and identity. Bounded synthetic comparisons use relative and absolute tolerances of 1e-12 in output units, including percentage points. No clinical threshold.",
+    "maximum_convolution_difference_mv": 5.329070518200751e-15,
+    "scalar_positions": 408000,
+    "distinct_rates": 22,
+    "retained_full_record_denominators": true,
+    "interpretation": "Offline filtering uses reflection. Array compatibility alone cannot prove upstream recording identity. Numerical differences between verification paths do not measure patient waveform degradation."
+  },
+  "historical_training": {
+    "aggregate_sha256": "8298258ce05209bee9bbfafd59d63e1fdc2d2fc715438fa25df87e361d34ab85",
+    "limitation": "Exact canonical aggregate and provenance agreement. Independent mathematics checked within tolerance. Shared decoding, selection and resampling. No separate residual series retained.",
+    "production_sha256": "23b05da8898c31f6d00f0717409f9ebb8c400f20e1a0b3a9dcaabd1ae2c9d9a4",
+    "provenance_sha256": "bc402f88d65d2417914e726eaf7d00a86ac46dd3f22cf5542f20b2a15dd6e6e6",
+    "replay_sha256": "4235d35c7ac759a323edf81f8106ee885925150600f7095c2bf968af494ad2ea",
+    "selection": "At 12 leads and 500 Hz, moving from ±5 to ±10 mV reduced affected training recordings from 238 to 34. The ±10 mV range gave the lowest 8-bit total RMSE in five of nine grids. Residual clipping remained in eight grids. The worst recording reached 9.5%. The ±20 mV range often reduced higher-depth multilead RMSE. The choice reflects a trade-off.",
+    "training": {
+      "folds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "patients": 14823,
+      "recordings": 17084
+    },
+    "workload": {
+      "comparisons": 81,
+      "grid_evaluations": 153756,
+      "grids": 9,
+      "populations": 27,
+      "record_comparisons": 1383804,
+      "record_populations": 461268,
+      "recordings": 17084,
+      "scalar_evaluations": 20910816000,
+      "scalar_observations": 6970272000
+    },
+    "decision": "1A",
+    "benchmark_policy": "D-075",
+    "range_mv": [
+      -10,
+      10
+    ],
+    "observed_findings": {
+      "affected": [
+        238,
+        34
+      ],
+      "best_8bit_grids": 5,
+      "clipping_reduction_percent": 85.60713214178561,
+      "residual_grids": 8,
+      "worst_record_fraction": 0.095,
+      "affected_ranges_mv": [
+        5,
+        10
+      ],
+      "reduction_population": "12 leads at 500 Hz, ±5 to ±10 mV"
+    },
+    "workload_scope": "Per historical pass. Three symmetric half-ranges for selection only. The final benchmark has 27 designs.",
+    "candidate_half_ranges_mv": [
+      5,
+      10,
+      20
+    ]
+  },
+  "historical_mutations": {
+    "groups": {
+      "R1": 38,
+      "benchmark": 10,
+      "metrics": 20,
+      "training": 18
+    },
+    "inventory_sha256": "05f78ce4fec694e8569ed9440b2f12ab09692c1aa33c812b38c9f07fd4d19c75",
+    "limitations": "66 reconstructed pairs, 20 also recorded at runtime. Earlier 25/38 and 17/18 preserved. Secondary guards on B01/B02, corrected B04 detector. Targeted evidence only.",
+    "outcomes": {
+      "detected": 86,
+      "equivalent": 0,
+      "infrastructure": 0,
+      "invalid": 0,
+      "surviving": 0,
+      "timeout": 0,
+      "unresolved": 0
+    },
+    "decision": "2A",
+    "reexecuted_cases": 0,
+    "reconstructed_fingerprint_pairs": 66,
+    "additional_runtime_fingerprint_pairs": 20,
+    "attribution": {
+      "R1/A3": "Expected denominator guard",
+      "R1/P4": "Bookkeeping loss on valid input, P10 isolates conflict",
+      "R1/P8": "Decoder sentinel only. Incidental type errors excluded.",
+      "R1/P9": "Fold 8 rejected",
+      "training/B01": "Secondary Phase A guard, projection rejection changed",
+      "training/B02": "Secondary Phase A duplicate protection",
+      "training/B04": "One unexpected synthetic decode. First 17/18 campaign superseded by corrected detector."
+    },
+    "scope": "Accepted campaigns only. Original incomplete detection preserved separately. Detection of the selected faults cannot establish complete correctness."
+  },
+  "resource_review": {
+    "history_only_projection_bytes": 373934592,
+    "limitation": "Excludes interpreter, libraries, accumulators, percentile and transient memory. Separate capacity review and authorization required before any empirical fidelity execution.",
+    "observed_peak_rss_bytes": 222461952,
+    "decision": "3A",
+    "reserve_bytes": 10737418240,
+    "budget_bytes": 10485760,
+    "rss_target_bytes": 536870912,
+    "measurement_scope": "Highest individual process RSS recorded in milestone verification. Historical training runs excluded. Phase J storage and RSS sampled before checkpoint creation.",
+    "session_elapsed_seconds_through_J_record": 62515.18705677986,
+    "lead_active_seconds": null,
+    "active_time_status": "unreported",
+    "phase_J_record_seconds": 0.5634138340246864,
+    "phase_J_prewrite": {
+      "allocated_M2_bytes": 585728,
+      "free_bytes": 25993043968,
+      "peak_rss_bytes": 27164672
+    },
+    "projection_recordings": 17084,
+    "projection_histories": 2736,
+    "bytes_per_value": 8,
+    "capacity_status": "Unresolved. Capacity assessment and separate approval required before any real-data fidelity run."
+  },
+  "privacy": {
+    "findings": 0,
+    "lead_attestation": "Local-only preservation, protected partitions, authorized scope, no additional infrastructure spend or unresolved issue reported.",
+    "public_sha256": "1e8db1df38b95a218b31a9ef32715b042a56e12bcb3fa885ef5bbdbb78077b93",
+    "public_files_at_baseline": 77
+  },
+  "discrepancies": [
+    "M2-E-01. Initial E3 exited 1 after fixture serialization lost the sign of zero. Explicit probes passed source, selection and bypass checks for all three subsets. Production code and tolerances stayed fixed.",
+    "The Phase I screening draft exited 1 on a legitimate exclusion rule. Scope-specific checks resolved the false positive while retaining sensitive-content screening.",
+    "M2-I-01. The lead reported initial I3 exit 1 for mixed-case confirmation. The guard preceded checkpoint creation. The successful retry recorded four confirmations. No separate first-attempt terminal log was retained."
+  ],
+  "historical_publications": 6,
+  "publications": [
+    {
+      "feature": "CL-006",
+      "commit": "984cf08b69cb4b8e1eeec94ab2c626994521a137",
+      "files": 10,
+      "combined_sha256": "66477b5f5ed1c0a0adf0dd27b5aa44339a6967c4d4fcf0e80bd61ca99efa7092"
+    },
+    {
+      "feature": "CL-007",
+      "commit": "5e53bde46c833df228825816ac4a1e341f7b2561",
+      "files": 8,
+      "combined_sha256": "551b4091875007bedd3a78726fdb3639b3c9f9faf67755ed853bac6d21538dff"
+    },
+    {
+      "feature": "CL-008A/R1",
+      "commit": "9011233c2c66ce66c1311b89765f078747a66cb8",
+      "files": 14,
+      "combined_sha256": "abc545e0feeba173134a965987f647993d8ebd79b264d4ef0faad3f1c81260fa"
+    },
+    {
+      "feature": "CL-008B",
+      "commit": "19d6e97472bef81651ff4dcbadc8e603c4c86ab3",
+      "files": 13,
+      "combined_sha256": "bf0700cae36599baa3930084d310ccdfc5e4232c06581a8e7fd86677c7570fcc"
+    },
+    {
+      "feature": "CL-008",
+      "commit": "03cddceffb624152cbc2b46e01b452c32f01a73d",
+      "files": 10,
+      "combined_sha256": "29ce3d0ebbd2086909e83cd089225454d24a9fca70e723610fb8cff9e5f09fcd"
+    },
+    {
+      "feature": "CL-009",
+      "commit": "ac17bb024da1f2f0cf5915382b5d6dc8e0c1d019",
+      "files": 14,
+      "combined_sha256": "76f2a0f9c4c47042daf18e7d07e44ce74f4c57ec6393a14ebf497e42bab096c2"
+    }
+  ],
+  "inventory_encoding": "Sort relative paths and hash the concatenation of each lowercase file SHA-256, two spaces, relative path and LF in UTF-8.",
+  "historical_check_counts": {
+    "evidence": 13,
+    "historical": 25,
+    "predecessor": 30,
+    "protected": 58,
+    "source": 52
+  },
+  "baseline_files_sha256": {
+    "configs/mvp.json": "afe589569ecfd3841b250d23aa12114c13a7cbac0911cafceacb5f658d127909",
+    "configs/quantizer-v2.json": "ac0eacb45ef1356434976297dfe83b8d39186757cf6cf8b65b0504ae72fa36a7",
+    "configs/quantizer.json": "e0a88a9581995130a9d2302f3db04815effc4c438b17b598ef732c8fd195bf6e",
+    "docs/research_protocol.md": "6aa6b11adc265cc71938ff69fa9112a7766253549a2b20cf0db3f153ff2c2eb4",
+    "docs/tasks/CL-002-colab-verification.json": "bfadbe18deb98ce1587e5d6609420ed3bfba339551f22199e5372d78773637c5",
+    "docs/tasks/CL-003-ptb-xl-provenance.json": "46193efd3f4d95a8be74f87746331a4d88c4deb1b42627659ad74eb0da9646f4",
+    "docs/tasks/CL-004-label-audit.json": "5fd9d97d57d38356bdb11029e2201d486ec763bda9b412a19c627321f5d85519",
+    "docs/tasks/CL-005-dataset-verification.json": "4c27947be69051870ae55bb6353b4f750716399ae294c69661f6d488d78c0ede",
+    "docs/tasks/CL-006-acquisition-design.json": "7d3d786a455843eafe2175cf5fa11bd66f96ac021f2e5dbb02dd1253f937bd9c",
+    "docs/tasks/CL-007-resampling.json": "69118212b844907ea67d3075711f259dd2b00f617a1d7132d7d5e6ede92af88a",
+    "docs/tasks/CL-008-quantization.json": "8e22fa9bbdcd2e670b83d5662daf0dde2a0cd3dd28d72947cc60af5332dd81c6",
+    "docs/tasks/CL-008-training-audit.json": "9f56c25710cd2af4492d752cdd5a00e3fd8b0f4fcf6c7cc5df41f393839e1b68",
+    "docs/tasks/CL-008A-R1-test-hardening.json": "51cb061f4b9013d357622b40262d9fdc3501f67e571ef369b3201bd697730526",
+    "docs/tasks/CL-008B-synthetic.json": "31eabcd430f59359561e0e4953690a4519789da51f075a77ae862f6481bad17a",
+    "docs/tasks/CL-009-metrics.json": "ee9b5e0fdbcad12c7c18209deed3f1500c804fbe85e2dc9b2a21c005c78add0d",
+    "docs/tasks/M1-data-verification.json": "3bc93e8e48f808764492d170d99982b8be29909d544ac1b75d2bee9c3059d3c4"
+  }
+}
